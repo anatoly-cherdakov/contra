@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover"><title>Dead Zone: Survivor — v1.6</title><style>
+<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover"><title>Dead Zone: Survivor — v1.7</title><style>
 *{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#101719;color:#fff;font:15px system-ui;touch-action:none;overscroll-behavior:none}canvas{display:block;width:100%;height:100%;touch-action:none}#hud{position:absolute;inset:max(12px,env(safe-area-inset-top)) 12px auto;pointer-events:none;display:none}#top{display:flex;align-items:center;justify-content:space-between;font-weight:800;text-shadow:0 2px 3px #000}#xp,#hp{height:8px;background:#283637;border-radius:8px;overflow:hidden;margin-top:8px}#xp i,#hp i{display:block;height:100%;width:0;background:#58b7ff;transition:width .1s}#hp{width:120px;height:7px}#hp i{background:#75e28a;width:100%}#pause{pointer-events:auto;font-size:20px;padding:4px 11px;background:#142224bf;border:1px solid #536361;border-radius:8px;color:white}#overlay{position:absolute;inset:0;display:grid;place-items:center;background:radial-gradient(ellipse,#18282bd9,#070d12f5);padding:16px;overflow:auto;touch-action:pan-y}#panel{width:min(480px,100%);max-height:100%;overflow:auto;text-align:center;padding:20px 14px}h1{font-size:clamp(34px,9vw,54px);line-height:.95;margin:0 0 10px;letter-spacing:-2px;color:#d9f9e1;text-shadow:0 0 24px #70b87a50}h2{font-size:24px;margin:6px 0 12px}p{color:#a7b6b9;line-height:1.45}small{color:#a7b6b9}button{font:inherit;cursor:pointer;touch-action:manipulation}.btn{display:block;width:100%;border:0;border-radius:12px;background:#a5e675;color:#102211;padding:15px;font-weight:900;margin:10px 0}.secondary{background:#243637;color:#e3f3eb;border:1px solid #435654}.cards{display:grid;gap:8px}.choice{display:flex;align-items:center;gap:12px;background:#1f3136;border:1px solid #4d706f;border-radius:12px;padding:12px;color:white;text-align:left;width:100%}.choice b{display:block;font-size:16px}.choice small{display:block;margin-top:3px}.ico{font-size:27px;width:40px;text-align:center}.selected{border-color:#b9ef86;background:#314638}.stat{display:flex;justify-content:space-between;padding:10px 0;border-bottom:1px solid #ffffff15}.tag{color:#a5e675;letter-spacing:3px;font-size:12px;font-weight:800}#hint{position:absolute;bottom:max(15px,env(safe-area-inset-bottom));width:100%;text-align:center;pointer-events:none;color:#b1bfbe;font-size:12px;text-shadow:0 2px 4px #000}#notice{position:absolute;top:21%;width:100%;text-align:center;font-size:22px;font-weight:900;color:#ffd27b;text-shadow:0 2px 5px #000;pointer-events:none;opacity:0;transition:opacity .2s}
 </style><style>
 #c{position:relative;z-index:1}#hud{z-index:3}#notice,#hint{z-index:3}#overlay{z-index:4}.has3d #overlay{background:linear-gradient(180deg,#14202bd9,#0d151bed 70%,#091014f7)}.has3d #panel{background:linear-gradient(135deg,#28343be0,#131c23ef);border:1px solid #66747880;border-radius:20px;box-shadow:0 12px 60px #0009;padding:20px 16px}.has3d h1{font-size:clamp(38px,10vw,58px);color:#e9dfba;text-shadow:0 4px 0 #353a37,0 6px 18px #000b;font-weight:1000;letter-spacing:-2px}.has3d .btn{background:linear-gradient(#e9c775,#b68b3c);color:#231c12;box-shadow:0 3px 0 #755a2d}.has3d .secondary{background:linear-gradient(#34474f,#233038);color:#e4e8e7;box-shadow:none}.has3d .choice{background:linear-gradient(115deg,#34454e,#202b32);border-color:#637b81}.has3d .selected{background:linear-gradient(115deg,#4c5947,#303b32);border-color:#dcc183}#top{background:#1b252bc9;padding:8px 10px;border:1px solid #cad7d333;border-radius:10px}#xp{background:#19272fbc;border:1px solid #b2c5ce55;height:11px}#xp i{background:linear-gradient(#9de8ff,#268ad7)}#hp i{background:linear-gradient(#a6ed91,#368b50)}#weapon{background:#142029ae;padding:3px 7px;border-radius:4px;display:inline-block;margin-top:3px;color:#e3e5e2}
@@ -19,7 +19,12 @@
 #boss-status.boss-upcoming{background:#1d2121e6;border:1px solid #e4b36b;color:#ffe1b4;padding:4px 8px;margin-top:4px;line-height:1.15}
 #boss-status.boss-upcoming #boss-detail{margin:2px 0 0;color:#e5cbaa}
 #boss-status.boss-upcoming .boss-meter{display:none}
-</style></head><body><canvas id="c"></canvas><div id="hud"><div id="top"><span id="time">00:00</span><span id="kills">☠ 0</span><span id="lvl">Ур. 1</span><button id="pause">Ⅱ</button></div><div class="wave-head"><span id="wave-label"></span><span id="mission-label"></span></div><div id="wave-dots" class="wave-dots"><i></i><i></i><i></i><i></i><i></i><i></i></div><div id="xp"><i></i></div><div id="hp"><i></i></div><small id="weapon"></small><div id="objective-label"></div><div id="danger-label" role="status"></div><div class="boss-status" id="boss-status"><span id="boss-name"></span><div id="boss-detail"></div><div class="boss-meter"><i></i></div></div></div><div id="notice"></div><div id="hint"></div><div id="overlay"><div id="panel"></div></div><script src="v14/heroes.js"></script><script src="v14/infected.js"></script><script src="v15/vehicles.js"></script><script src="v06/structures.js"></script><script src="v06/terrain.js"></script><script src="v06/bosses.js"></script><script src="v07/mutants.js"></script><script src="v08/creatures.js"></script><script src="v08/apex.js"></script><script src="v09/special.js"></script><script src="v10/arsenal.js"></script><script src="v11/locations.js"></script><script src="v11/titans.js"></script><script src="v12/groundA.js"></script><script src="v12/groundB.js"></script><script src="v13/landmarksA.js"></script><script src="v13/landmarksB.js"></script><script>
+</style><style>
+#road-controls{position:absolute;z-index:3;left:12px;right:12px;bottom:max(15px,env(safe-area-inset-bottom));display:flex;flex-direction:column;align-items:center;gap:7px;pointer-events:none}
+#road-instruction{max-width:min(100%,520px);border:1px solid #cae0c65e;border-radius:10px;padding:7px 11px;background:#17262bea;color:#fff4d8;font-size:12px;font-weight:700;text-align:center;line-height:1.28}
+#road-action{pointer-events:auto;touch-action:manipulation;min-height:48px;min-width:220px;max-width:95%;padding:11px 16px;border:1px solid #f3cb86;border-radius:12px;background:#d8aa61;color:#242017;font-size:15px;font-weight:900;box-shadow:0 3px 12px #0007}
+#road-action:disabled{background:#293a3c;color:#c3cecc;border-color:#67797b;box-shadow:none}
+</style></head><body><canvas id="c"></canvas><div id="hud"><div id="top"><span id="time">00:00</span><span id="kills">☠ 0</span><span id="lvl">Ур. 1</span><button id="pause">Ⅱ</button></div><div class="wave-head"><span id="wave-label"></span><span id="mission-label"></span></div><div id="wave-dots" class="wave-dots"><i></i><i></i><i></i><i></i><i></i><i></i></div><div id="xp"><i></i></div><div id="hp"><i></i></div><small id="weapon"></small><div id="objective-label"></div><div id="danger-label" role="status"></div><div class="boss-status" id="boss-status"><span id="boss-name"></span><div id="boss-detail"></div><div class="boss-meter"><i></i></div></div></div><div id="notice"></div><div id="hint"></div><div id="road-controls" style="display:none"><div id="road-instruction"></div><button id="road-action" onclick="roadInteract()">Открыть ворота</button></div><div id="overlay"><div id="panel"></div></div><script src="v14/heroes.js"></script><script src="v14/infected.js"></script><script src="v15/vehicles.js"></script><script src="v06/structures.js"></script><script src="v06/terrain.js"></script><script src="v06/bosses.js"></script><script src="v07/mutants.js"></script><script src="v08/creatures.js"></script><script src="v08/apex.js"></script><script src="v09/special.js"></script><script src="v10/arsenal.js"></script><script src="v11/locations.js"></script><script src="v11/titans.js"></script><script src="v12/groundA.js"></script><script src="v12/groundB.js"></script><script src="v13/landmarksA.js"></script><script src="v13/landmarksB.js"></script><script>
 "use strict";
 // All game settings are editable here.
 // Original campaign: balance and progression are editable without altering the graphics engine.
@@ -52,8 +57,8 @@ function lowGraphics(){return options.quality==="low"||adaptiveLow}
 function highEffects(){return options.quality==="high"&&!adaptiveLow}
 function resize(){W=Math.max(1,innerWidth||1);H=Math.max(1,innerHeight||1);let quality=options.quality;dpr=adaptiveLow||quality==="low"?1:Math.min(devicePixelRatio||1,quality==="high"?2:1.5);canvas.width=Math.max(1,Math.round(W*dpr));canvas.height=Math.max(1,Math.round(H*dpr));ctx.setTransform(dpr,0,0,dpr,0,0);forceDraw=true}
 addEventListener("resize",resize);resize();
-function show(html){forceDraw=true;overlay.classList.toggle("menu",mode==="menu");overlay.style.display="grid";panel.innerHTML=html;joy=null;keys={}}
-function hide(){forceDraw=true;overlay.style.display="none"}
+function show(html){$("#road-controls").style.display="none";forceDraw=true;overlay.classList.toggle("menu",mode==="menu");overlay.style.display="grid";panel.innerHTML=html;joy=null;keys={}}
+function hide(){forceDraw=true;overlay.style.display="none";if(mode==="play")updateRoadControls()}
 function menu(){menuV5()}
 function selectWeapon(i){if(!Number.isInteger(i)||i<0||i>=WEAPONS.length)return;selected=i;profile.weapon=i;save();arsenal()}
 function selectMission(i){if(!Number.isInteger(i)||i<0||i>=CONFIG.missionCount||!availableMission(i))return;mission=i;profile.mission=i;profile.mode="campaign";stage=missionRegion(mission);activeArenaId=-1;save();menu()}
@@ -69,10 +74,10 @@ function gunSound(){if(!options.sound||audioFailed||!audioContext||!noiseBuffer)
 
 function shop(){shopV5()}
 function fmt(s){return String(Math.floor(s/60)).padStart(2,"0")+":"+String(Math.floor(s%60)).padStart(2,"0")}
-function start(){resetWeaponState();frameFailure=null;renderFailures=0;last=0;forceDraw=true;initSound();stage=missionRegion(mission);let w=WEAPONS[selected],s=perkStats();runMode=profile.mode;runDuration=runMode==="boss"?360:profile.duration;waveLength=runMode==="endless"?90:runMode==="boss"?60:runDuration/6;runTargetBosses=runMode==="boss"?6:runMode==="endless"?0:Object.keys(campaignMission(mission).bosses).length;runWave=0;activeArenaId=-1;driveGroundCache.clear();arena();corpses=[];impacts=[];streak=0;streakUntil=0;arenaPulse=18;runMod=runMode==="challenge"?{strength:1.55,healing:.35,spawn:1.3}:runMode==="boss"?{strength:1.15,healing:1,spawn:.4}:{strength:1,healing:1,spawn:1};wave=0;lastWaveShown=-1;specialFired=false;bossesDefeated=0;elitesDefeated=0;loot=[];hazards=[];enemyShots=[];enemyLobs=[];dangerText="";bonusCoins=0;ammo=w.mag;reloadLeft=0;damageLabels=[];muzzleUntil=0;blastTimer=0;footstep=0;previousX=previousY=0;rerolls=0;player={x:0,y:0,r:14,hp:Math.round(s.hp),maxHP:Math.round(s.hp),speed:s.speed,damage:s.damage,rate:s.rate,count:w.count,spread:w.spread,bulletSpeed:w.speed,pierce:w.pierce,level:1,xp:0,need:6,magnet:s.magnet,crit:s.crit,drone:s.drone,regen:s.regen,armor:s.armor,blast:s.blast,range:s.range,reloadMod:s.reload,freeze:s.freeze,burn:s.burn,chain:s.chain,explosive:s.explosive,frost:s.frost,xpBoost:s.xpBoost,levels:{},flash:0,energyTimer:0,shield:0,projectileSpeed:1};enemies=[];bullets=[];gems=[];particles=[];t=0;kills=0;startObjective();resetBossEncounters();spawnTimer=.35;shotTimer=0;droneTimer=0;noticeUntil=0;aim=0;mode="play";hide();hud.style.display="block";hint.textContent=runObjective?.kind==="drive"?"Руль: влево/вправо · вверх — газ · вниз — тормоз":"Коснитесь экрана и тяните палец для движения";announce(runObjective?.kind==="drive"?"ЭВАКУАЦИЯ · ДВИГАЙТЕСЬ К ФИНИШУ":runObjective?.kind==="clear"?"ЗАЧИСТКА · УНИЧТОЖЬТЕ ГАРНИЗОН":runMode==="boss"?"ОХОТА НА БОССОВ":"ВОЛНА 1 · "+waveName(0).toUpperCase());updateHUD()}
+function start(){resetWeaponState();frameFailure=null;renderFailures=0;last=0;forceDraw=true;initSound();stage=missionRegion(mission);let w=WEAPONS[selected],s=perkStats();runMode=profile.mode;runDuration=runMode==="boss"?360:profile.duration;waveLength=runMode==="endless"?90:runMode==="boss"?60:runDuration/6;runTargetBosses=runMode==="boss"?6:runMode==="endless"?0:Object.keys(campaignMission(mission).bosses).length;runWave=0;activeArenaId=-1;driveGroundCache.clear();arena();corpses=[];impacts=[];streak=0;streakUntil=0;arenaPulse=18;runMod=runMode==="challenge"?{strength:1.55,healing:.35,spawn:1.3}:runMode==="boss"?{strength:1.15,healing:1,spawn:.4}:{strength:1,healing:1,spawn:1};wave=0;lastWaveShown=-1;specialFired=false;bossesDefeated=0;elitesDefeated=0;loot=[];hazards=[];enemyShots=[];enemyLobs=[];dangerText="";bonusCoins=0;ammo=w.mag;reloadLeft=0;damageLabels=[];muzzleUntil=0;blastTimer=0;footstep=0;previousX=previousY=0;rerolls=0;player={x:0,y:0,r:14,hp:Math.round(s.hp),maxHP:Math.round(s.hp),speed:s.speed,damage:s.damage,rate:s.rate,count:w.count,spread:w.spread,bulletSpeed:w.speed,pierce:w.pierce,level:1,xp:0,need:6,magnet:s.magnet,crit:s.crit,drone:s.drone,regen:s.regen,armor:s.armor,blast:s.blast,range:s.range,reloadMod:s.reload,freeze:s.freeze,burn:s.burn,chain:s.chain,explosive:s.explosive,frost:s.frost,xpBoost:s.xpBoost,levels:{},flash:0,energyTimer:0,shield:0,projectileSpeed:1};enemies=[];bullets=[];gems=[];particles=[];t=0;kills=0;startObjective();resetBossEncounters();pitReinforceAt=.25;pitBurst=arena().compact?9:0;spawnTimer=.35;shotTimer=0;droneTimer=0;noticeUntil=0;aim=0;mode="play";hide();hud.style.display="block";hint.textContent=runObjective?.kind==="drive"?"":"Коснитесь экрана и тяните палец для движения";announce(runObjective?.kind==="drive"?"КОНВОЙ · ДАВИТЕ ОРДУ":runObjective?.kind==="pit"?"АРЕНА · УНИЧТОЖЬТЕ БОССА":runObjective?.kind==="clear"?"ЗАЧИСТКА · УНИЧТОЖЬТЕ ГАРНИЗОН":runMode==="boss"?"ОХОТА НА БОССОВ":"ВОЛНА 1 · "+waveName(0).toUpperCase());updateHUD()}
 function announce(s){notice.textContent=s;notice.style.opacity=1;noticeUntil=t+3}
 function spawn(...args){return spawnV7(...args)}
-function waveStep(dt){if(runObjective?.kind==="drive")driveWaveStep(dt);else if(runObjective?.kind==="clear")clearWaveStep(dt);else waveStepV7(dt)}
+function waveStep(dt){if(runObjective?.kind==="drive")driveWaveStep(dt);else if(runObjective?.kind==="clear")clearWaveStep(dt);else if(runObjective?.kind==="pit"||runMode==="boss")pitEncounterStep(dt);else waveStepV7(dt)}
 function bossStep(e,dt,p){
  if(e.type!=="boss")return enemyBehaviorV7(e,dt,p);
  if(!bossPresented(e)&&!e.burrow){e.motionTarget=null;return 1.65}
@@ -108,24 +113,24 @@ function choose(i){if(mode!=="upgrade"||!offered[i])return;let u=offered[i];u[4]
 function pause(){if(mode==="play"){mode="pause";show('<h2>Пауза</h2><button class="btn" onclick="resume()">Продолжить</button><button class="btn secondary" onclick="combatGuide(true)">Как читать поле боя</button><button class="btn secondary" onclick="finish(false)">Завершить бой и получить награду</button><button class="btn secondary" onclick="menu()">В главное меню без награды</button>')}else if(mode==="pause")resume()}
 function resume(){last=0;mode="play";hide()}
 $("#pause").onclick=pause;
-function finish(win){mode="end";let reward=Math.floor(kills/5+Math.min(t,7200)/24)+bonusCoins+(win?90+mission*8:0),isFirst=runMode==="campaign"&&win&&!profile.completed[mission];if(isFirst)reward+=60;if(runMode==="challenge")reward*=2;if(options.practice)reward=0;profile.coins=clamp(profile.coins+reward,0,999999999);if(!options.practice){profile.best=Math.max(profile.best,Math.floor(t));let r=profile.records[runMode];r.time=Math.max(r.time,Math.floor(t));r.kills=Math.max(r.kills,kills);if(win)r.wins++;if(win&&runMode==="campaign"){let old=profile.completed[mission];profile.completed[mission]={time:Math.min(old?.time||Infinity,Math.floor(t)),kills:Math.max(old?.kills||0,kills)};profile.unlockedMission=Math.min(CONFIG.missionCount-1,Math.max(profile.unlockedMission,mission+1));profile.unlocked=Math.max(profile.unlocked,missionRegion(profile.unlockedMission))}}save();show('<div class="tag">'+(win?"МИССИЯ ВЫПОЛНЕНА":runMode==="endless"?"РЕЗУЛЬТАТ":"ПОРАЖЕНИЕ")+'</div><h2>'+ (win?(runObjective?.kind==="drive"?"Эвакуация завершена":runObjective?.kind==="clear"?"Территория зачищена":"Миссия выполнена"):"Последний бой")+'</h2><p>'+MODES.find(m=>m.id===runMode).name+' · Миссия '+(mission+1)+'</p>'+(runObjective?'<p>'+objectiveLabel()+'</p>':'')+'<div class="stat"><span>Время</span><b>'+fmt(t)+'</b></div><div class="stat"><span>'+(runObjective?.kind==="drive"?"Контрольные точки":runObjective?.kind==="clear"?"Секторы зачищены":"Волны")+'</span><b>'+(runObjective?.kind==="drive"?runObjective.checkpoint+"/3":runObjective?.kind==="clear"?runObjective.progress+"/"+runObjective.total:(runWave+1)+(runMode==="endless"?"":"/6"))+'</b></div><div class="stat"><span>Уничтожено зомби</span><b>'+kills+'</b></div><div class="stat"><span>'+(runObjective?.kind==="drive"?"Тараны":"Боссы")+'</span><b>'+(runObjective?.kind==="drive"?runObjective.ramCount:bossesDefeated+(runMode==="endless"?"":"/"+runTargetBosses))+'</b></div><div class="stat"><span>Уровень</span><b>'+player.level+'</b></div><div class="stat"><span>Награда</span><b>◈ '+reward+'</b></div>'+(win&&runMode==="campaign"&&mission<CONFIG.missionCount-1&&availableMission(mission+1)?'<button class="btn" onclick="nextMission()">Следующая миссия</button>':'')+'<button class="btn '+(win?'secondary':'')+'" onclick="start()">Повторить бой</button><button class="btn secondary" onclick="menu()">В главное меню</button>')}
+function finish(win){mode="end";let reward=Math.floor(kills/5+Math.min(t,7200)/24)+bonusCoins+(win?90+mission*8:0),isFirst=runMode==="campaign"&&win&&!profile.completed[mission];if(isFirst)reward+=60;if(runMode==="challenge")reward*=2;if(options.practice)reward=0;profile.coins=clamp(profile.coins+reward,0,999999999);if(!options.practice){profile.best=Math.max(profile.best,Math.floor(t));let r=profile.records[runMode];r.time=Math.max(r.time,Math.floor(t));r.kills=Math.max(r.kills,kills);if(win)r.wins++;if(win&&runMode==="campaign"){let old=profile.completed[mission];profile.completed[mission]={time:Math.min(old?.time||Infinity,Math.floor(t)),kills:Math.max(old?.kills||0,kills)};profile.unlockedMission=Math.min(CONFIG.missionCount-1,Math.max(profile.unlockedMission,mission+1));profile.unlocked=Math.max(profile.unlocked,missionRegion(profile.unlockedMission))}}save();show('<div class="tag">'+(win?"МИССИЯ ВЫПОЛНЕНА":runMode==="endless"?"РЕЗУЛЬТАТ":"ПОРАЖЕНИЕ")+'</div><h2>'+ (win?(runObjective?.kind==="drive"?"Эвакуация завершена":runObjective?.kind==="pit"?"Босс повержен":runObjective?.kind==="clear"?"Территория зачищена":"Миссия выполнена"):"Последний бой")+'</h2><p>'+MODES.find(m=>m.id===runMode).name+' · Миссия '+(mission+1)+'</p>'+(runObjective?'<p>'+objectiveLabel()+'</p>':'')+'<div class="stat"><span>Время</span><b>'+fmt(t)+'</b></div><div class="stat"><span>'+(runObjective?.kind==="drive"?"Ворота открыты":runObjective?.kind==="clear"?"Секторы зачищены":runObjective?.kind==="pit"?"Арена":"Волны")+'</span><b>'+(runObjective?.kind==="drive"?runObjective.checkpoint+"/3":runObjective?.kind==="clear"||runObjective?.kind==="pit"?runObjective.progress+"/"+runObjective.total:(runWave+1)+(runMode==="endless"?"":"/6"))+'</b></div><div class="stat"><span>Уничтожено зомби</span><b>'+kills+'</b></div><div class="stat"><span>'+(runObjective?.kind==="drive"?"Тараны":"Боссы")+'</span><b>'+(runObjective?.kind==="drive"?runObjective.ramCount:bossesDefeated+(runMode==="endless"?"":"/"+runTargetBosses))+'</b></div><div class="stat"><span>Уровень</span><b>'+player.level+'</b></div><div class="stat"><span>Награда</span><b>◈ '+reward+'</b></div>'+(win&&runMode==="campaign"&&mission<CONFIG.missionCount-1&&availableMission(mission+1)?'<button class="btn" onclick="nextMission()">Следующая миссия</button>':'')+'<button class="btn '+(win?'secondary':'')+'" onclick="start()">Повторить бой</button><button class="btn secondary" onclick="menu()">В главное меню</button>')}
 function nextMission(){if(mission<CONFIG.missionCount-1&&availableMission(mission+1)){mission++;profile.mission=mission;save();stage=missionRegion(mission);start()}else menu()}
-function updateHUD(){$("#time").textContent=fmt(t)+(["endless","boss"].includes(runMode)||["drive","clear"].includes(runObjective?.kind)?"":" / "+fmt(runDuration));$("#wave-label").textContent=runObjective?.kind==="drive"?"АВТОПРОБЕГ · участок "+(runWave+1)+"/6":runObjective?.kind==="clear"?"ЗАЧИСТКА · сектор "+Math.min(runObjective.total,runObjective.stage+1)+"/"+runObjective.total:"Волна "+(runWave+1)+(runMode==="endless"?"":"/6")+" · "+waveName();$("#objective-label").textContent=objectiveLabel();updateDangerHUD();$("#objective-label").style.display=runObjective?"block":"none";$("#mission-label").textContent="Миссия "+(mission+1)+(runObjective?.kind==="drive"?" · БРОНЕМАШИНА":"")+(player.shield?" · ЩИТ":"")+(player.levels.magnet?" · 🧲 "+player.levels.magnet:"")+(player.chilledUntil>t?" · ❄":"");if(lastWaveShown!==wave){lastWaveShown=wave;let clear=runObjective?.kind==="clear",n=clear?Math.min(runObjective.total-1,runObjective.stage):wave;document.querySelectorAll("#wave-dots i").forEach((el,i)=>{el.style.display=clear&&i>=runObjective.total?"none":"";el.className=i<n?"done":i===n?"active":""})}updateBossHUD();$("#kills").textContent="☠ "+kills;$("#lvl").textContent="Ур. "+player.level;$("#xp i").style.width=clamp(player.xp/player.need*100,0,100)+"%";$("#hp i").style.width=clamp(player.hp/player.maxHP*100,0,100)+"%";$("#weapon").textContent=WEAPONS[selected].name+(player.wTier?" "+["","Ⅰ","Ⅱ","Ⅲ"][player.wTier]:"")+" · "+Math.ceil(player.hp)+"/"+player.maxHP+(runObjective?.kind==="drive"?" БРОНЯ · ":" HP · ")+(reloadLeft>0?"Перезарядка…":"▰ "+ammo+"/"+(WEAPONS[selected].mag+(player.levels.mag||0)*3))}
+function updateHUD(){$("#time").textContent=fmt(t)+(["endless","boss"].includes(runMode)||["drive","clear","pit"].includes(runObjective?.kind)?"":" / "+fmt(runDuration));$("#wave-label").textContent=runObjective?.kind==="drive"?(roadMounted()?"КОНВОЙ · МАШИНА "+(runObjective.stage+1)+"/4":"КОНВОЙ · ПЕШКОМ"):runObjective?.kind==="pit"?"АРЕНА · ПОБЕДИТЕ БОССА":runMode==="boss"?"АРЕНА · БОСС "+Math.min(6,bossesDefeated+1)+"/6":runObjective?.kind==="clear"?"ЗАЧИСТКА · сектор "+Math.min(runObjective.total,runObjective.stage+1)+"/"+runObjective.total:"Волна "+(runWave+1)+(runMode==="endless"?"":"/6")+" · "+waveName();$("#objective-label").textContent=objectiveLabel();updateDangerHUD();$("#objective-label").style.display=runObjective?"block":"none";$("#mission-label").textContent="Миссия "+(mission+1)+(runObjective?.kind==="drive"?(roadMounted()?" · МАШИНА":" · ПЕШКОМ"):"")+(player.shield?" · ЩИТ":"")+(player.levels.magnet?" · 🧲 "+player.levels.magnet:"")+(player.chilledUntil>t?" · ❄":"");if(lastWaveShown!==wave){lastWaveShown=wave;let clear=runObjective?.kind==="clear",n=clear?Math.min(runObjective.total-1,runObjective.stage):wave;document.querySelectorAll("#wave-dots i").forEach((el,i)=>{el.style.display=clear&&i>=runObjective.total?"none":"";el.className=i<n?"done":i===n?"active":""})}updateBossHUD();$("#kills").textContent="☠ "+kills;$("#lvl").textContent="Ур. "+player.level;$("#xp i").style.width=clamp(player.xp/player.need*100,0,100)+"%";$("#hp i").style.width=clamp(player.hp/player.maxHP*100,0,100)+"%";$("#weapon").textContent=roadMounted()?"БРОНЯ МАШИНЫ · "+Math.ceil(player.hp)+"/"+player.maxHP+" · ТАРАНЫ "+runObjective.ramCount:WEAPONS[selected].name+(player.wTier?" "+["","Ⅰ","Ⅱ","Ⅲ"][player.wTier]:"")+" · "+Math.ceil(player.hp)+"/"+player.maxHP+(" HP · ")+(reloadLeft>0?"Перезарядка…":"▰ "+ammo+"/"+(WEAPONS[selected].mag+(player.levels.mag||0)*3));updateRoadControls()}
 function resolveSceneCollision(p){resolveArena(p)}
-function update(dt){t+=dt;let p=player;let dx=(keys.KeyD||keys.ArrowRight?1:0)-(keys.KeyA||keys.ArrowLeft?1:0),dy=(keys.KeyS||keys.ArrowDown?1:0)-(keys.KeyW||keys.ArrowUp?1:0);if(joy){dx=(joy.x-joy.sx)/48;dy=(joy.y-joy.sy)/48}if(runObjective?.kind==="drive")vehicleMove(dt,p,dx,dy);else{let l=Math.max(1,Math.hypot(dx,dy));let speedMod=worldFactor(p)*(p.chilledUntil>t?.60:1),targetVX=dx/l*p.speed*speedMod,targetVY=dy/l*p.speed*speedMod,factor=arena().theme.key==="snow"?.22:1;p.vx=(p.vx||0)+(targetVX-(p.vx||0))*factor;p.vy=(p.vy||0)+(targetVY-(p.vy||0))*factor;let oldX=p.x,oldY=p.y;p.x+=p.vx*dt;p.y+=p.vy*dt;resolveSceneCollision(p);p.moving=Math.hypot(p.x-oldX,p.y-oldY)}p.hp=Math.min(p.maxHP,p.hp+p.regen*dt*runMod.healing);p.flash=Math.max(0,p.flash-dt);if(t>5)hint.textContent="";if(t>noticeUntil)notice.style.opacity=0;
+function update(dt){t+=dt;let p=player;let dx=(keys.KeyD||keys.ArrowRight?1:0)-(keys.KeyA||keys.ArrowLeft?1:0),dy=(keys.KeyS||keys.ArrowDown?1:0)-(keys.KeyW||keys.ArrowUp?1:0);if(joy){dx=(joy.x-joy.sx)/48;dy=(joy.y-joy.sy)/48}if(roadMounted())vehicleMove(dt,p,dx,dy);else{let l=Math.max(1,Math.hypot(dx,dy));let speedMod=worldFactor(p)*(p.chilledUntil>t?.60:1),targetVX=dx/l*p.speed*speedMod,targetVY=dy/l*p.speed*speedMod,factor=arena().theme.key==="snow"?.22:1;p.vx=(p.vx||0)+(targetVX-(p.vx||0))*factor;p.vy=(p.vy||0)+(targetVY-(p.vy||0))*factor;let oldX=p.x,oldY=p.y;p.x+=p.vx*dt;p.y+=p.vy*dt;resolveSceneCollision(p);p.moving=Math.hypot(p.x-oldX,p.y-oldY)}p.hp=Math.min(p.maxHP,p.hp+p.regen*dt*runMod.healing);p.flash=Math.max(0,p.flash-dt);if(t>5)hint.textContent="";if(t>noticeUntil)notice.style.opacity=0;
 objectiveStep(dt,p);waveStep(dt);arenaStep(dt);hazardStep(dt);hostileStep(dt,p);if(p.levels.shield&&!p.shield){p.energyTimer+=dt;if(p.energyTimer>=Math.max(8,28-p.levels.shield*4)){p.shield=1;p.energyTimer=0;announce("ЭНЕРГОЩИТ ВОССТАНОВЛЕН")}}
-shotTimer-=dt;if(reloadLeft>0){reloadLeft=Math.max(0,reloadLeft-dt);if(reloadLeft===0){ammo=WEAPONS[selected].mag+(p.levels.mag||0)*3;if(p.reloadBurst){let n=nearest(p.x,p.y);if(n)shoot(p.x,p.y,Math.atan2(n.y-p.y,n.x-p.x),p.damage*.7,6,.9,1,680,"#f1bc64")}}}if(shotTimer<=0&&reloadLeft===0){let e=targetSectorWeapon(p);if(e&&dist(p,e)<weaponRange()){aim=Math.atan2(e.y-p.y,e.x-p.x);fireWeapon(p,e);muzzleUntil=t+.11;gunSound();shotTimer=p.rate*(weaponKind()==="rotary"?1-(p.spin||0)*.43:1);if(--ammo<=0)reloadLeft=Math.max(.15,WEAPONS[selected].reload*p.reloadMod*Math.pow(.82,p.levels.reload||0))}}
+shotTimer-=dt;if(reloadLeft>0){reloadLeft=Math.max(0,reloadLeft-dt);if(reloadLeft===0){ammo=WEAPONS[selected].mag+(p.levels.mag||0)*3;if(p.reloadBurst&&!roadMounted()){let n=nearest(p.x,p.y);if(n)shoot(p.x,p.y,Math.atan2(n.y-p.y,n.x-p.x),p.damage*.7,6,.9,1,680,"#f1bc64")}}}if(!roadMounted()&&shotTimer<=0&&reloadLeft===0){let e=targetSectorWeapon(p);if(e&&dist(p,e)<weaponRange()){aim=Math.atan2(e.y-p.y,e.x-p.x);fireWeapon(p,e);muzzleUntil=t+.11;gunSound();shotTimer=p.rate*(weaponKind()==="rotary"?1-(p.spin||0)*.43:1);if(--ammo<=0)reloadLeft=Math.max(.15,WEAPONS[selected].reload*p.reloadMod*Math.pow(.82,p.levels.reload||0))}}
 weaponStep(dt,p);
-droneTimer-=dt;if(p.drone&&droneTimer<=0){for(let i=0;i<p.drone;i++){let a=t*1.5+i*6.28/p.drone,x=p.x+Math.cos(a)*47,y=p.y+Math.sin(a)*47,e=nearest(x,y);if(e)shoot(x,y,Math.atan2(e.y-y,e.x-x),p.damage*.48*(p.dronePower||1),1,0,0,540,"#67e9ff",e)}droneTimer=.48}
-blastTimer-=dt;if(p.blast&&blastTimer<=0){let radius=85+p.blast*18;fx("ring",{x:p.x,y:p.y,r:radius,color:"#9be4ff"},.45);for(let e of enemies)if(!e.dead&&dist(p,e)<radius)damage(e,22*p.blast);for(let i=0;i<24;i++){let a=i*6.28/24;particles.push({x:p.x+Math.cos(a)*radius,y:p.y+Math.sin(a)*radius,vx:0,vy:0,life:.3,color:"#77e8ff"})}blastTimer=2.8}
-for(let e of enemies){if(e.dead)continue;if(e.burnLeft>0){e.burnLeft-=dt;e.burnTick-=dt;if(e.burnTick<=0){e.burnTick=.5;damage(e,e.burnDamage,true);if(e.dead)continue;puff(e.x,e.y,"#ef9250",2)}}let mult=bossStep(e,dt,p),target=e.motionTarget||targetForEnemy(e,p),d=dist(e,target);let speed=e.speed*(d<(target.r===undefined?e.r:target.r+(target.point?0:e.r))?0:1)*mult*(e.slow>0&&!e.submerged?.48:1)*(e.frozenUntil>t&&!e.submerged?(e.type==="boss"?.65:.10):1);e.slow=Math.max(0,(e.slow||0)-dt);moveEnemyV9(e,target,speed,dt);d=dist(e,p);e.hit-=dt;if(target.device&&!e.air&&!e.submerged&&d>=e.r+p.r+3)hitDevice(e);e.flash=Math.max(0,e.flash-dt);if(!e.air&&!e.submerged&&d<e.r+p.r+3&&e.hit<=0){if(ramEnemy(p,e)){e.hit=.65;continue}if(e.type==="volatile"){addZone(e.x,e.y,60,.85,.32,e.damage,"blast","ВЗРЫВ");e.dead=true;die(e);continue}if(!options.practice){if(p.shield>0){p.shield=0;p.energyTimer=0;puff(p.x,p.y,"#79dcf5",12)}else p.hp-=e.damage*(1-p.armor)}p.flash=.16;e.hit=.6}}
-for(let i=0;i<enemies.length;i++){let a=enemies[i];if(a.dead||a.submerged)continue;for(let j=i+1;j<enemies.length;j++){let b=enemies[j];if(b.dead||b.submerged||!!a.air!==!!b.air)continue;let dx=b.x-a.x,dy=b.y-a.y,r=(a.r+b.r)*.76;if(Math.abs(dx)>r||Math.abs(dy)>r)continue;let d=Math.hypot(dx,dy)||.01;if(d<r){let f=(r-d)*.28;a.x-=dx/d*f;a.y-=dy/d*f;b.x+=dx/d*f;b.y+=dy/d*f}}}
-for(let e of enemies)if(!e.dead){if(e.air||e.submerged)clampEnemyV9(e);else resolveArena(e)}for(let b of bullets)hitSweep(b,dt);
+droneTimer-=dt;if(!roadMounted()&&p.drone&&droneTimer<=0){for(let i=0;i<p.drone;i++){let a=t*1.5+i*6.28/p.drone,x=p.x+Math.cos(a)*47,y=p.y+Math.sin(a)*47,e=nearest(x,y);if(e)shoot(x,y,Math.atan2(e.y-y,e.x-x),p.damage*.48*(p.dronePower||1),1,0,0,540,"#67e9ff",e)}droneTimer=.48}
+blastTimer-=dt;if(!roadMounted()&&p.blast&&blastTimer<=0){let radius=85+p.blast*18;fx("ring",{x:p.x,y:p.y,r:radius,color:"#9be4ff"},.45);for(let e of enemies)if(!e.dead&&dist(p,e)<radius)damage(e,22*p.blast);for(let i=0;i<24;i++){let a=i*6.28/24;particles.push({x:p.x+Math.cos(a)*radius,y:p.y+Math.sin(a)*radius,vx:0,vy:0,life:.3,color:"#77e8ff"})}blastTimer=2.8}
+for(let e of enemies){if(e.dead||e.dormant)continue;if(e.burnLeft>0){e.burnLeft-=dt;e.burnTick-=dt;if(e.burnTick<=0){e.burnTick=.5;damage(e,e.burnDamage,true);if(e.dead)continue;puff(e.x,e.y,"#ef9250",2)}}let mult=bossStep(e,dt,p),target=e.motionTarget||targetForEnemy(e,p),d=dist(e,target);let speed=e.speed*(d<(target.r===undefined?e.r:target.r+(target.point?0:e.r))?0:1)*mult*(e.slow>0&&!e.submerged?.48:1)*(e.frozenUntil>t&&!e.submerged?(e.type==="boss"?.65:.10):1);e.slow=Math.max(0,(e.slow||0)-dt);moveEnemyV9(e,target,speed,dt);d=dist(e,p);e.hit-=dt;if(target.device&&!e.air&&!e.submerged&&d>=e.r+p.r+3)hitDevice(e);e.flash=Math.max(0,e.flash-dt);if(!e.air&&!e.submerged&&d<e.r+p.r+3&&e.hit<=0){if(ramEnemy(p,e)){e.hit=.65;continue}if(e.type==="volatile"){addZone(e.x,e.y,60,.85,.32,e.damage,"blast","ВЗРЫВ");e.dead=true;die(e);continue}if(!options.practice){if(p.shield>0){p.shield=0;p.energyTimer=0;puff(p.x,p.y,"#79dcf5",12)}else p.hp-=e.damage*(1-p.armor)}p.flash=.16;e.hit=.6}}
+for(let i=0;i<enemies.length;i++){let a=enemies[i];if(a.dead||a.submerged||a.dormant)continue;for(let j=i+1;j<enemies.length;j++){let b=enemies[j];if(b.dead||b.submerged||b.dormant||!!a.air!==!!b.air)continue;let dx=b.x-a.x,dy=b.y-a.y,r=(a.r+b.r)*.76;if(Math.abs(dx)>r||Math.abs(dy)>r)continue;let d=Math.hypot(dx,dy)||.01;if(d<r){let f=(r-d)*.28;a.x-=dx/d*f;a.y-=dy/d*f;b.x+=dx/d*f;b.y+=dy/d*f}}}
+for(let e of enemies)if(!e.dead&&!e.dormant){if(e.air||e.submerged)clampEnemyV9(e);else resolveArena(e)}for(let b of bullets)hitSweep(b,dt);
 
-enemies=enemies.filter(e=>!e.dead&&(runObjective?.kind==="clear"||e.type==="boss"||dist(e,p)<(runObjective?.kind==="drive"?1150:Math.max(1800,Math.hypot(W,H)*2.5))));for(let e of enemies)if(e.type==="boss"&&dist(e,p)>900&&enemyOffscreen(e,p)&&t>(e.relocateAfter||0)){let point=offscreenSpawn(p,e.r,null,true);if(point){e.x=point.x;e.y=point.y;e.relocateAfter=t+12}}bullets=bullets.filter(b=>b.life>0);
+enemies=enemies.filter(e=>!e.dead&&(["clear","drive","pit"].includes(runObjective?.kind)||arena().compact||e.type==="boss"||dist(e,p)<Math.max(1800,Math.hypot(W,H)*2.5)));for(let e of enemies)if(e.type==="boss"&&dist(e,p)>900&&enemyOffscreen(e,p)&&t>(e.relocateAfter||0)){let point=offscreenSpawn(p,e.r,null,true);if(point){e.x=point.x;e.y=point.y;e.relocateAfter=t+12}}bullets=bullets.filter(b=>b.life>0);
 updateMagnet(p,dt);
 for(let a of particles){a.x+=a.vx*dt;a.y+=a.vy*dt;a.life-=dt}particles=particles.filter(a=>a.life>0);if(particles.length>500)particles.splice(0,particles.length-500);for(let a of corpses)a.life-=dt;corpses=corpses.filter(a=>a.life>0);for(let a of impacts)a.life-=dt;impacts=impacts.filter(a=>a.life>0);
-if(Math.floor(t*12)!==Math.floor((t-dt)*12))updateHUD();if(p.hp<=0||runObjective?.kind==="defend"&&runObjective.health<=0)finish(false);else if(["drive","clear"].includes(runObjective?.kind)?runObjective.done:runMode!=="endless"&&bossesDefeated>=runTargetBosses&&(runMode==="boss"||t>=runDuration)&&objectiveComplete())finish(true);else if(!["drive","clear"].includes(runObjective?.kind)&&!["endless","boss"].includes(runMode)&&t>runDuration+Math.max(100,runDuration*.20))finish(false);else{let found=loot.findIndex(a=>dist(a,p)<43);if(found>=0){loot.splice(found,1);supplyReward()}else if(p.xp>=p.need)levelUp()}}
+if(Math.floor(t*12)!==Math.floor((t-dt)*12))updateHUD();if(p.hp<=0||runObjective?.kind==="defend"&&runObjective.health<=0)finish(false);else if(["drive","clear","pit"].includes(runObjective?.kind)?runObjective.done:runMode!=="endless"&&bossesDefeated>=runTargetBosses&&(runMode==="boss"||t>=runDuration)&&objectiveComplete())finish(true);else if(!["drive","clear","pit"].includes(runObjective?.kind)&&!["endless","boss"].includes(runMode)&&t>runDuration+Math.max(100,runDuration*.20))finish(false);else{let found=loot.findIndex(a=>dist(a,p)<43);if(found>=0){loot.splice(found,1);supplyReward()}else if(p.xp>=p.need)levelUp()}}
 function circ(x,y,r,color){ctx.fillStyle=color;ctx.beginPath();ctx.arc(x,y,r,0,Math.PI*2);ctx.fill()}
 function draw(){ctx.setTransform(dpr,0,0,dpr,0,0);ctx.fillStyle=["#202a2b","#2c2b28","#202634"][stage];ctx.fillRect(0,0,W,H);let p=player||{x:0,y:0};ctx.save();ctx.translate(W/2-p.x,H/2-p.y);let left=p.x-W/2,top=p.y-H/2;let grid=96;ctx.strokeStyle="#ffffff0b";ctx.lineWidth=1;for(let x=Math.floor(left/grid)*grid;x<left+W;x+=grid){ctx.beginPath();ctx.moveTo(x,top);ctx.lineTo(x,top+H);ctx.stroke()}for(let y=Math.floor(top/grid)*grid;y<top+H;y+=grid){ctx.beginPath();ctx.moveTo(left,y);ctx.lineTo(left+W,y);ctx.stroke()}
 for(let ix=Math.floor(left/180);ix<=Math.ceil((left+W)/180);ix++)for(let iy=Math.floor(top/180);iy<=Math.ceil((top+H)/180);iy++){let hash=Math.abs(Math.sin(ix*137.1+iy*57.7)*43758.5)%1;ctx.fillStyle="#10161944";ctx.fillRect(ix*180+30+hash*50,iy*180+30,22+hash*36,9);if(hash>.75){ctx.strokeStyle="#81908930";ctx.strokeRect(ix*180+80,iy*180+90,22,22)}}
@@ -136,7 +141,7 @@ for(let a of particles){ctx.globalAlpha=clamp(a.life*3,0,1);circ(a.x,a.y,3,a.col
 if(player){ctx.save();ctx.translate(p.x,p.y);ctx.rotate(aim);circ(0,5,16,"#0006");circ(0,0,15,p.flash?"#ff7e7e":"#4a7b9b");ctx.fillStyle="#a5c8ca";ctx.fillRect(2,-4,25,8);ctx.fillStyle="#354e58";ctx.fillRect(14,-5,15,10);circ(1,0,9,"#d4c2a3");ctx.fillStyle="#314956";ctx.fillRect(-6,-8,8,16);ctx.restore();for(let i=0;i<p.drone;i++){let a=t*1.5+i*6.28/p.drone;let x=p.x+Math.cos(a)*47,y=p.y+Math.sin(a)*47;circ(x,y,10,"#344b54");circ(x,y,5,"#72e9ee")}}
 ctx.restore();if(joy&&mode==="play"){let dx=joy.x-joy.sx,dy=joy.y-joy.sy,d=Math.max(48,Math.hypot(dx,dy));circ(joy.sx,joy.sy,48,"#ffffff18");ctx.strokeStyle="#ffffff40";ctx.lineWidth=2;ctx.beginPath();ctx.arc(joy.sx,joy.sy,48,0,7);ctx.stroke();circ(joy.sx+dx/d*48,joy.sy+dy/d*48,21,"#ffffff55")}}
 canvas.addEventListener("pointerdown",e=>{if(mode!=="play"||joy)return;try{canvas.setPointerCapture(e.pointerId)}catch(err){};joy={id:e.pointerId,sx:e.clientX,sy:e.clientY,x:e.clientX,y:e.clientY}});canvas.addEventListener("pointermove",e=>{if(joy&&joy.id===e.pointerId){joy.x=e.clientX;joy.y=e.clientY}});function release(e){if(joy&&joy.id===e.pointerId)joy=null}canvas.addEventListener("pointerup",release);canvas.addEventListener("pointercancel",release);canvas.addEventListener("lostpointercapture",release);
-addEventListener("keydown",e=>{if(["ArrowUp","ArrowDown","ArrowLeft","ArrowRight","Space"].includes(e.code))e.preventDefault();keys[e.code]=true;if(e.code==="Escape"&&!e.repeat)pause()});addEventListener("keyup",e=>keys[e.code]=false);document.addEventListener("visibilitychange",()=>{last=0;forceDraw=true;if(document.hidden&&mode==="play")pause()});addEventListener("blur",()=>{keys={};joy=null});
+addEventListener("keydown",e=>{if(["ArrowUp","ArrowDown","ArrowLeft","ArrowRight","Space"].includes(e.code))e.preventDefault();keys[e.code]=true;if(e.code==="Escape"&&!e.repeat)pause();if(e.code==="KeyE"&&!e.repeat&&mode==="play")roadInteract()});addEventListener("keyup",e=>keys[e.code]=false);document.addEventListener("visibilitychange",()=>{last=0;forceDraw=true;if(document.hidden&&mode==="play")pause()});addEventListener("blur",()=>{keys={};joy=null});
 function resetSurface(){resize();groundCanvas=null;paintedMap=-1;vignetteCache=null;forceDraw=true}
 function reduceGraphics(){if(adaptiveLow)return;adaptiveLow=true;resetSurface()}
 function reportFrameFailure(error,phase){
@@ -243,7 +248,7 @@ const COMPANIONS=[
 const MODES=[
 {id:"campaign",name:"Кампания",desc:"Уникальные задачи и состав волн"},
 {id:"challenge",name:"Испытание",desc:"Тяжёлые враги, ограничено лечение, двойная награда"},
-{id:"boss",name:"Охота на боссов",desc:"6 из 8 боссов подряд, мало обычных противников"},
+{id:"boss",name:"Охота на боссов",desc:"Замкнутая арена, 6 боссов подряд и орды подкреплений"},
 {id:"endless",name:"Бесконечная орда",desc:"Волны повторяются, сложность постоянно растёт"}
 ];
 const TALENTS=[
@@ -271,7 +276,7 @@ function perkStats(){
  s.freeze=Math.min(.95,s.freeze);s.burn=Math.min(.95,s.burn);s.drone=Math.min(3,s.drone);return s;
 }
 function statSummary(){let s=perkStats();return '<div class="buildstats"><div><small>Баз. урон</small><strong>'+Math.round(s.damage)+'</strong></div><div><small>Здоровье</small><strong>'+Math.round(s.hp)+'</strong></div><div><small>Скорость</small><strong>'+Math.round(s.speed)+'</strong></div><div><small>Циклов/с</small><strong>'+(1/s.rate).toFixed(1)+'</strong></div></div>'}
-function menuV5(){mode="menu";notice.style.opacity=0;hud.style.display="none";hint.textContent="";let m=MODES.find(x=>x.id===profile.mode),w=WEAPONS[selected],h=HEROES[profile.hero];show('<div class="tag">DEAD ZONE: SURVIVOR</div><h1>Зона отчуждения</h1><div class="run-info"><div><small>Монеты</small><strong>◈ '+profile.coins+'</strong></div><div><small>Пройдено миссий</small><strong>'+Object.keys(profile.completed).length+' / '+CONFIG.missionCount+'</strong></div></div><div class="loadout-head"><button class="choice" onclick="heroesPage()"><span><small>Герой</small><b>'+h.name+'</b></span></button><button class="choice" onclick="arsenal()">'+weaponThumb(selected)+'<span><small>Оружие · Ур. '+profile.weapons[selected].level+'</small><b>'+w.name+'</b></span></button></div>'+statSummary()+'<div class="mission-select"><button onclick="selectMission(mission-1)" '+(mission===0?'disabled':'')+'>‹</button><button class="mission-current" onclick="campaign()">'+texturePreview(mission)+'<strong>Миссия '+(mission+1)+' · '+getMission(mission).name+'</strong><small>'+(DRIVE_MISSIONS[mission]?.name||MAP_PLANS[mission][0])+' · '+OBJECTIVE_KINDS[campaignMission(mission).objective].name+'</small></button><button onclick="selectMission(mission+1)" '+(!availableMission(mission+1)||mission>=CONFIG.missionCount-1?'disabled':'')+'>›</button></div><button class="choice modechoice" onclick="modesPage()"><span><b>'+m.name+'</b><small>'+m.desc+' · '+(m.id==="endless"?"без лимита":m.id==="boss"?"до 6 боссов":campaignMission(mission).objective==="drive"?"до финиша":campaignMission(mission).objective==="clear"?"до полной зачистки":profile.duration/60+" мин")+'</small></span><span class="arr">›</span></button><div class="mission-note">Рекомендуемый уровень оружия: '+getMission(mission).recommended+'</div><button class="btn secondary briefing-btn" onclick="combatGuide(false)">Как читать поле боя</button><button class="btn secondary briefing-btn" onclick="bestiary()">Бестиарий · 23 вида</button><button class="btn secondary briefing-btn" onclick="campaignBriefing()">Задача и противники · '+campaignEnemies(mission).length+' типов</button><button class="btn" onclick="start()">В БОЙ</button><div class="navgrid"><button class="btn secondary" onclick="equipment()">Экипировка</button><button class="btn secondary" onclick="companionsPage()">Спутники</button><button class="btn secondary" onclick="shop()">Таланты</button><button class="btn secondary" onclick="progressPage()">Прогресс</button><button class="btn secondary" onclick="codex()">Навыки</button><button class="btn secondary" onclick="gameOptions()">Настройки</button></div><div id="version">v1.6 · '+(profile.freeplay?"Свободная игра":"Кампания с прогрессом")+'</div>')}
+function menuV5(){mode="menu";notice.style.opacity=0;hud.style.display="none";hint.textContent="";let m=MODES.find(x=>x.id===profile.mode),w=WEAPONS[selected],h=HEROES[profile.hero];show('<div class="tag">DEAD ZONE: SURVIVOR</div><h1>Зона отчуждения</h1><div class="run-info"><div><small>Монеты</small><strong>◈ '+profile.coins+'</strong></div><div><small>Пройдено миссий</small><strong>'+Object.keys(profile.completed).length+' / '+CONFIG.missionCount+'</strong></div></div><div class="loadout-head"><button class="choice" onclick="heroesPage()"><span><small>Герой</small><b>'+h.name+'</b></span></button><button class="choice" onclick="arsenal()">'+weaponThumb(selected)+'<span><small>Оружие · Ур. '+profile.weapons[selected].level+'</small><b>'+w.name+'</b></span></button></div>'+statSummary()+'<div class="mission-select"><button onclick="selectMission(mission-1)" '+(mission===0?'disabled':'')+'>‹</button><button class="mission-current" onclick="campaign()">'+texturePreview(mission)+'<strong>Миссия '+(mission+1)+' · '+getMission(mission).name+'</strong><small>'+(DRIVE_MISSIONS[mission]?.name||PIT_MISSIONS[mission]?.name||MAP_PLANS[mission][0])+' · '+OBJECTIVE_KINDS[campaignMission(mission).objective].name+'</small></button><button onclick="selectMission(mission+1)" '+(!availableMission(mission+1)||mission>=CONFIG.missionCount-1?'disabled':'')+'>›</button></div><button class="choice modechoice" onclick="modesPage()"><span><b>'+m.name+'</b><small>'+m.desc+' · '+(m.id==="endless"?"без лимита":m.id==="boss"?"до 6 боссов":campaignMission(mission).objective==="drive"?"до финиша":campaignMission(mission).objective==="clear"?"до полной зачистки":campaignMission(mission).objective==="pit"?"до гибели босса":profile.duration/60+" мин")+'</small></span><span class="arr">›</span></button><div class="mission-note">Рекомендуемый уровень оружия: '+getMission(mission).recommended+'</div><button class="btn secondary briefing-btn" onclick="combatGuide(false)">Как читать поле боя</button><button class="btn secondary briefing-btn" onclick="bestiary()">Бестиарий · 23 вида</button><button class="btn secondary briefing-btn" onclick="campaignBriefing()">Задача и противники · '+campaignEnemies(mission).length+' типов</button><button class="btn" onclick="start()">В БОЙ</button><div class="navgrid"><button class="btn secondary" onclick="equipment()">Экипировка</button><button class="btn secondary" onclick="companionsPage()">Спутники</button><button class="btn secondary" onclick="shop()">Таланты</button><button class="btn secondary" onclick="progressPage()">Прогресс</button><button class="btn secondary" onclick="codex()">Навыки</button><button class="btn secondary" onclick="gameOptions()">Настройки</button></div><div id="version">v1.7 · '+(profile.freeplay?"Свободная игра":"Кампания с прогрессом")+'</div>')}
 function chooseHero(i){profile.hero=i;save();heroesPage()}
 function heroesPage(){mode="menu";show('<h2>Герои</h2><p>Все шесть героев доступны. Выбирайте специализацию под оружие.</p><div class="cards">'+HEROES.map((h,i)=>'<button class="choice '+(profile.hero===i?'selected':'')+'" onclick="chooseHero('+i+')"><span class="hero-portrait" style="--row:'+(i*20)+'%"></span><span><b>'+h.name+'</b><small>'+h.desc+'</small></span></button>').join("")+'</div><button class="btn" onclick="menu()">Готово</button>')}
 function upgradeItem(kind,i,key,delta){let a=kind==="weapon"?profile.weapons[i]:profile.gear[i],max=key==="rank"?5:50;if(!a||!["rank","level"].includes(key))return;let n=clamp(a[key]+delta,0,max),c=(n-a[key])*(key==="rank"?350:30+a.level*5);if(n>a[key]&&!profile.freeplay&&profile.coins<c)return;if(!profile.freeplay)profile.coins-=c;a[key]=n;save();kind==="weapon"?arsenal():equipment()}
@@ -341,8 +346,12 @@ const MISSION_VARIANTS=[
 {name:"Последний рубеж",desc:"Усиленные боссы и наступление",strength:1.10,pressure:1.10,runner:.04,tank:.04,special:.05}];
 const arenaSeed=n=>{let v=(n>>>0)||11;return()=>{v=(Math.imul(v,1664525)+1013904223)>>>0;return v/4294967296}};
 let activeArena=null,activeArenaId=-1,arenaPulse=0,corpses=[],impacts=[],streak=0,streakUntil=0;
-function makeArena(id){return DRIVE_MISSIONS[id]&&((mode==="menu"?profile.mode:runMode)==="campaign"||(mode==="menu"?profile.mode:runMode)==="challenge")?makeDriveArena(id):makeSectorArena(id)}
-function arena(){if(activeArenaId!==mission||!activeArena){activeArena=makeArena(mission);activeArenaId=mission}return activeArena}
+function makeArena(id){let type=mode==="menu"?profile.mode:runMode;
+ if(type==="boss"||PIT_MISSIONS[id]&&["campaign","challenge"].includes(type))return makePitArena(id);
+ if(DRIVE_MISSIONS[id]&&["campaign","challenge"].includes(type)){let a=makeDriveArena(id);setupDriveGates(a);return a}
+ return makeSectorArena(id)
+}
+function arena(){if(activeArenaId!==mission||!activeArena){activeArena=makeArena(mission);activeArenaId=mission;groundCanvas=null;paintedMap=-1}return activeArena}
 function nearbyProps(x,y){let a=arena();return a.grid.get(Math.floor(x/a.cell)+","+Math.floor(y/a.cell))||[]}
 function blocked(x,y,r=14){let a=arena();if(Math.abs(x)>a.halfX-r||Math.abs(y)>a.halfY-r)return true;return nearbyProps(x,y).some(o=>objectDistanceHit(o,x,y,r))}
 function resolveArena(p){let a=arena(),r=p.navRadius||p.r||14;p.x=clamp(p.x,-a.halfX+r,a.halfX-r);p.y=clamp(p.y,-a.halfY+r,a.halfY-r);for(let n=0;n<2;n++){let moved=false;for(let o of nearbyProps(p.x,p.y))if(pushFromObject(p,o,r))moved=true;if(!moved)break;p.x=clamp(p.x,-a.halfX+r,a.halfX-r);p.y=clamp(p.y,-a.halfY+r,a.halfY-r)}}
@@ -356,7 +365,7 @@ function steerEnemy(e,p,speed,dt){
 }
 function worldFactor(p){for(let z of arena().zones)if(z.rx?((p.x-z.x)/z.rx)**2+((p.y-z.y)/z.ry)**2<.86:dist(z,p)<z.r)return z.factor;return 1}
 function arenaStep(dt){
- if(runObjective?.kind==="drive"||runObjective?.kind==="clear")return;
+ if(["drive","clear","pit"].includes(runObjective?.kind)||arena().compact)return;
  arenaPulse-=dt;if(arenaPulse>0)return;let a=arena();arenaPulse=36+Math.random()*12;if(mission<5||runMode==="boss")return;
  let props=a.objects.filter(o=>{let d=dist(o,player);return d>90&&d<310});if(!props.length)return;let o=props[Math.floor(Math.random()*props.length)],ang=Math.atan2(player.y-o.y,player.x-o.x),x=o.x+Math.cos(ang)*(o.r+42),y=o.y+Math.sin(ang)*(o.r+42);
  if(blocked(x,y,8))return;let theme=a.theme.key,label={snow:"ОСЫПЬ ЛЬДА",park:"ОБВАЛ",rail:"РАЗРЯД",desert:"ОБВАЛ",factory:"ГОРЯЧИЙ ПАР",city:"ОБВАЛ"}[theme]||"ОБВАЛ";
@@ -367,7 +376,7 @@ function hitSweep(b,dt){let x=b.x,y=b.y;b.life-=dt;b.x+=b.vx*dt;b.y+=b.vy*dt;b.a
 hits.sort((a,b)=>a[0]-b[0]);for(let [f,e] of hits){if(covered!==null&&f>=covered)break;if(e.dead||e.submerged||b.hit.has(e))continue;b.hit.add(e);weaponHit(b,e);if(impacts.length<90)impacts.push({x:x+(b.x-x)*f,y:y+(b.y-y)*f,life:.17,color:b.color,z:e.altitude||0});if(b.pierce--<=0){b.life=0;break}}if(covered!==null&&b.life>0){b.life=0;puff(x+(b.x-x)*covered,y+(b.y-y)*covered,"#dac7ac",3)}}
 /* v0.8.1 — visible-area-aware spawning and responsive loot magnet. */
 function cameraZoom(a){return Math.max(clamp(W/510,.77,1.58),W/(2*a.halfX*1.02*.68),H/(2*a.halfY*.79*.68))}
-function cameraView(a,p,menu=false){if(a.drive){let zoom=clamp(W/565,.82,1.52),fx=1.02*zoom,fy=.79*zoom,w=W/fx,h=H/fy,left=clamp(p.x-w/2,-a.halfX-w*.12,a.halfX-w*.88),top=clamp(p.y-h*.70,-a.halfY,a.halfY-h);return {zoom,fx,fy,left,top,right:left+w,bottom:top+h}}let zoom=cameraZoom(a),fx=1.02*zoom,fy=.79*zoom,w=W/fx,h=H/fy,padX=Math.min(75,W*.20)/fx,padTop=Math.min(182,H*.29)/fy,padBottom=Math.min(84,H*.15)/fy,left=clamp(p.x-w/2,-a.halfX-padX,a.halfX+padX-w),top=clamp(p.y-h*(menu?.27:.53),-a.halfY-padTop,a.halfY+padBottom-h);return {zoom,fx,fy,left,top,right:left+w,bottom:top+h}}
+function cameraView(a,p,menu=false){if(a.compact)return pitView(a);if(a.drive){let zoom=clamp(W/565,.82,1.52),fx=1.02*zoom,fy=.79*zoom,w=W/fx,h=H/fy,left=clamp(p.x-w/2,-a.halfX-w*.12,a.halfX-w*.88),top=clamp(p.y-h*(roadMounted()?.68:.53),-a.halfY,a.halfY-h);return {zoom,fx,fy,left,top,right:left+w,bottom:top+h}}let zoom=cameraZoom(a),fx=1.02*zoom,fy=.79*zoom,w=W/fx,h=H/fy,padX=Math.min(75,W*.20)/fx,padTop=Math.min(182,H*.29)/fy,padBottom=Math.min(84,H*.15)/fy,left=clamp(p.x-w/2,-a.halfX-padX,a.halfX+padX-w),top=clamp(p.y-h*(menu?.27:.53),-a.halfY-padTop,a.halfY+padBottom-h);return {zoom,fx,fy,left,top,right:left+w,bottom:top+h}}
 function enemySpawnBounds(p,r=14){let v=cameraView(arena(),p),mx=Math.max(70,r*2.8+30),mt=Math.max(45,r*1.5+30),mb=Math.max(125,r*5.2+40);return {left:v.left-mx,right:v.right+mx,top:v.top-mt,bottom:v.bottom+mb}}
 function enemyOffscreen(e,p,r=e.r||14){let b=enemySpawnBounds(p,r);return e.x<b.left||e.x>b.right||e.y<b.top||e.y>b.bottom}
 function offscreenSpawn(p,r=14,origin=null,close=false){let a=arena(),b=enemySpawnBounds(p,r),minX=-a.halfX+r+5,maxX=a.halfX-r-5,minY=-a.halfY+r+5,maxY=a.halfY-r-5,regions=[];
@@ -491,7 +500,7 @@ function drawActorV6(e,human,project,zoom){
  if(!human&&e.type==="boss"&&newArt.titans[e.bossVariant||0]){if(Math.cos(ang)<0)ctx.scale(-1,1);ctx.drawImage(frame,-w/2,-anchor,w,h)}else if(walking&&frame.height>40&&!beast&&form.shape!=="giant"){let sw=frame.width,sh=frame.height,cut=Math.floor(sh*.63),mid=Math.floor(sw*.5),lh=h*(sh-cut)/sh,amp=(dir===0||dir===2?2.3:3.3)*zoom*scale,shift=swing*amp;ctx.drawImage(frame,0,cut,mid,sh-cut,-w/2+shift*.50,-lh-Math.max(0,swing)*2.3*zoom,w*mid/sw,lh);ctx.drawImage(frame,mid,cut,sw-mid,sh-cut,-w/2+w*mid/sw-shift*.50,-lh-Math.max(0,-swing)*2.3*zoom,w*(sw-mid)/sw,lh);ctx.drawImage(frame,0,0,sw,cut+1,-w/2,-h,w,h*(cut+1)/sh)}else ctx.drawImage(frame,-w/2,-anchor,w,h);ctx.restore();
  if(human){let gun=makeReadableSprite(newArt.weapons[selected],true,false,true);if(gun){let ww=(selected===2||selected===9?48:selected===3?28:selected===4||selected>=5?40:35)*zoom,hh=ww*gun.height/gun.width;let gx=q.x+Math.cos(ang)*12*zoom,gy=q.y-h*.55+Math.sin(ang)*10*zoom-bob;ctx.save();ctx.translate(gx,gy);let ga=Math.atan2(Math.sin(ang)*.79,Math.cos(ang)*1.02);ctx.rotate(ga);if(Math.cos(ang)<0)ctx.scale(1,-1);ctx.drawImage(gun,-ww*.20-recoil,-hh*.49,ww,hh);ctx.restore()}}
  if(!human){paintWeaponStatus(e,q,zoom,h);
- if(e.marked)canvasLabel("◆ ЦЕЛЬ",q.x,q.y-anchor-altitude-19*zoom,"#ffdc78",10);
+ if(e.marked)canvasLabel("◆ ЦЕЛЬ",q.x,q.y-anchor-altitude-19*zoom,"#ffdc78",10);else if(!human&&runObjective?.kind==="drive"&&!roadMounted()&&e.guardGate===runObjective.stage){let y=q.y-anchor-altitude-8*zoom;ctx.save();ctx.fillStyle="#ffc96b";ctx.strokeStyle="#33271d";ctx.lineWidth=1.5;ctx.beginPath();ctx.moveTo(q.x,y-5);ctx.lineTo(q.x+5,y);ctx.lineTo(q.x,y+5);ctx.lineTo(q.x-5,y);ctx.closePath();ctx.fill();ctx.stroke();ctx.restore()}
  else if(e.blessed>t)canvasLabel("+",q.x,q.y-anchor-altitude-12*zoom,"#d9a9ff",11);
  if(e.windup>0&&e.chargeTell>0)paintAttackDirection(e,project,zoom,"РЫВОК",e.chargeAngle,Math.min(210,e.speed*2.5*.85),e.windup);
  if(e.fireWindup>0)paintAttackDirection(e,project,zoom,"ВЫСТРЕЛ",e.fireAngle,110,e.fireWindup);
@@ -501,7 +510,7 @@ if(human||e.type!=="boss"&&(e.elite||e.type==="tank"||e.type==="shield")){let bw
  if(human&&t<muzzleUntil&&mode==="play"){let gx=q.x+Math.cos(ang)*29*zoom,gy=q.y-h*.55+Math.sin(ang)*10*zoom;shotFlash(gx,gy,ang,zoom,weaponKind(),clamp((muzzleUntil-t)/.11,.22,1))}
 
 }
-function drawMapHUD(p,a){if(mode!=="play"&&mode!=="pause")return;let w=86,h=70,x=W-w-13,y=H-h-19;ctx.fillStyle="#0a141bd9";ctx.fillRect(x,y,w,h);ctx.strokeStyle="#a4b7aa80";ctx.strokeRect(x,y,w,h);let px=v=>x+w/2+v/a.halfX*(w/2-4),py=v=>y+h/2+v/a.halfY*(h/2-4);ctx.fillStyle="#9aa5a580";for(let o of a.objects){let rw=o.hw?Math.max(1.2,o.hw/a.halfX*(w/2-4)):1.5,rh=o.hh?Math.max(1.2,o.hh/a.halfY*(h/2-4)):1.5;ctx.fillRect(px(o.x)-rw,py(o.y)-rh,rw*2,rh*2)}for(let e of enemies)if(e.type==="boss"&&!e.dead){ctx.fillStyle="#ff594c";ctx.strokeStyle="#fff0c9";ctx.lineWidth=1;let qx=px(e.x),qy=py(e.y);ctx.beginPath();ctx.moveTo(qx,qy-5);ctx.lineTo(qx+5,qy);ctx.lineTo(qx,qy+5);ctx.lineTo(qx-5,qy);ctx.closePath();ctx.fill();ctx.stroke()}else if(e.marked)circ(px(e.x),py(e.y),3,"#ffe17c");for(let a of activeObjectivePoints())circ(px(a.x),py(a.y),3,"#75dbe0");circ(px(p.x),py(p.y),3.7,"#b2f393");ctx.font="9px system-ui";ctx.textAlign="left";ctx.fillStyle="#d2e0d9";ctx.fillText("КАРТА",x+5,y+11)}
+function drawMapHUD(p,a){if(mode!=="play"&&mode!=="pause"||a.compact)return;let w=86,h=70,x=a.drive?13:W-w-13,y=H-h-(a.drive?87:19);ctx.fillStyle="#0a141bd9";ctx.fillRect(x,y,w,h);ctx.strokeStyle="#a4b7aa80";ctx.strokeRect(x,y,w,h);let px=v=>x+w/2+v/a.halfX*(w/2-4),py=v=>y+h/2+v/a.halfY*(h/2-4);ctx.fillStyle="#9aa5a580";for(let o of a.objects){let rw=o.hw?Math.max(1.2,o.hw/a.halfX*(w/2-4)):1.5,rh=o.hh?Math.max(1.2,o.hh/a.halfY*(h/2-4)):1.5;ctx.fillRect(px(o.x)-rw,py(o.y)-rh,rw*2,rh*2)}for(let e of enemies)if(e.type==="boss"&&!e.dead){ctx.fillStyle="#ff594c";ctx.strokeStyle="#fff0c9";ctx.lineWidth=1;let qx=px(e.x),qy=py(e.y);ctx.beginPath();ctx.moveTo(qx,qy-5);ctx.lineTo(qx+5,qy);ctx.lineTo(qx,qy+5);ctx.lineTo(qx-5,qy);ctx.closePath();ctx.fill();ctx.stroke()}else if(e.marked||a.drive&&!e.dead&&e.guardGate===runObjective?.stage)circ(px(e.x),py(e.y),3,"#ffe17c");for(let a of activeObjectivePoints())circ(px(a.x),py(a.y),3,"#75dbe0");circ(px(p.x),py(p.y),3.7,"#b2f393");ctx.font="9px system-ui";ctx.textAlign="left";ctx.fillStyle="#d2e0d9";ctx.fillText("КАРТА",x+5,y+11)}
 function hazardName(a){return a.label||({acid:"КИСЛОТА",ice:"ЛЁД",spore:"СПОРЫ",charge:"УДАР",blast:"ВЗРЫВ",emerge:"ИЗ-ПОД ЗЕМЛИ",dive:"ПИКИРОВАНИЕ",environment:"ОБВАЛ"}[a.effect]||"ОПАСНОСТЬ")}
 function canvasLabel(label,x,y,color="#fff2dc",size=11){ctx.save();ctx.font="800 "+size+"px system-ui";ctx.textAlign="center";let w=ctx.measureText(label).width+12;ctx.fillStyle="#13171ce8";ctx.fillRect(x-w/2,y-size-4,w,size+8);ctx.fillStyle=color;ctx.fillText(label,x,y);ctx.restore()}
 function paintHazards(project){
@@ -522,16 +531,16 @@ function paintHazards(project){
 function drawLootIcon(x,y){ctx.save();ctx.shadowColor="#e9c66e";ctx.shadowBlur=highEffects()?10:0;ctx.fillStyle="#554020";ctx.fillRect(x-13,y-17,26,17);ctx.fillStyle="#c1a05d";ctx.fillRect(x-13,y-17,26,5);ctx.strokeStyle="#f1d895";ctx.lineWidth=1.5;ctx.strokeRect(x-13,y-17,26,17);ctx.fillStyle="#f4d17e";ctx.fillRect(x-2,y-13,4,8);ctx.restore()}
 function drawV6(){
  let a=arena(),p=mode==="menu"?{x:0,y:0,hp:100,maxHP:100,drone:0}:player||{x:0,y:0,hp:100,maxHP:100,drone:0},view=cameraView(a,p,mode==="menu"),{zoom,fx,fy}=view,px=x=>(x-view.left)*fx,py=y=>(y-view.top)*fy,project=(x,y)=>({x:px(x),y:py(y)});
- frameClock+=renderDelta;ctx.setTransform(dpr,0,0,dpr,0,0);if(a.drive)drawDriveGround(a,view);else{drawOuterTerrain(a,view);if(!groundCanvas||paintedMap!==a.id)makePaintedMap(a);drawVisibleGround(a,view)}
+ frameClock+=renderDelta;ctx.setTransform(dpr,0,0,dpr,0,0);if(a.drive)drawDriveGround(a,view);else{drawOuterTerrain(a,view);if(!groundCanvas||paintedMap!==a.id)makePaintedMap(a);drawVisibleGround(a,view);if(a.compact)paintPitBoundary(project,view,a)}
  let visible=(x,y,m=90)=>px(x)>-m&&px(x)<W+m&&py(y)>-m&&py(y)<H+m,combat=mode!=="menu";
  if(combat)for(let c of corpses){if(!visible(c.x,c.y))continue;let f=makeReadableSprite(actorFrame(c,false,c.dir),false,c.type==="boss");if(!f)continue;let size=actorDimensions(c,false,f,zoom),hh=size.h*(size.beast?.80:.55),ww=size.w*(size.beast?.80:.85);ctx.save();ctx.translate(px(c.x),py(c.y));ctx.rotate(c.rot);ctx.globalAlpha=.65*clamp(c.life/2,0,1);if(highEffects())ctx.filter="brightness(.63) saturate(.72)";ctx.drawImage(f,-ww/2,-hh/2,ww,hh);ctx.restore()}
  if(combat&&p.magnetPulse>0&&p.magnetPulse>.7){let q=project(p.x,p.y);canvasLabel("ОПЫТ ПРИТЯГИВАЕТСЯ",q.x,q.y+22*zoom,"#a6f1ff",11)}
  if(combat)for(let g of gems){if(!visible(g.x,g.y))continue;let q=project(g.x,g.y),r=g.xp>=10?7:4.4,bob=Math.sin(frameClock*3+g.x*.04)*1.5;ctx.save();if(g.pull){let a=Math.atan2(q.y-py(p.y),q.x-px(p.x));ctx.strokeStyle="#8ce9ff99";ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(q.x,q.y-r);ctx.lineTo(q.x+Math.cos(a)*15,q.y-r+Math.sin(a)*15);ctx.stroke()}ctx.shadowColor=g.xp>=10?"#ffcd72":"#57d6ff";ctx.shadowBlur=0;ctx.strokeStyle="#10253b";ctx.lineWidth=1.5;ctx.fillStyle=g.xp>=10?"#ffe15a":"#42dfff";ctx.beginPath();ctx.moveTo(q.x,q.y-r*1.6-bob);ctx.lineTo(q.x+r,q.y-bob);ctx.lineTo(q.x,q.y+r*.6-bob);ctx.lineTo(q.x-r,q.y-bob);ctx.closePath();ctx.stroke();ctx.fill();ctx.strokeStyle="#f1ffff";ctx.lineWidth=.9;ctx.beginPath();ctx.moveTo(q.x,q.y-r*1.35-bob);ctx.lineTo(q.x-r*.55,q.y-bob);ctx.lineTo(q.x,q.y+r*.37-bob);ctx.stroke();ctx.restore()}
  if(combat){paintWeaponZones(project,zoom);paintHazards(project);if(a.drive)paintDriveMarkers(project,view);else paintObjectiveMarkers(project,view,p);for(let c of loot)if(visible(c.x,c.y))drawLootIcon(px(c.x),py(c.y))}
- let list=[];for(let o of a.objects){if(!visible(o.x,o.y,Math.max(245,o.h*zoom)))continue;list.push({y:o.y+(o.hh||o.r*.22),draw:()=>drawSectorObject(o,project,zoom,fx,fy)})}
+ let list=[];for(let o of a.objects){if(o.gateBarrier||!visible(o.x,o.y,Math.max(245,o.h*zoom)))continue;list.push({y:o.y+(o.hh||o.r*.22),draw:()=>drawSectorObject(o,project,zoom,fx,fy)})}
  if(combat)for(let e of enemies)if(!e.dead&&visible(e.x,e.y,e.type==="boss"?640:230))list.push({y:e.air?e.y+10000:e.submerged?e.y-10000:e.y,draw:()=>drawActorV6(e,false,project,zoom)});
- list.push({y:p.y,draw:()=>a.drive&&combat?paintDriveVehicle(p,project,zoom):drawActorV6(p,true,project,zoom)});
- if(combat)for(let i=0;i<(p.drone||0);i++){let angle=t*1.5+i*6.28/p.drone,x=p.x+Math.cos(angle)*49,y=p.y+Math.sin(angle)*49;list.push({y,draw:()=>{ctx.save();ctx.translate(px(x),py(y)-30*zoom);ctx.rotate(angle);ctx.fillStyle="#28383d";ctx.fillRect(-13*zoom,-4,26*zoom,8);ctx.fillStyle="#6794a1";ctx.fillRect(-6,-8,12,16);ctx.shadowColor="#50d9ff";ctx.shadowBlur=highEffects()?9:0;circ(0,0,4.5,"#8cecfd");ctx.restore()}})}
+ if(a.drive&&combat)drawParkedCars(runObjective,project,zoom,visible,list);list.push({y:p.y,draw:()=>a.drive&&combat&&roadMounted()?paintDriveVehicle(p,project,zoom):drawActorV6(p,true,project,zoom)});
+ if(combat&&!roadMounted())for(let i=0;i<(p.drone||0);i++){let angle=t*1.5+i*6.28/p.drone,x=p.x+Math.cos(angle)*49,y=p.y+Math.sin(angle)*49;list.push({y,draw:()=>{ctx.save();ctx.translate(px(x),py(y)-30*zoom);ctx.rotate(angle);ctx.fillStyle="#28383d";ctx.fillRect(-13*zoom,-4,26*zoom,8);ctx.fillStyle="#6794a1";ctx.fillRect(-6,-8,12,16);ctx.shadowColor="#50d9ff";ctx.shadowBlur=highEffects()?9:0;circ(0,0,4.5,"#8cecfd");ctx.restore()}})}
  list.sort((a,b)=>a.y-b.y);for(let o of list)o.draw();
  if(combat){paintHostileShots(project,zoom);for(let b of bullets){if(visible(b.x,b.y,70))paintWeaponProjectile(b,project,zoom)}paintWeaponEffects(project,zoom,p);
  for(let q of particles){if(!visible(q.x,q.y))continue;ctx.globalAlpha=clamp(q.life*3,0,1);circ(px(q.x),py(q.y)-q.life*18,2.1*zoom,q.color)}ctx.globalAlpha=1;
@@ -593,7 +602,8 @@ function actorDimensions(e,human,frame,zoom=1){
 }
 const ENEMY_BY_CODE=Object.fromEntries(Object.entries(ENEMY_TYPES).map(([id,e])=>[e.code,id]));
 const OBJECTIVE_KINDS={
- drive:{name:"Автопробег",help:"Двигайтесь на бронемашине к эвакуации. Рулите влево/вправо, вверх — ускорение, вниз — торможение. Объезжайте препятствия, тараньте заражённых, берегите прочность. Победа сразу на финише."},
+ drive:{name:"Конвой · ворота",help:"Управляйте машиной джойстиком в любом направлении и давите наземных врагов. У закрытого блокпоста герой автоматически выходит. Пешком зачистите охрану, вернитесь за оставшимися врагами, если нужно, и откройте ворота у пульта. За воротами ждёт следующая машина. В старую сесть нельзя. Откройте три блокпоста и доедьте до финиша."},
+ pit:{name:"Арена босса",help:"Вся замкнутая арена помещается на экране. Босс появляется в начале боя. Из входов по периметру прибывают группы врагов. Победа после уничтожения босса, без ожидания таймера."},
  clear:{name:"Зачистка секторов",help:"Дойдите до отмеченного сектора, уничтожьте конечную группу противников, затем двигайтесь к следующей точке. В последнем секторе есть страж. Победа после уничтожения всех врагов, без ожидания таймера."},
  survive:{name:"Выживание",help:"Переживите все волны и уничтожьте назначенных боссов."},
  hunt:{name:"Охота",help:"Уничтожайте отмеченных золотом особей. Они сильнее обычных."},
@@ -637,12 +647,259 @@ const CAMPAIGN_DATA=[
 const campaignMission=m=>CAMPAIGN_DATA[m]||CAMPAIGN_DATA[0];
 /* Campaign traversal & sector clearing. All mechanics and visuals are original. */
 const DRIVE_MISSIONS={
- 4:{art:0,name:"Бульвар эвакуации",distance:7600,roadWidth:390,surface:0,kind:"street",base:147,bends:[0,80,-105,100,-45,60,0]},
- 17:{art:1,name:"Полярный перевал",distance:8400,roadWidth:420,surface:19,kind:"snowroad",base:136,bends:[0,-95,120,-100,95,-65,0]},
- 25:{art:2,name:"Караванный тракт",distance:9100,roadWidth:440,surface:27,kind:"trail",base:162,bends:[0,115,-90,105,-120,70,0]}
+ 4:{art:0,name:"Блокпосты города",distance:6450,roadWidth:390,surface:0,kind:"street",base:147,bends:[0,80,-105,100,-45,60,0]},
+ 17:{art:1,name:"Полярный конвой",distance:7150,roadWidth:420,surface:19,kind:"snowroad",base:136,bends:[0,-95,120,-100,95,-65,0]},
+ 25:{art:2,name:"Караван через форты",distance:7900,roadWidth:440,surface:27,kind:"trail",base:162,bends:[0,115,-90,105,-120,70,0]}
 };
 const CLEAR_MISSIONS=new Set([2,6,12,22,29]);
-function campaignTask(m){return DRIVE_MISSIONS[m]?"drive":CLEAR_MISSIONS.has(m)?"clear":CAMPAIGN_DATA[m]?.objective||"survive"}
+/* Original traversal routes: one-way vehicle stages and pedestrian objectives. */
+const PIT_MISSIONS={7:{name:"Яма панцирника",variant:2},14:{name:"Логово матки",variant:5},26:{name:"Кратер титана",variant:7}};
+function roadMounted(){return runObjective?.kind==="drive"&&runObjective.seated===true}
+function rebuildObjectGrid(a){
+ a.grid=new Map();a.nav=new Map();a.navField=null;
+ for(let o of a.objects){
+  let rx=o.hw||o.r,ry=o.hh||o.r;
+  for(let ix=Math.floor((o.x-rx-90)/a.cell);ix<=Math.floor((o.x+rx+90)/a.cell);ix++)for(let iy=Math.floor((o.y-ry-90)/a.cell);iy<=Math.floor((o.y+ry+90)/a.cell);iy++){
+   let k=ix+","+iy;if(!a.grid.has(k))a.grid.set(k,[]);a.grid.get(k).push(o)
+  }
+ }
+}
+function setupDriveGates(a){
+ let d=a.drive;d.gates=[.25,.51,.77].map((fraction,i)=>{
+  let y=d.startY-d.distance*fraction,x=roadCenter(a,y),side=(i+d.art)%2?1:-1;
+  return {i,x,y,side,stopY:y+370,console:{x:x+side*(d.roadWidth*.29),y:y+73},next:{x:roadCenter(a,y-122),y:y-122,yaw:0},opened:false,guards:0,hold:0}
+ });
+ // Keep the crossing, control point and parked vehicles free from random props.
+ a.objects=a.objects.filter(o=>!d.gates.some(g=>Math.abs(o.y-g.y)<420));
+ for(let g of d.gates){
+  let left=g.x-d.roadWidth*.5,right=g.x+d.roadWidth*.5;
+  for(let side of [-1,1]){
+   let def=MAP_OBJECTS[side===g.side?"f":"G"],scale=side===g.side?.42:.58,hw=def.hw*scale,hh=def.hh*scale;
+   a.objects.push({x:g.x+side*(d.roadWidth*.43),y:g.y+210,hw,hh,r:Math.hypot(hw,hh),h:def.h*scale,art:def.art,type:0,rect:true,wall:!!def.wall,orientation:def.orientation,ch:side===g.side?"f":"G"})
+  }
+  for(let [lo,hi,panel] of [[-a.halfX,left,false],[left,right,true],[right,a.halfX,false]]){
+   if(hi-lo<4)continue; a.objects.push({x:(hi+lo)/2,y:g.y,hw:(hi-lo)/2,hh:12,r:(hi-lo)/2,h:55,rect:true,gateBarrier:true,gateIndex:g.i,gatePanel:panel,ch:"-"});
+  }
+ }
+ rebuildObjectGrid(a)
+}
+function roadEnemyPoint(a,x,y,r){
+ for(let i=0;i<36;i++){let th=i*2.39996,rr=i===0?0:Math.ceil(i/7)*28,u=x+Math.cos(th)*rr,v=y+Math.sin(th)*rr;if(!blocked(u,v,r))return{x:u,y:v}}
+ return null
+}
+function populateRoad(c){
+ let a=arena(),d=a.drive,rand0=arenaSeed(8142+a.id*321),mixes=campaignMission(mission).waves,progress=0;
+ const suitable=type=>!["flyer","burrower","volatile"].includes(type);
+ const spawnRoad=(x,y,type,guard=-1)=>{
+  let r=ENEMY_TYPES[type]?.stats?.[2]||13,at=roadEnemyPoint(a,x,y,r+3);if(!at)return;
+  let e=spawnV7(type,0,null,{point:at});if(!e)return;
+  e.roadMember=true;e.guardGate=guard;e.dormant=true;e.siege=false;if(guard>=0){c.gates[guard].guards++;let floor=player.damage*1.1+bossDPS(player)*(type==="tank"||type==="shield"?.48:.23);if(e.hp<floor){e.hp=e.maxHP=Math.round(floor);if(type==="shield")e.guard=e.maxGuard=e.hp*.52}}
+ };
+ // Each vehicle section has pre-existing groups in the lanes and on the shoulders.
+ let previous=d.startY;
+ for(let stage=0;stage<=c.gates.length;stage++){
+  let finish=stage<c.gates.length?c.gates[stage].stopY:d.finishY;
+  let span=previous-finish,groups=Math.min(6,Math.max(3,Math.floor(span/235))),n=mission>=20?7:6,mix=mixes[Math.min(5,stage*2)].filter(suitable);if(!mix.length)mix=["walker","runner"];
+  for(let i=0;i<groups;i++){let y=previous-span*(i+1)/(groups+1),x=roadCenter(a,y);
+   for(let j=0;j<n;j++){let type=mix[Math.floor(rand0()*mix.length)];spawnRoad(x+(rand0()-.5)*d.roadWidth*.77,y+(rand0()-.5)*95,type)}
+  }
+  if(stage===c.gates.length)break;
+  let gate=c.gates[stage],count=(mission<10?14:mission<20?17:20)+stage*3,gmix=mixes[Math.min(5,stage*2+1)].filter(suitable);if(!gmix.length)gmix=["walker","tank"];
+  // A fixed garrison is placed on the pedestrian side of the barrier. No waves refill it.
+  for(let j=0;j<count;j++){let x=gate.x+(rand0()-.5)*d.roadWidth*.93,y=gate.y+65+rand0()*220;spawnRoad(x,y,j===0?"tank":gmix[j%gmix.length],stage)}
+  previous=gate.next.y
+ }
+ c.totalEnemies=enemies.length
+}
+function initializeDriveV17(c){
+ let a=arena(),d=a.drive,p=player;
+ c.progress=0;c.total=d.distance;c.distance=0;c.checkpoint=0;c.done=false;c.ramCount=0;c.crashes=0;c.stage=0;c.speed=0;c.damageAt=0;c.gates=d.gates;c.seated=true;c.parked=[];c.footHP=p.hp;c.footMax=p.maxHP;c.vehicleMax=Math.round(Math.max(220,p.maxHP*2.1));c.vehicle={x:roadCenter(a,d.startY),y:d.startY,yaw:0,hp:c.vehicleMax,maxHP:c.vehicleMax};c.startedAt=t;
+ p.x=c.vehicle.x;p.y=c.vehicle.y;p.r=26;p.navRadius=26;p.hp=p.maxHP=c.vehicleMax;p.vx=p.vy=0;p.driveYaw=0;runTargetBosses=0;previousX=p.x;previousY=p.y;
+ // Enemies are created only after the mission state is installed.
+}
+function saveCarHealth(c,p){
+ let gained=Math.max(0,p.maxHP-c.vehicle.maxHP);if(gained){c.footMax+=gained;c.footHP=Math.min(c.footMax,c.footHP+gained)}
+ c.vehicle={x:p.x,y:p.y,yaw:p.driveYaw||0,hp:Math.max(0,p.hp),maxHP:p.maxHP};c.vehicleMax=Math.max(c.vehicleMax,p.maxHP)
+}
+function roadDisembark(c,p){
+ if(!c.seated)return;saveCarHealth(c,p);c.parked.push({...c.vehicle,abandoned:true});c.seated=false;c.speed=0;
+ p.hp=Math.max(1,c.footHP);p.maxHP=c.footMax;p.r=14;delete p.navRadius;p.vx=p.vy=0;
+ let g=c.gates[c.stage],a=arena(),pos=roadEnemyPoint(a,p.x+g.side*57,p.y-40,14);
+ if(pos){p.x=pos.x;p.y=pos.y}resolveArena(p);
+ announce("ПЕШКОМ · ОХРАНА ВОРОТ "+(g.i+1));forceDraw=true;updateHUD()
+}
+function roadBoard(){
+ let c=runObjective,p=player;if(mode!=="play"||c?.kind!=="drive"||c.seated||c.stage>=c.gates.length)return;
+ let g=c.gates[c.stage];if(!g.opened||dist(p,g.next)>77)return;
+ c.footHP=p.hp;c.footMax=p.maxHP;c.stage++;c.seated=true;c.speed=0;
+ c.vehicleMax=Math.max(c.vehicleMax,Math.round(p.maxHP*2.1));c.vehicle={...g.next,hp:c.vehicleMax,maxHP:c.vehicleMax};
+ p.x=g.next.x;p.y=g.next.y;p.vx=p.vy=0;p.r=p.navRadius=26;p.maxHP=p.hp=c.vehicleMax;p.driveYaw=0;resolveArena(p);announce("СЛЕДУЮЩАЯ МАШИНА · ТАРАНЬТЕ ОРДУ");updateHUD();forceDraw=true
+}
+function guardsRemaining(g){return enemies.reduce((n,e)=>n+(!e.dead&&e.guardGate===g.i?1:0),0)}
+function roadOpenGate(){
+ let c=runObjective,p=player;if(mode!=="play"||c?.kind!=="drive"||c.seated||c.stage>=c.gates.length)return;
+ let g=c.gates[c.stage];if(g.opened||dist(p,g.console)>76||guardsRemaining(g)>0)return;
+ g.opened=true;c.checkpoint++;
+ let a=arena();a.objects=a.objects.filter(o=>!(o.gatePanel&&o.gateIndex===g.i));rebuildObjectGrid(a);
+ puff(g.console.x,g.console.y,"#83efaa",16);announce("ВОРОТА "+(g.i+1)+" ОТКРЫТЫ · МАШИНА ВПЕРЕДИ");forceDraw=true;updateHUD()
+}
+function roadInteract(){
+ let c=runObjective;if(!c||c.kind!=="drive"||c.seated||c.stage>=c.gates.length)return;
+ let g=c.gates[c.stage];if(g.opened)roadBoard();else roadOpenGate()
+}
+function vehicleMoveV17(dt,p,dx,dy){
+ let c=runObjective,a=arena(),d=a.drive,g=c.gates[c.stage],l=Math.max(1,Math.hypot(dx,dy)),m=Math.hypot(dx,dy),speed=d.base*(1.72+Math.min(.36,p.speed/950)),acc=Math.min(1,dt*10);
+ let vx=dx/l*speed,vy=dy/l*speed;if(p.chilledUntil>t){vx*=.78;vy*=.78}
+ p.vx+=(vx-(p.vx||0))*acc;p.vy+=(vy-(p.vy||0))*acc;
+ if(m<.08&&Math.hypot(p.vx,p.vy)<5)p.vx=p.vy=0;
+ let ox=p.x,oy=p.y,targetX=p.x+p.vx*dt,targetY=p.y+p.vy*dt;
+ // A mounted stage ends at the foot-only checkpoint, even if the driver tries to bypass the road.
+ let arrived=g&&targetY<=g.stopY;
+ p.x=targetX;p.y=arrived?g.stopY:targetY;resolveArena(p);
+ if(g&&p.y<g.stopY)p.y=g.stopY;
+ let mx=p.x-ox,my=p.y-oy;c.speed=Math.hypot(mx,my)/Math.max(dt,.001);
+ if(Math.hypot(p.x-targetX,p.y-(arrived?g.stopY:targetY))>2&&m>.1&&t>c.damageAt){c.damageAt=t+.8;c.crashes++;if(!options.practice)p.hp=Math.max(0,p.hp-Math.max(2,p.maxHP*.013)*(1-p.armor));p.flash=.12}
+ if(c.speed>15){let goal=Math.atan2(mx,-my),delta=Math.atan2(Math.sin(goal-(p.driveYaw||0)),Math.cos(goal-(p.driveYaw||0)));p.driveYaw=(p.driveYaw||0)+delta*Math.min(1,dt*9)}
+ p.moving=Math.hypot(mx,my);c.vehicle.x=p.x;c.vehicle.y=p.y;c.vehicle.yaw=p.driveYaw;c.vehicle.hp=p.hp;
+ if(c.speed>32)for(let e of enemies){if(e.dead||e.submerged||e.air||e.type==="boss")continue;let r=p.r+e.r+5;if(segTime(ox,oy,p.x,p.y,e.x,e.y,r)!==null)ramEnemyV17(p,e)}
+ if(arrived&&p.hp>0){roadDisembark(c,p);return}
+ if(!g&&p.y<=d.finishY+6){c.done=true;c.distance=c.total;c.progress=c.total;announce("КОНВОЙ ДОСТИГ ЭВАКУАЦИИ")}
+}
+function ramEnemyV17(p,e){
+ let c=runObjective;if(!roadMounted()||c.speed<32||e.dead||e.air||e.submerged||e.type==="boss")return false;
+ c.ramCount++;e.dormant=false;damage(e,e.hp+e.maxHP+1,true);puff(e.x,e.y,"#cf9b64",3);
+ if(c.ramCount%5===0)fx("burst",{x:e.x,y:e.y,r:27,color:"#ffd19b",variant:"crash"},.23);
+ return true
+}
+function driveWaveStepV17(dt){
+ let c=runObjective,a=arena(),d=a.drive,p=player;
+ if(!c||c.done)return;
+ // Distance tracks the furthest point travelled, not only the current player coordinate.
+ c.distance=Math.max(c.distance,clamp(d.startY-p.y,0,d.distance));c.progress=c.distance;
+ let next=Math.min(5,Math.floor(c.distance/d.distance*6));runWave=wave=next;
+ for(let e of enemies){if(!e.dormant||e.dead)continue;
+  if(e.guardGate>=0&&c.seated&&e.guardGate>=c.stage)continue;
+  if(dist(e,p)<490||!enemyOffscreen(e,p))e.dormant=false
+ }
+ // No replacement spawns and no removal at distance. A group left behind remains on the route.
+ if(!c.seated&&c.stage<c.gates.length){
+  let g=c.gates[c.stage];if(!g.opened&&guardsRemaining(g)===0&&dist(p,g.console)<61){
+   g.hold+=dt;if(g.hold>=1.15)roadOpenGate()
+  }else if(!g.opened)g.hold=0;
+ }
+}
+function roadTaskText(c){
+ if(c.done)return "Эвакуация завершена · таранов "+c.ramCount;
+ if(c.seated)return c.stage<c.gates.length?"На машине · давите врагов · ворота "+(c.stage+1)+"/3":"На машине · к финишу · таранов "+c.ramCount;
+ let g=c.gates[c.stage],remaining=guardsRemaining(g);
+ if(g.opened)return "Ворота открыты · сядьте в следующую машину";
+ return remaining?"ПЕШКОМ · охрана ворот: "+remaining+" · "+c.checkpoint+"/3 открыто":"ПЕШКОМ · к пульту ворот "+(g.i+1)
+}
+function updateRoadControls(){
+ const box=$("#road-controls"),action=$("#road-action"),status=$("#road-instruction"),c=runObjective;
+ if(mode!=="play"||c?.kind!=="drive"){box.style.display="none";return}
+ box.style.display="flex";
+ if(c.seated){action.style.display="none";status.textContent="Держите палец на поле и направляйте машину · тараны "+c.ramCount;return}
+ let g=c.gates[c.stage],n=guardsRemaining(g);action.style.display="block";action.disabled=false;
+ if(g.opened){action.textContent="Сесть в следующую машину";action.disabled=dist(player,g.next)>77;status.textContent=action.disabled?"Пройдите через ворота к машине впереди":"Машина готова · нажмите кнопку"}
+ else{action.textContent=n?"Охрана: осталось "+n:"Открыть ворота";action.disabled=n>0||dist(player,g.console)>76;status.textContent=n?"Зачистите охрану пешком · можно вернуться назад":action.disabled?"Подойдите к жёлтому пульту ворот":"Нажмите кнопку или постойте у пульта"}
+}
+function paintRoadGate(g,project,view,a){
+ let q=project(g.x,g.y),left=project(-a.halfX,g.y).x,right=project(a.halfX,g.y).x,l=project(g.x-a.drive.roadWidth*.5,g.y).x,r=project(g.x+a.drive.roadWidth*.5,g.y).x;
+ let h=35*view.zoom,y=q.y;
+ // Massive side fences and a motorized steel gate. The open panel is retracted fully.
+ ctx.save();ctx.lineJoin="round";
+ function fence(x1,x2,color,gate=false){
+  if(x2<x1||x2<0||x1>W)return;
+  ctx.fillStyle="#101c25a0";ctx.fillRect(x1,y-4*view.zoom,x2-x1,11*view.zoom);
+  ctx.fillStyle=color;ctx.fillRect(x1,y-h,x2-x1,h);ctx.strokeStyle="#26353b";ctx.lineWidth=2;ctx.strokeRect(x1,y-h,x2-x1,h);
+  ctx.strokeStyle=gate?"#c5a26d":"#a6afb1";ctx.lineWidth=2.2;
+  for(let x=Math.max(x1,Math.floor((0-x1)/30)*30+x1);x<x2&&x<W+40;x+=Math.max(14,32*view.zoom)){ctx.beginPath();ctx.moveTo(x,y-h+2);ctx.lineTo(x,y-1);ctx.stroke()}
+  ctx.strokeStyle="#18242b";ctx.lineWidth=4;ctx.beginPath();ctx.moveTo(x1,y-h+3);ctx.lineTo(x2,y-h+3);ctx.moveTo(x1,y-h*.33);ctx.lineTo(x2,y-h*.33);ctx.stroke()
+ }
+ fence(left,l,"#626e6b");fence(r,right,"#626e6b");
+ if(!g.opened)fence(l,r,"#735849",true);else{ctx.strokeStyle="#5cf1a8";ctx.lineWidth=3;ctx.setLineDash([12,7]);ctx.beginPath();ctx.moveTo(l,y);ctx.lineTo(r,y);ctx.stroke();ctx.setLineDash([])}
+ for(let x of [l,r]){ctx.fillStyle="#35464c";ctx.fillRect(x-9*view.zoom,y-h*1.25,18*view.zoom,h*1.38);ctx.fillStyle=g.opened?"#8aff9f":"#ff8b67";ctx.fillRect(x-5*view.zoom,y-h*1.13,10*view.zoom,6*view.zoom)}
+ ctx.restore();canvasLabel((g.opened?"ОТКРЫТО":"ВОРОТА "+(g.i+1)+" · ЗАКРЫТО"),clamp(q.x,95,W-95),y-h-8,g.opened?"#96f4b4":"#ffd28c",11)
+}
+function paintDriveMarkersV17(project,view){
+ let c=runObjective,a=arena(),d=a.drive;
+ for(let g of c.gates){
+  let q=project(g.x,g.y);if(q.y>H+130||q.y<-130)continue;paintRoadGate(g,project,view,a);
+  if(!g.opened&&g.i===c.stage){let u=project(g.console.x,g.console.y);ctx.save();ctx.fillStyle="#c8a951";ctx.strokeStyle="#251e17";ctx.lineWidth=3;ctx.fillRect(u.x-12,u.y-21,24,24);ctx.strokeRect(u.x-12,u.y-21,24,24);ctx.fillStyle=guardsRemaining(g)?"#e58b48":"#7ef6a1";ctx.fillRect(u.x-7,u.y-15,14,9);ctx.restore();canvasLabel("ПУЛЬТ ВОРОТ",u.x,u.y+22,"#ffe09b",10)}
+  if(g.i===c.stage&&c.seated){let q=project(g.x,g.stopY),w=d.roadWidth*view.fx;ctx.save();ctx.strokeStyle="#f1ca64";ctx.lineWidth=3;ctx.setLineDash([11,8]);ctx.beginPath();ctx.moveTo(q.x-w/2,q.y);ctx.lineTo(q.x+w/2,q.y);ctx.stroke();ctx.setLineDash([]);ctx.restore();canvasLabel("ДАЛЬШЕ ПЕШКОМ",q.x,q.y-13,"#ffe8a3",11)}
+ }
+ let objective=null,label="";
+ if(c.seated){let g=c.gates[c.stage];objective=g?{x:g.x,y:g.stopY}:{x:roadCenter(a,d.finishY),y:d.finishY};label=g?"БЛОКПОСТ":"ФИНИШ"}
+ else {let g=c.gates[c.stage];if(g){if(g.opened){objective=g.next;label="МАШИНА"}else{let remaining=enemies.filter(e=>!e.dead&&e.guardGate===g.i).sort((a,b)=>dist(a,player)-dist(b,player));objective=remaining[0]||g.console;label=remaining.length?"ОХРАНА":"ПУЛЬТ"}}}
+ if(objective){let q=project(objective.x,objective.y),origin=project(player.x,player.y);if(q.x<28||q.x>W-28||q.y<Math.min(190,H*.28)||q.y>H-85){let x=clamp(q.x,58,W-58),y=clamp(q.y,Math.min(202,H*.31),H-105),th=Math.atan2(q.y-origin.y,q.x-origin.x);ctx.save();ctx.translate(x,y);ctx.rotate(th);ctx.fillStyle="#ffd78b";ctx.strokeStyle="#2a251e";ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(12,0);ctx.lineTo(-8,-8);ctx.lineTo(-4,0);ctx.lineTo(-8,8);ctx.closePath();ctx.fill();ctx.stroke();ctx.restore();canvasLabel(label,x,y+19,"#ffdf95",10)}}
+ let f=project(roadCenter(a,d.finishY),d.finishY);if(f.y>=-30&&f.y<=H+40){ctx.save();ctx.strokeStyle="#87f3bb";ctx.setLineDash([10,8]);ctx.lineWidth=4;ctx.beginPath();ctx.moveTo(f.x-d.roadWidth/2*view.fx,f.y);ctx.lineTo(f.x+d.roadWidth/2*view.fx,f.y);ctx.stroke();ctx.restore();canvasLabel("ФИНИШ",f.x,f.y-14,"#9ff9cd",12)}
+}
+function drawParkedCars(c,project,zoom,visible,list){
+ let g=c.gates[c.stage];
+ let cars=c.parked.slice();
+ if(!c.seated&&g)cars.push({...g.next,hp:c.vehicleMax,maxHP:c.vehicleMax,next:true,locked:!g.opened});
+ for(let car of cars){if(!visible(car.x,car.y,120))continue;list.push({y:car.y,draw:()=>{paintDriveVehicle({...car,driveYaw:car.yaw},project,zoom);let q=project(car.x,car.y);canvasLabel(car.abandoned?"ОСТАВЛЕНА":car.locked?"ЗА ВОРОТАМИ":"СЛЕДУЮЩАЯ МАШИНА",q.x,q.y+36*zoom,car.abandoned?"#bec6c4":car.locked?"#e9c793":"#9dffd0",10)}})}
+}
+
+/* Compact fixed-camera containment arenas. Entry doors at the boundaries, never teleport into the middle. */
+function pitPadding(){return {top:Math.min(H*.49,H<620?200:247),bottom:Math.min(44,H*.08)}}
+function makePitArena(id){
+ let theme=ARENA_THEMES[missionRegion(id)],pad=pitPadding(),z=clamp(W/650,.58,1.12),halfX=Math.max(235,(W-24)/(2*1.02*z)),halfY=Math.max(230,(H-pad.top-pad.bottom)/(2*.79*z)),cell=145,objects=[],zones=[],seed=28314+id*497;
+ let kinds=[["G","-"],["K","-"],["P","T"],["N","R"],["K","L"],["S","-"]][missionRegion(id)],a={id,theme,halfX,halfY,objects,zones,cell,seed,variant:id%3,paths:[],areas:[],sector:PIT_MISSIONS[id]?.name||"Изолятор · арена",compact:true,ports:[]};
+ // Four entry points split across the sides; broad unobstructed central fighting space.
+ a.ports=[{x:-halfX,y:0,side:"left"},{x:halfX,y:0,side:"right"},{x:0,y:-halfY,side:"top"},{x:0,y:halfY,side:"bottom"}];
+ let pts=[[-.70,-.65],[.70,-.65],[-.70,.65],[.70,.65]],random=arenaSeed(seed);
+ for(let i=0;i<pts.length;i++){let def=MAP_OBJECTS[kinds[i%2]],s=halfX<350?.48:.68,x=pts[i][0]*halfX,y=pts[i][1]*halfY;objects.push({x,y,hw:def.hw*s,hh:def.hh*s,r:Math.hypot(def.hw,def.hh)*s,h:def.h*s,art:def.art,type:0,rect:true,wall:!!def.wall,orientation:def.orientation,ch:kinds[i%2]})}
+ let yardKind=["plaza","plate","understory","ice","platform","sandstone"][missionRegion(id)];
+ a.areas=[{kind:yardKind,x:0,y:0,rx:halfX*.91,ry:halfY*.88}];
+ a.landmark=null;rebuildObjectGrid(a);return a
+}
+function pitView(a){
+ let pad=pitPadding(),zoom=Math.max(.12,Math.min((W-20)/(2*a.halfX*1.02),Math.max(80,H-pad.top-pad.bottom)/(2*a.halfY*.79))),fx=1.02*zoom,fy=.79*zoom;
+ let left=-W/(2*fx),pixelH=2*a.halfY*fy,topPixels=pad.top+Math.max(0,(H-pad.top-pad.bottom-pixelH)/2),top=-a.halfY-topPixels/fy;
+ return{zoom,fx,fy,left,top,right:left+W/fx,bottom:top+H/fy}
+}
+function pitSpawn(p,r,origin=null,opts={}){
+ let a=arena(),ports=a.ports,best=null,score=-Infinity;
+ if(origin){for(let i=0;i<10;i++){let angle=i*2.39996,rr=origin.r+r+25,x=origin.x+Math.cos(angle)*rr,y=origin.y+Math.sin(angle)*rr;if(!blocked(x,y,r)&&dist({x,y},p)>65)return{x,y}}}
+ let start=opts.boss?[0,1,3][Math.floor(Math.random()*3)]:(a.portCursor=(a.portCursor??-1)+1)%ports.length;
+ for(let i=0;i<24;i++){
+  let g=ports[(start+i)%4],offset=(i<4?0:(Math.random()-.5)*Math.min(92,a.halfX*.26)),x=g.x,y=g.y,edge=r+8;
+  if(g.side==="left"){x+=edge;y+=offset}else if(g.side==="right"){x-=edge;y+=offset}else if(g.side==="top"){y+=edge;x+=offset}else{y-=edge;x+=offset}
+  if(blocked(x,y,Math.min(r,25)))continue;
+  let d=dist({x,y},p),s=d+Math.random()*65;if(d>(opts.boss?150:115))return {x,y};if(d>80&&s>score){best={x,y};score=s}
+ }
+ return best
+}
+function paintPitBoundary(project,view,a){
+ let tl=project(-a.halfX,-a.halfY),br=project(a.halfX,a.halfY),m=8,door=74*view.zoom;
+ ctx.save();ctx.fillStyle="#0b141a";ctx.fillRect(0,0,W,Math.max(0,tl.y));ctx.fillRect(0,br.y,W,H-br.y);ctx.fillRect(0,tl.y,Math.max(0,tl.x),br.y-tl.y);ctx.fillRect(br.x,tl.y,W-br.x,br.y-tl.y);
+ ctx.strokeStyle="#18242a";ctx.lineWidth=9;ctx.strokeRect(tl.x,tl.y,br.x-tl.x,br.y-tl.y);ctx.strokeStyle="#8d9d97";ctx.lineWidth=2;ctx.strokeRect(tl.x,tl.y,br.x-tl.x,br.y-tl.y);
+ for(let p of a.ports){let q=project(p.x,p.y),horizontal=p.side==="top"||p.side==="bottom";ctx.fillStyle="#332f2b";ctx.strokeStyle="#e9b46b";ctx.lineWidth=2;
+  ctx.fillRect(q.x-(horizontal?door/2:m),q.y-(horizontal?m:door/2),horizontal?door:m*2,horizontal?m*2:door);
+  ctx.strokeRect(q.x-(horizontal?door/2:m),q.y-(horizontal?m:door/2),horizontal?door:m*2,horizontal?m*2:door);
+  ctx.fillStyle="#ffbb65";let dx=horizontal?0:p.side==="left"?1:-1,dy=horizontal?p.side==="top"?1:-1:0;ctx.translate(q.x+dx*15,q.y+dy*15);ctx.rotate(Math.atan2(dy,dx));ctx.beginPath();ctx.moveTo(6,0);ctx.lineTo(-5,-5);ctx.lineTo(-5,5);ctx.closePath();ctx.fill();ctx.rotate(-Math.atan2(dy,dx));ctx.translate(-q.x-dx*15,-q.y-dy*15)
+ }
+ ctx.restore()
+}
+let pitReinforceAt=0,pitBurst=0;
+function pitObjectiveStep(dt){
+ let c=runObjective;
+ if(c?.kind==="pit"&&bossesDefeated>=1){c.done=true;c.progress=1;announce("БОСС ПОВЕРЖЕН · АРЕНА ЗАЧИЩЕНА")}
+}
+function pitEncounterStep(dt){
+ let multi=runMode==="boss",n=multi?Math.min(5,bossesDefeated):0,p=player;
+ if(n!==runWave){runWave=wave=n;spawnOrder=[];spawnCursor=0;p.hp=Math.min(p.maxHP,p.hp+p.maxHP*.12);pitBurst=5}
+ scheduledBossStep();if(pitBurst>0&&t>=pitReinforceAt&&enemies.length<48){let e=spawnV7();if(e){pitBurst--;pitReinforceAt=t+.13}return}
+ // Reinforcements arrive from the four perimeter entrances throughout the boss fight.
+ if(t>=pitReinforceAt){let difficulty=options.difficulty||1,cap=mission<10?25:mission<20?34:42,alive=enemies.filter(e=>!e.dead&&e.type!=="boss").length;
+  if(alive<cap){let count=mission>=20?3:2;for(let i=0;i<count&&alive+i<cap;i++)spawnV7()}
+  pitReinforceAt=t+Math.max(.40,(mission<10?1.05:mission<20?.86:.70)/Math.sqrt(difficulty));
+ }
+}
+
+function campaignTask(m){return DRIVE_MISSIONS[m]?"drive":PIT_MISSIONS[m]?"pit":CLEAR_MISSIONS.has(m)?"clear":CAMPAIGN_DATA[m]?.objective||"survive"}
 function isCampaignRun(){return runMode==="campaign"||runMode==="challenge"}
 function isDriveRun(){return runObjective?.kind==="drive"&&mode!=="menu"}
 function cancelEnemyWarnings(e){
@@ -701,25 +958,8 @@ function drawDriveGround(a,v){
  for(let i=from;i<=to;i++){let b=driveGroundCache.get(i);if(!b){b=makeDriveStrip(a,i);driveGroundCache.set(i,b)}ctx.drawImage(b.c,(-a.halfX-v.left)*v.fx,(b.y0-v.top)*v.fy,a.halfX*2*v.fx,(b.y1-b.y0)*v.fy+.4)}
  for(let i of driveGroundCache.keys())if(i<from-1||i>to+1)driveGroundCache.delete(i)
 }
-function initializeDrive(c){
- let a=arena(),d=a.drive;c.progress=0;c.total=d.distance;c.distance=0;c.checkpoint=0;c.done=false;c.ramCount=0;c.crashes=0;c.phase=0;c.speed=0;c.lane=0;c.nextAmbush=8;c.damageAt=0;c.ramTime=0;
- player.x=roadCenter(a,d.startY);player.y=d.startY;player.r=26;player.navRadius=25;player.hp=player.maxHP=Math.round(player.maxHP*1.6);player.magnet=Math.max(205,player.magnet);player.vx=0;player.vy=0;player.driveYaw=0;runTargetBosses=0;previousX=player.x;previousY=player.y
-}
-function vehicleMove(dt,p,dx,dy){
- let c=runObjective,a=arena(),d=a.drive,cl=clamp(dx,-1,1),speed=d.base*(.82+Math.min(.5,p.speed/600));speed*=dy>.25?.43:dy<-.25?1.31:1;
- if(p.chilledUntil>t)speed*=.77;let center=roadCenter(a,p.y),edge=d.roadWidth/2-32;
- c.lane=clamp((c.lane||0)+cl*dt*242,-edge,edge);
- let ny=Math.max(d.finishY-10,p.y-speed*dt),nx=roadCenter(a,ny)+c.lane,ox=p.x,oy=p.y,targetX=p.x+clamp(nx-p.x,-dt*280,dt*280),targetY=ny;
- p.x=targetX;p.y=targetY;resolveArena(p);
- // collision with solid scenery slows the vehicle, but never permanently traps it
- const collision=Math.abs(p.x-targetX)>1.3||Math.abs(p.y-targetY)>1.3;
- if(collision){c.lane=clamp(p.x-roadCenter(a,p.y),-edge,edge);if(t>c.damageAt){c.damageAt=t+.65;c.crashes++;if(!options.practice)p.hp-=Math.max(4,p.maxHP*.033)*(1-p.armor);p.flash=.17;fx("burst",{x:p.x,y:p.y,r:27,color:"#ffbd63",variant:"crash"},.26);announce("УДАР О ПРЕПЯТСТВИЕ · ПРОЧНОСТЬ СНИЖЕНА")}
-  // When the front reaches a roadblock, a steer command can move the car around it.
-  if(Math.abs(cl)<.08){let shift=c.lane>=0?-1:1;c.lane=clamp(c.lane+shift*dt*125,-edge,edge)}
- }
- p.vx=(p.x-ox)/Math.max(dt,.001);p.vy=(p.y-oy)/Math.max(dt,.001);p.moving=Math.hypot(p.x-ox,p.y-oy);p.driveYaw=(p.driveYaw||0)+(cl*.18-(p.driveYaw||0))*Math.min(1,dt*6);
- c.distance=clamp(d.startY-p.y,0,d.distance);c.progress=c.distance;c.speed=Math.max(0,-p.vy);c.checkpoint=Math.min(3,Math.floor(c.distance/(d.distance/3)));return
-}
+function initializeDrive(c){initializeDriveV17(c)}
+function vehicleMove(dt,p,dx,dy){vehicleMoveV17(dt,p,dx,dy)}
 function driveSpawn(p,r){
  let a=arena(),b=enemySpawnBounds(p,r),d=a.drive,minY=-a.halfY+r+6,maxY=Math.min(b.top-4,p.y-210);
  if(maxY<minY)return null;
@@ -729,33 +969,17 @@ function driveSpawn(p,r){
  }
  return null
 }
-function driveWaveStep(dt){
- let c=runObjective,a=arena(),progress=c.distance/a.drive.distance,next=Math.min(5,Math.floor(progress*6));
- if(next!==runWave){runWave=wave=next;spawnOrder=[];spawnCursor=0;specialFired=false;announce("УЧАСТОК "+(next+1)+"/6 · "+waveName(next).toUpperCase());player.hp=Math.min(player.maxHP,player.hp+player.maxHP*.055)}
- if(progress>=.999){c.checkpoint=3;c.distance=c.total;c.progress=c.total;c.done=true;announce("КОНВОЙ ДОСТИГ ЭВАКУАЦИИ");return}
- spawnTimer-=dt;
- if(spawnTimer<=0){spawnTimer=Math.max(.35,1.05-wave*.11);let n=Math.min(3,1+Math.floor(wave/2));for(let i=0;i<n&&enemies.length<75;i++){let e=spawnV7();if(e)e.speed=Math.max(e.speed*1.4,110+wave*8)}}
- if(!specialFired&&progress*6-next>.55){let e=spawnV7("elite");if(e){e.speed=Math.max(118,e.speed*1.4);specialFired=true;announce("ЗАСАДА · ЭЛИТНЫЙ ПРОТИВНИК")}}
-}
-function ramEnemy(p,e){
- let c=runObjective;if(c?.kind!=="drive"||e.air||e.submerged||e.type==="boss"||t<(e.ramUntil||0)||c.speed<65)return false;
- e.ramUntil=t+.75;c.ramCount++;let died=e.hp<=p.damage*1.5+30;damage(e,p.damage*1.5+30,true);fx("burst",{x:e.x,y:e.y,r:25,color:"#ffc674",variant:"pulse"},.22);
- if(!died&&!e.dead)knockWeapon(e,p.x,p.y,31);if(!options.practice&&e.type!=="walker"&&e.type!=="runner")p.hp-=Math.max(1,e.damage*.12)*(1-p.armor);return true
-}
+function driveWaveStep(dt){driveWaveStepV17(dt)}
+function ramEnemy(p,e){return ramEnemyV17(p,e)}
 function paintDriveVehicle(p,project,zoom){
- let a=arena(),q=project(p.x,p.y),cfg=a.drive,raw=newArt.vehicles[cfg.art],car=makeReadableSprite(raw,true),w=78*zoom,h=104*zoom,yaw=p.driveYaw||0;
+ let a=arena(),q=project(p.x,p.y),cfg=a.drive,raw=newArt.vehicles[cfg.art],car=makeReadableSprite(raw,true),w=88*zoom,h=115*zoom,yaw=p.driveYaw||0;
  ctx.save();ctx.translate(q.x,q.y);ctx.rotate(yaw);
  ellipseFx(2*zoom,9*zoom,36*zoom,27*zoom,"#101a2988");if(car){let s=Math.min(w/car.width,h/car.height);ctx.drawImage(car,-car.width*s/2,-car.height*s*.61,car.width*s,car.height*s)}else{
   ctx.fillStyle=cfg.art===1?"#b2d8e9":cfg.art===2?"#c69242":"#346987";ctx.strokeStyle="#17202a";ctx.lineWidth=3;ctx.fillRect(-w*.36,-h*.55,w*.72,h*.88);ctx.strokeRect(-w*.36,-h*.55,w*.72,h*.88);for(let x of [-w*.48,w*.35])for(let y of [-h*.41,h*.08]){ctx.fillStyle="#182027";ctx.fillRect(x,y,w*.13,h*.29)}ctx.fillStyle="#13282e";ctx.fillRect(-w*.23,-h*.39,w*.46,h*.18)
  }ctx.restore();
- let gun=makeReadableSprite(newArt.weapons[selected],true,false,true),gx=q.x,gy=q.y-14*zoom,gAngle=Math.atan2(Math.sin(aim)*.79,Math.cos(aim)*1.02),ww=47*zoom;
- ctx.save();ctx.translate(gx,gy);ctx.rotate(gAngle);ellipseFx(0,0,12*zoom,10*zoom,"#23323f","#8ad9eb",1.3);if(gun){let hh=ww*gun.height/gun.width;ctx.drawImage(gun,-ww*.2,-hh*.5,ww,hh)}else{ctx.fillStyle="#626e77";ctx.fillRect(-5*zoom,-4*zoom,ww*.75,8*zoom)}ctx.restore();if(t<muzzleUntil)shotFlash(gx+Math.cos(gAngle)*ww*.65,gy+Math.sin(gAngle)*ww*.65,gAngle,zoom,weaponKind(),clamp((muzzleUntil-t)/.11,.22,1));
  let hp=clamp(p.hp/p.maxHP,0,1);ctx.fillStyle="#172029";ctx.fillRect(q.x-33*zoom,q.y-h*.68,66*zoom,7*zoom);ctx.fillStyle="#76f16a";ctx.fillRect(q.x-32*zoom,q.y-h*.68+1,64*zoom*hp,5*zoom)
 }
-function paintDriveMarkers(project,view){
- let c=runObjective,a=arena(),d=a.drive;for(let i=1;i<=3;i++){
-  let y=d.startY-d.distance*i/3,x=roadCenter(a,y),q=project(x,y);if(q.y<-80||q.y>H+80)continue;let w=d.roadWidth*view.fx;ctx.save();ctx.strokeStyle=i===3?"#8af5bb":"#ffe098";ctx.lineWidth=4;ctx.setLineDash([13,9]);ctx.beginPath();ctx.moveTo(q.x-w/2,q.y);ctx.lineTo(q.x+w/2,q.y);ctx.stroke();ctx.setLineDash([]);ctx.restore();canvasLabel(i===3?"ФИНИШ · ЭВАКУАЦИЯ":"КОНТРОЛЬНАЯ ТОЧКА "+i,q.x,q.y-15,"#f5efba",12)
- }}
+function paintDriveMarkers(project,view){paintDriveMarkersV17(project,view)}
 function initializeClear(c){
  c.total=mission===29?4:3;c.progress=0;c.stage=0;c.points=[];c.active=false;c.spawned=0;c.quota=0;c.nextSpawn=0;c.bossSpawned=false;c.done=false;c.clearedKills=0;c.sectorKills=0;
  c.points.push({x:0,y:0,done:false});
@@ -777,14 +1001,15 @@ function clearWaveStep(dt){
  }
 }
 function customTaskLabel(c){
- if(c.kind==="drive"){let km=(c.distance/1000).toFixed(1),total=(c.total/1000).toFixed(1);return "Эвакуация "+km+"/"+total+" км · КП "+c.checkpoint+"/3 · "+Math.round(c.speed*.58)+" км/ч"}
+ if(c.kind==="drive")return roadTaskText(c);if(c.kind==="pit")return "Уничтожьте главного босса · врагов на арене "+enemies.filter(e=>!e.dead&&e.type!=="boss").length;
  if(c.kind==="clear"){if(c.done)return "Зачищено "+c.total+"/"+c.total+" · все враги уничтожены";let pending=c.quota-c.spawned+enemies.filter(e=>!e.dead).length+(!c.bossSpawned&&c.stage===c.total-1?1:0);return "Сектор "+(c.stage+1)+"/"+c.total+(c.active?" · осталось "+Math.max(0,pending):" · двигайтесь к метке")}
  return ""
 }
 
 for(let m of CAMPAIGN_DATA){
  m.objective=campaignTask(m.id);
- if(!["drive","clear"].includes(m.objective)&&m.bosses[0]===undefined){
+ if(m.objective==="pit")m.bosses={0:PIT_MISSIONS[m.id].variant};
+ if(!["drive","clear","pit"].includes(m.objective)&&m.bosses[0]===undefined){
   const final=m.bosses[5]??0,early=[1,0,2,3,4,5,6,7][Math.floor(m.id/4)%8];
   m.bosses[0]=early===final?(early+1)%8:early
  }
@@ -798,11 +1023,15 @@ function waveMix(){let w=campaignMission(mission).waves[wave%6];return runMode==
 function nextWaveEnemy(){if(spawnCursor>=spawnOrder.length){spawnOrder=waveMix().slice();for(let i=spawnOrder.length-1;i>0;i--){let j=Math.floor(Math.random()*(i+1));[spawnOrder[i],spawnOrder[j]]=[spawnOrder[j],spawnOrder[i]]}spawnCursor=0}let type=spawnOrder[spawnCursor++]||"walker",cap={burrower:5,flyer:10,quill:6,spitter:8,frost:6}[type];if(cap&&enemies.filter(e=>e.type===type&&!e.dead).length>=cap)return mission<5?"runner":"walker";return type}
 function spawnV7(kind=null,variant=0,origin=null,opts={}){
  let boss=kind===true||kind==="boss",type=boss?"boss":kind==="elite"?nextWaveEnemy():kind||nextWaveEnemy(),data=ENEMY_TYPES[type],form=boss?BOSS_FORMS[variant]:data,stats=boss?[1850,58,38,25,30]:data.stats,elite=kind==="elite"||!!opts.elite,marked=!!opts.marked;
- let s=getMission(mission),scale=(1+(runMode==="endless"?t:Math.min(t,runDuration))*.0018)*s.scale*(runMod?.strength||1),hp=boss?bossHealth(variant,scale):stats[0]*scale*options.difficulty*(marked?2.45:elite?1.95:1),rad=(boss?BOSS_FORMS[variant].radius:stats[2])*(elite?1.12:1),point=(runObjective?.kind==="drive"&&!origin?driveSpawn(player,form.locomotion==="air"?Math.max(rad,39):rad):null)||offscreenSpawn(player,form.locomotion==="air"?Math.max(rad,39):rad,origin);if(!point)return null;
+ let s=getMission(mission),scale=(1+(runMode==="endless"?t:Math.min(t,runDuration))*.0018)*s.scale*(runMod?.strength||1),hp=boss?bossHealth(variant,scale):stats[0]*scale*options.difficulty*(marked?2.45:elite?1.95:1),rad=(boss?BOSS_FORMS[variant].radius:stats[2])*(elite?1.12:1),point=opts.point||(arena().compact?pitSpawn(player,form.locomotion==="air"?Math.max(rad,39):rad,origin,{boss}):(runObjective?.kind==="drive"&&!origin?driveSpawn(player,form.locomotion==="air"?Math.max(rad,39):rad):null)||offscreenSpawn(player,form.locomotion==="air"?Math.max(rad,39):rad,origin));if(!point)return null;
  let e={...point,r:rad,hp,maxHP:hp,speed:stats[1]*(1+Math.min(mission*.005+wave*.018,.30))*(boss&&variant===4?1.35:1),damage:stats[3]*options.difficulty*s.damageScale,xp:boss?30:marked?18:elite?12:stats[4],type,elite,marked,bossVariant:boss?variant:null,attackTimer:boss?1.8+rand(0,1.8):rand(1.5,4),windup:0,charge:0,slow:0,hit:0,flash:0,phase:rand(0,7),siege:Math.random()<.26&&enemies.filter(a=>a.siege&&!a.dead).length<14};if(type==="shield")e.guard=e.maxGuard=hp*.68;
  if(form.locomotion==="air"){e.air=true;e.altitude=boss?95:58;e.airState="orbit";e.speed=boss?83:e.speed;e.siege=false;e.attackTimer=2.8+Math.random()*3}
  if(form.locomotion==="burrow"){e.burrow=true;e.submerged=true;e.burrowState="tunnel";e.speed=boss?93:e.speed;e.siege=false;e.attackTimer=.8+Math.random()*1.5}
  if(type==="quill"||type==="spitter"||type==="frost"||type==="toxic")e.siege=false;
+ if(!boss&&arena().compact){
+  let floor=bossDPS(player)*(type==="tank"||type==="shield"||type==="shaman"?.60:type==="runner"||type==="swarm"?.12:.23)*(elite?1.6:1);
+  if(e.maxHP<floor){e.hp=e.maxHP=Math.round(floor);if(type==="shield")e.guard=e.maxGuard=e.hp*.52}
+ }
  if(boss){e.bossArrived=false;e.bossRage=false;e.siege=false;e.xp=48+mission*2;forceDraw=true}
  enemies.push(e);return e
 }
@@ -830,19 +1059,21 @@ function startObjective(){
  let q=campaignMission(mission),k=q.objective,c={kind:k,done:false,progress:0,total:1,points:[],index:0,hold:0};
  if(k==="drive"){initializeDrive(c)}
  if(k==="clear"){initializeClear(c)}
+ if(k==="pit"){c.total=1;runTargetBosses=1;player.x=0;player.y=0;}
  if(k==="hunt"){c.prey=q.prey;c.total=3+Math.floor(mission/10);nextMarkAt=runDuration*.10}
  if(k==="relay"){c.total=3;c.holdNeed=5+Math.floor(mission/10);for(let i=0;i<3;i++)c.points.push({...objectivePoint(mission*.79+i*2.094,.57,c.points),done:false,opens:i*2})}
  if(k==="defend"){c.point=objectivePoint(mission*.87,.20,[]);c.health=c.maxHealth=140+mission*3;c.total=100}
  if(k==="salvage"){c.total=4;for(let i=0;i<4;i++)c.points.push({...objectivePoint(mission*.83+i*1.57,.60,c.points),done:false,opens:[0,1,3,4][i]});c.exit=objectivePoint(mission*.83+.76,.77,c.points)}
- runObjective=c
+ runObjective=c;if(k==="drive")populateRoad(c)
 }
 function objectiveComplete(){let c=runObjective;if(!c)return true;if(c.kind==="survive")return true;if(c.kind==="defend")return c.health>0;return c.done}
 function pointOpen(a){return a&&runWave>=a.opens}
-function objectiveLabel(){let c=runObjective;if(!c)return "";if(c.kind==="drive"||c.kind==="clear")return customTaskLabel(c);if(c.kind==="survive")return "Пережить волны · боссы "+bossesDefeated+"/"+runTargetBosses;if(c.kind==="hunt")return "Цели: "+c.progress+"/"+c.total+" · "+ENEMY_TYPES[c.prey].name;if(c.kind==="relay")return "Станции "+c.progress+"/3"+(c.done?" · активированы":!pointOpen(c.points[c.index])?" · следующая на волне "+(c.points[c.index].opens+1):" · удержание "+Math.floor(c.hold)+"/"+c.holdNeed+" с");if(c.kind==="defend")return "Генератор: "+Math.max(0,Math.ceil(c.health/c.maxHealth*100))+"% · ремонт и сбор опыта рядом";if(c.kind==="salvage")return "Груз "+c.progress+"/4"+(c.progress===4?(c.done?" · эвакуирован":evacReady()?" · к эвакуации!":" · ждите сигнала"):c.points.some(a=>!a.done&&pointOpen(a))?" · найдите контейнеры":" · следующий груз скоро");return ""}
+function objectiveLabel(){let c=runObjective;if(!c)return "";if(["drive","clear","pit"].includes(c.kind))return customTaskLabel(c);if(c.kind==="survive")return "Пережить волны · боссы "+bossesDefeated+"/"+runTargetBosses;if(c.kind==="hunt")return "Цели: "+c.progress+"/"+c.total+" · "+ENEMY_TYPES[c.prey].name;if(c.kind==="relay")return "Станции "+c.progress+"/3"+(c.done?" · активированы":!pointOpen(c.points[c.index])?" · следующая на волне "+(c.points[c.index].opens+1):" · удержание "+Math.floor(c.hold)+"/"+c.holdNeed+" с");if(c.kind==="defend")return "Генератор: "+Math.max(0,Math.ceil(c.health/c.maxHealth*100))+"% · ремонт и сбор опыта рядом";if(c.kind==="salvage")return "Груз "+c.progress+"/4"+(c.progress===4?(c.done?" · эвакуирован":evacReady()?" · к эвакуации!":" · ждите сигнала"):c.points.some(a=>!a.done&&pointOpen(a))?" · найдите контейнеры":" · следующий груз скоро");return ""}
 function evacReady(){return t>=runDuration*.80&&bossesDefeated>=runTargetBosses}
 function objectiveStep(dt,p){
  let c=runObjective;if(!c||c.done)return;
  if(c.kind==="drive")return;
+ if(c.kind==="pit"){pitObjectiveStep(dt);return}
  if(c.kind==="clear"){clearObjectiveStep(dt,p);return}
  if(c.kind==="hunt"){if(c.progress>=c.total){c.done=true;announce("ОХОТА ЗАВЕРШЕНА")}return}
  if(c.kind==="relay"){let a=c.points[c.index];if(!pointOpen(a))return;if(dist(p,a)<72)c.hold+=dt;else c.hold=Math.max(0,c.hold-dt*.3);if(c.hold>=c.holdNeed){a.done=true;c.index++;c.progress++;c.hold=0;puff(a.x,a.y,"#72e9b5",24);c.done=c.progress===c.total;announce(c.done?"ВСЕ СТАНЦИИ АКТИВИРОВАНЫ":"СТАНЦИЯ "+c.progress+"/3 АКТИВИРОВАНА")}}
@@ -877,7 +1108,7 @@ function paintObjectiveMarkers(project,view,p){let c=runObjective;if(!c)return;l
  let closest=points.slice().sort((a,b)=>dist(p,a)-dist(p,b))[0];for(let a of points){let q=project(a.x,a.y);if(q.x<-100||q.x>W+100||q.y<-100||q.y>H+100)continue;ctx.save();ctx.strokeStyle=a.color;ctx.fillStyle=a.color+"25";ctx.lineWidth=2;ctx.beginPath();ctx.ellipse(q.x,q.y,a.radius*view.fx,a.radius*view.fy,0,0,6.283);ctx.fill();ctx.setLineDash([5,7]);ctx.stroke();ctx.setLineDash([]);if(a.crate)drawLootIcon(q.x,q.y);else{ctx.fillStyle="#172529";ctx.fillRect(q.x-14,q.y-37,28,37);ctx.strokeStyle=a.color;ctx.strokeRect(q.x-14,q.y-37,28,37);ctx.fillStyle=a.color;ctx.fillRect(q.x-6,q.y-29,12,8);ctx.fillRect(q.x-17,q.y-45,34*(a.ratio||0),4)}ctx.textAlign="center";ctx.font="bold 12px system-ui";ctx.lineWidth=3;ctx.strokeStyle="#13212a";ctx.strokeText(a.label,q.x,q.y-51);ctx.fillStyle=a.color;ctx.fillText(a.label,q.x,q.y-51);ctx.restore()}
  if(closest){let q=project(closest.x,closest.y),origin=project(p.x,p.y);if(q.x<26||q.x>W-26||q.y<156||q.y>H-42){let dx=q.x-origin.x,dy=q.y-origin.y,th=Math.atan2(dy,dx),x=clamp(q.x,25,W-25),y=clamp(q.y,Math.min(190,H*.30),H-55);ctx.save();ctx.translate(x,y);ctx.rotate(th);ctx.shadowColor="#000";ctx.shadowBlur=6;ctx.fillStyle=closest.color;ctx.beginPath();ctx.moveTo(12,0);ctx.lineTo(-8,-8);ctx.lineTo(-4,0);ctx.lineTo(-8,8);ctx.closePath();ctx.fill();ctx.restore()}}
 }
-function activeObjectivePoints(){let c=runObjective;if(!c)return [];if(c.kind==="drive")return [{x:roadCenter(arena(),arena().drive.finishY),y:arena().drive.finishY}];if(c.kind==="clear")return c.done?[]:[c.points[c.stage]];if(c.kind==="defend")return [c.point];if(c.kind==="relay")return c.points.filter(p=>!p.done&&pointOpen(p));if(c.kind==="salvage")return c.points.filter(p=>!p.done&&pointOpen(p)).concat(c.progress===c.total&&evacReady()?[c.exit]:[]);return []}
+function activeObjectivePoints(){let c=runObjective;if(!c)return [];if(c.kind==="drive"){let g=c.gates[c.stage];return g?[c.seated?{x:g.x,y:g.stopY}:g.opened?g.next:g.console]:[{x:roadCenter(arena(),arena().drive.finishY),y:arena().drive.finishY}]}if(c.kind==="clear")return c.done?[]:[c.points[c.stage]];if(c.kind==="defend")return [c.point];if(c.kind==="relay")return c.points.filter(p=>!p.done&&pointOpen(p));if(c.kind==="salvage")return c.points.filter(p=>!p.done&&pointOpen(p)).concat(c.progress===c.total&&evacReady()?[c.exit]:[]);return []}
 const PORTRAIT_CACHE=new Map();
 function enemyPortrait(id,boss=null,relative=false,human=false){
  let e={type:boss===null?id:"boss",bossVariant:boss},f=actorFrame(e,human,0);
@@ -1128,8 +1359,8 @@ function installWeaponBranches(){
 function resetWeaponState(){weaponFX=[];weaponZones=[];weaponLobs=[];weaponDiscs=[];weaponQueue=[]}
 function fx(kind,data,life=.35){if(weaponFX.length>=120)weaponFX.shift();weaponFX.push({kind,...data,life,maxLife:life,seed:Math.random()*40})}
 function hitPos(e){return {x:e.x,y:e.y,z:(e.altitude||0)+28}}
-function muzzle(p){return {x:p.x+Math.cos(aim)*(runObjective?.kind==="drive"?22:16),y:p.y+Math.sin(aim)*(runObjective?.kind==="drive"?22:16),z:runObjective?.kind==="drive"?28:35}}
-function aliveWeapon(e){return !e.dead&&!e.submerged&&(e.type!=="boss"||bossPresented(e))}
+function muzzle(p){return {x:p.x+Math.cos(aim)*(roadMounted()?22:16),y:p.y+Math.sin(aim)*(roadMounted()?22:16),z:roadMounted()?28:35}}
+function aliveWeapon(e){return !e.dead&&!e.submerged&&!e.dormant&&(e.type!=="boss"||bossPresented(e))}
 function nearWeapon(x,y,r,exclude=null){let best=null,d=r*r;for(let e of enemies){if(!aliveWeapon(e)||exclude?.has(e))continue;let q=(x-e.x)**2+(y-e.y)**2;if(q<=d){d=q;best=e}}return best}
 function visibleWeaponTargets(x,y,r){return enemies.filter(e=>aliveWeapon(e)&&dist(e,{x,y})<=r+e.r)}
 function knockWeapon(e,x,y,amount){if(e.air||e.submerged||e.type==="boss")return;let d=Math.hypot(e.x-x,e.y-y)||1;e.x+=(e.x-x)/d*amount;e.y+=(e.y-y)/d*amount;resolveArena(e)}
@@ -1253,7 +1484,7 @@ function weaponStep(dt,p){
  moduleStep(dt,p);
 }
 function moduleStep(dt,p){
- let lv=p.levels;
+ if(roadMounted())return;let lv=p.levels;
  if(lv.storm&&t>=(p.stormTimer||0)){let e=nearWeapon(p.x,p.y,390);if(e){p.stormTimer=t+Math.max(1.7,4.2-lv.storm*.7);fx("strike",{...hitPos(e),color:"#c8ceff",r:45+lv.storm*10},.5);for(let n of visibleWeaponTargets(e.x,e.y,45+lv.storm*10))damage(n,p.damage*(.8+lv.storm*.5),true)}}
  if(lv.trailfire&&p.moving>.35&&t>=(p.trailTimer||0)){p.trailTimer=t+.58;zoneWeapon("fire",p.x-(p.vx||0)*.20,p.y-(p.vy||0)*.20,27+lv.trailfire*8,p.damage*(.19+lv.trailfire*.09),2.6,.48,0)}
  if(lv.frostnova&&t>=(p.novaTimer||0)){p.novaTimer=t+Math.max(3.2,7-lv.frostnova);let r=80+lv.frostnova*24;fx("ring",{x:p.x,y:p.y,r,color:"#b6f0ff"},.55);for(let e of visibleWeaponTargets(p.x,p.y,r)){freezeWeapon(e,1+lv.frostnova*.24);damage(e,p.damage*(.55+lv.frostnova*.22),true)}}
@@ -1636,7 +1867,7 @@ function paintBossMarkers(project,zoom,p){
 }
 
 
-/* v1.6 — discrete boss encounters, loadout-aware HP, visual arrival, enrage. */
+/* v1.7 — discrete boss encounters, loadout-aware HP, visual arrival, enrage. */
 let bossQueue=[],bossNextEligible=0,bossRetryAt=0;
 function bossPresented(e){
  if(e.type!=="boss")return true;
@@ -1657,7 +1888,7 @@ function bossDPS(p){
  return Math.max(20,main+extra+(p.blast||0)*22/2.8)
 }
 function bossHealth(variant,scale){
- let strength=1+mission*.009,seconds=15+mission*.32+(runMode==="boss"?5:0),body=[1.10,1.00,1.04,1.15,.88,1.05,.92,.78][variant]||1;
+ let strength=1+mission*.009,seconds=15+mission*.32+(arena().compact?5:0),body=[1.10,1.00,1.04,1.15,.88,1.05,.92,.78][variant]||1;
  let base=1850*scale*options.difficulty*(1+variant*.035);
  let build=bossDPS(player)*seconds*strength*body*Math.sqrt(options.difficulty)*(runMode==="challenge"?1.20:1);
  return Math.round(Math.max(base,build)/25)*25
@@ -1665,8 +1896,9 @@ function bossHealth(variant,scale){
 function resetBossEncounters(){
  bossQueue=[];bossNextEligible=0;bossRetryAt=0;
  if(runMode==="boss"){
-  bossQueue=Array.from({length:6},(_,i)=>({variant:(mission+i)%BOSS_CYCLE.length,at:i?0:4}));runTargetBosses=6;return
+  bossQueue=Array.from({length:6},(_,i)=>({variant:(mission+i)%BOSS_CYCLE.length,at:i?0:2.4}));runTargetBosses=6;return
  }
+ if(runObjective?.kind==="pit"){bossQueue=[{variant:PIT_MISSIONS[mission].variant,at:2.4}];runTargetBosses=1;return}
  if(runMode==="endless"||["drive","clear"].includes(runObjective?.kind))return;
  let lengths=PHASE_PROPORTIONS[campaignMission(mission).objective]||PHASE_PROPORTIONS.survive,start=0;
  for(let i=0;i<6;i++){let len=runDuration*lengths[i],variant=campaignMission(mission).bosses[i];
@@ -1680,10 +1912,7 @@ function scheduledBossStep(){
  if(spawnV7("boss",q.variant)){bossQueue.shift();announce("БОСС ПРИБЛИЖАЕТСЯ · "+BOSS_CYCLE[q.variant].name.toUpperCase());updateBossHUD()}
  else bossRetryAt=t+.8
 }
-function bossHuntStep(dt){
- let n=Math.min(5,bossesDefeated);if(n!==runWave){runWave=wave=n;spawnOrder=[];spawnCursor=0;player.hp=Math.min(player.maxHP,player.hp+player.maxHP*.12)}
- scheduledBossStep();spawnTimer-=dt;if(spawnTimer<=0){spawnTimer=2.6;if(enemies.length<28)spawnV7()}
-}
+function bossHuntStep(dt){pitEncounterStep(dt)}
 function compactHP(n){
  if(n>=1000000)return (n/1000000).toFixed(1)+" млн";
  if(n>=1000)return (n/1000).toFixed(n>=100000?0:1)+" тыс.";
