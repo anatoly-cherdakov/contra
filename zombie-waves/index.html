@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover"><title>Dead Zone: Survivor — v2.1</title><style>
+<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover"><title>Dead Zone: Survivor — v2.2</title><style>
 *{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#101719;color:#fff;font:15px system-ui;touch-action:none;overscroll-behavior:none}canvas{display:block;width:100%;height:100%;touch-action:none}#hud{position:absolute;inset:max(12px,env(safe-area-inset-top)) 12px auto;pointer-events:none;display:none}#top{display:flex;align-items:center;justify-content:space-between;font-weight:800;text-shadow:0 2px 3px #000}#xp,#hp{height:8px;background:#283637;border-radius:8px;overflow:hidden;margin-top:8px}#xp i,#hp i{display:block;height:100%;width:0;background:#58b7ff;transition:width .1s}#hp{width:120px;height:7px}#hp i{background:#75e28a;width:100%}#pause{pointer-events:auto;font-size:20px;padding:4px 11px;background:#142224bf;border:1px solid #536361;border-radius:8px;color:white}#overlay{position:absolute;inset:0;display:grid;place-items:center;background:radial-gradient(ellipse,#18282bd9,#070d12f5);padding:16px;overflow:auto;touch-action:pan-y}#panel{width:min(480px,100%);max-height:100%;overflow:auto;text-align:center;padding:20px 14px}h1{font-size:clamp(34px,9vw,54px);line-height:.95;margin:0 0 10px;letter-spacing:-2px;color:#d9f9e1;text-shadow:0 0 24px #70b87a50}h2{font-size:24px;margin:6px 0 12px}p{color:#a7b6b9;line-height:1.45}small{color:#a7b6b9}button{font:inherit;cursor:pointer;touch-action:manipulation}.btn{display:block;width:100%;border:0;border-radius:12px;background:#a5e675;color:#102211;padding:15px;font-weight:900;margin:10px 0}.secondary{background:#243637;color:#e3f3eb;border:1px solid #435654}.cards{display:grid;gap:8px}.choice{display:flex;align-items:center;gap:12px;background:#1f3136;border:1px solid #4d706f;border-radius:12px;padding:12px;color:white;text-align:left;width:100%}.choice b{display:block;font-size:16px}.choice small{display:block;margin-top:3px}.ico{font-size:27px;width:40px;text-align:center}.selected{border-color:#b9ef86;background:#314638}.stat{display:flex;justify-content:space-between;padding:10px 0;border-bottom:1px solid #ffffff15}.tag{color:#a5e675;letter-spacing:3px;font-size:12px;font-weight:800}#hint{position:absolute;bottom:max(15px,env(safe-area-inset-bottom));width:100%;text-align:center;pointer-events:none;color:#b1bfbe;font-size:12px;text-shadow:0 2px 4px #000}#notice{position:absolute;top:21%;width:100%;text-align:center;font-size:22px;font-weight:900;color:#ffd27b;text-shadow:0 2px 5px #000;pointer-events:none;opacity:0;transition:opacity .2s}
 </style><style>
 #c{position:relative;z-index:1}#hud{z-index:3}#notice,#hint{z-index:3}#overlay{z-index:4}.has3d #overlay{background:linear-gradient(180deg,#14202bd9,#0d151bed 70%,#091014f7)}.has3d #panel{background:linear-gradient(135deg,#28343be0,#131c23ef);border:1px solid #66747880;border-radius:20px;box-shadow:0 12px 60px #0009;padding:20px 16px}.has3d h1{font-size:clamp(38px,10vw,58px);color:#e9dfba;text-shadow:0 4px 0 #353a37,0 6px 18px #000b;font-weight:1000;letter-spacing:-2px}.has3d .btn{background:linear-gradient(#e9c775,#b68b3c);color:#231c12;box-shadow:0 3px 0 #755a2d}.has3d .secondary{background:linear-gradient(#34474f,#233038);color:#e4e8e7;box-shadow:none}.has3d .choice{background:linear-gradient(115deg,#34454e,#202b32);border-color:#637b81}.has3d .selected{background:linear-gradient(115deg,#4c5947,#303b32);border-color:#dcc183}#top{background:#1b252bc9;padding:8px 10px;border:1px solid #cad7d333;border-radius:10px}#xp{background:#19272fbc;border:1px solid #b2c5ce55;height:11px}#xp i{background:linear-gradient(#9de8ff,#268ad7)}#hp i{background:linear-gradient(#a6ed91,#368b50)}#weapon{background:#142029ae;padding:3px 7px;border-radius:4px;display:inline-block;margin-top:3px;color:#e3e5e2}
@@ -25,7 +25,6 @@
 #road-action{pointer-events:auto;touch-action:manipulation;min-height:48px;min-width:220px;max-width:95%;padding:11px 16px;border:1px solid #f3cb86;border-radius:12px;background:#d8aa61;color:#242017;font-size:15px;font-weight:900;box-shadow:0 3px 12px #0007}
 #road-action:disabled{background:#293a3c;color:#c3cecc;border-color:#67797b;box-shadow:none}
 </style></head><body><canvas id="c"></canvas><div id="hud"><div id="top"><span id="time">00:00</span><span id="kills">☠ 0</span><span id="lvl">Ур. 1</span><button id="pause">Ⅱ</button></div><div class="wave-head"><span id="wave-label"></span><span id="mission-label"></span></div><div id="wave-dots" class="wave-dots"><i></i><i></i><i></i><i></i><i></i><i></i></div><div id="xp"><i></i></div><div id="hp"><i></i></div><small id="weapon"></small><div id="objective-label"></div><div id="danger-label" role="status"></div><div class="boss-status" id="boss-status"><span id="boss-name"></span><div id="boss-detail"></div><div class="boss-meter"><i></i></div></div></div><div id="notice"></div><div id="hint"></div><div id="road-controls" style="display:none"><div id="road-instruction"></div><button id="road-action" onclick="roadInteract()">Открыть ворота</button></div><div id="overlay"><div id="panel"></div></div><script src="v14/heroes.js"></script><script src="v14/infected.js"></script><script src="v15/vehicles.js"></script><script src="v06/structures.js"></script><script src="v06/terrain.js"></script><script src="v06/bosses.js"></script><script src="v07/mutants.js"></script><script src="v08/creatures.js"></script><script src="v08/apex.js"></script><script src="v09/special.js"></script><script src="v10/arsenal.js"></script><script src="v11/locations.js"></script><script src="v11/titans.js"></script><script src="v12/groundA.js"></script><script src="v12/groundB.js"></script><script src="v13/landmarksA.js"></script><script src="v13/landmarksB.js"></script><script>
-
 "use strict";
 // All game settings are editable here.
 // Original campaign: balance and progression are editable without altering the graphics engine.
@@ -119,13 +118,13 @@ function finish(win){mode="end";let reward=Math.floor(kills/5+Math.min(t,7200)/2
 function nextMission(){if(mission<CONFIG.missionCount-1&&availableMission(mission+1)){mission++;profile.mission=mission;save();stage=missionRegion(mission);start()}else menu()}
 function updateHUD(){$("#time").textContent=fmt(t)+(["endless","boss"].includes(runMode)||["drive","clear","pit"].includes(runObjective?.kind)?"":" / "+fmt(runDuration));$("#wave-label").textContent=runObjective?.kind==="drive"?(roadMounted()?"ЭВАКУАЦИЯ · НА МАШИНЕ":"КОНВОЙ · ПЕШКОМ"):runObjective?.kind==="pit"?"АРЕНА · ПОБЕДИТЕ БОССА":runMode==="boss"?"АРЕНА · БОСС "+Math.min(6,bossesDefeated+1)+"/6":runObjective?.kind==="clear"?"ЗАЧИСТКА · сектор "+Math.min(runObjective.total,runObjective.stage+1)+"/"+runObjective.total:"Волна "+(runWave+1)+(runMode==="endless"?"":"/6")+" · "+waveName();$("#objective-label").textContent=objectiveLabel();updateDangerHUD();$("#objective-label").style.display=runObjective?"block":"none";$("#mission-label").textContent="Миссия "+(mission+1)+(runObjective?.kind==="drive"?(roadMounted()?" · МАШИНА":" · ПЕШКОМ"):"")+(player.shield?" · ЩИТ":"")+(player.levels.magnet?" · 🧲 "+player.levels.magnet:"")+(player.chilledUntil>t?" · ❄":"");if(lastWaveShown!==wave){lastWaveShown=wave;let clear=runObjective?.kind==="clear",n=clear?Math.min(runObjective.total-1,runObjective.stage):wave;document.querySelectorAll("#wave-dots i").forEach((el,i)=>{el.style.display=clear&&i>=runObjective.total?"none":"";el.className=i<n?"done":i===n?"active":""})}updateBossHUD();$("#kills").textContent="☠ "+kills;$("#lvl").textContent="Ур. "+player.level;$("#xp i").style.width=clamp(player.xp/player.need*100,0,100)+"%";$("#hp i").style.width=clamp(player.hp/player.maxHP*100,0,100)+"%";$("#weapon").textContent=roadMounted()?"БРОНЯ МАШИНЫ · "+Math.ceil(player.hp)+"/"+player.maxHP+" · ТАРАНЫ "+runObjective.ramCount:WEAPONS[selected].name+(player.wTier?" "+["","Ⅰ","Ⅱ","Ⅲ"][player.wTier]:"")+" · "+Math.ceil(player.hp)+"/"+player.maxHP+(" HP · ")+(reloadLeft>0?"Перезарядка…":"▰ "+ammo+"/"+(WEAPONS[selected].mag+(player.levels.mag||0)*3));updateRoadControls()}
 function resolveSceneCollision(p){resolveArena(p)}
-function update(dt){t+=dt;let p=player;let dx=(keys.KeyD||keys.ArrowRight?1:0)-(keys.KeyA||keys.ArrowLeft?1:0),dy=(keys.KeyS||keys.ArrowDown?1:0)-(keys.KeyW||keys.ArrowUp?1:0);if(joy){dx=(joy.x-joy.sx)/48;dy=(joy.y-joy.sy)/48}if(roadMounted())vehicleMove(dt,p,dx,dy);else{let l=Math.max(1,Math.hypot(dx,dy));let speedMod=worldFactor(p)*(p.chilledUntil>t?.60:1)*(p.shockUntil>t?.76:1),targetVX=dx/l*p.speed*speedMod,targetVY=dy/l*p.speed*speedMod,factor=arena().theme.key==="snow"?.22:1;p.vx=(p.vx||0)+(targetVX-(p.vx||0))*factor;p.vy=(p.vy||0)+(targetVY-(p.vy||0))*factor;let oldX=p.x,oldY=p.y;p.x+=p.vx*dt;p.y+=p.vy*dt;resolveSceneCollision(p);p.moving=Math.hypot(p.x-oldX,p.y-oldY)}p.hp=Math.min(p.maxHP,p.hp+p.regen*dt*runMod.healing);p.flash=Math.max(0,p.flash-dt);if(t>5)hint.textContent="";if(t>noticeUntil)notice.style.opacity=0;
+function update(dt){t+=dt;let p=player;let dx=(keys.KeyD||keys.ArrowRight?1:0)-(keys.KeyA||keys.ArrowLeft?1:0),dy=(keys.KeyS||keys.ArrowDown?1:0)-(keys.KeyW||keys.ArrowUp?1:0);if(joy){dx=(joy.x-joy.sx)/48;dy=(joy.y-joy.sy)/48}if(roadMounted())vehicleMove(dt,p,dx,dy);else if(runObjective?.kind==="drive"&&runObjective.boarding){roadBoardApproach(dt,p)}else{let l=Math.max(1,Math.hypot(dx,dy));let speedMod=worldFactor(p)*(p.chilledUntil>t?.60:1)*(p.shockUntil>t?.76:1),targetVX=dx/l*p.speed*speedMod,targetVY=dy/l*p.speed*speedMod,factor=arena().theme.key==="snow"?.22:1;p.vx=(p.vx||0)+(targetVX-(p.vx||0))*factor;p.vy=(p.vy||0)+(targetVY-(p.vy||0))*factor;let oldX=p.x,oldY=p.y;p.x+=p.vx*dt;p.y+=p.vy*dt;resolveSceneCollision(p);p.moving=Math.hypot(p.x-oldX,p.y-oldY)}p.hp=Math.min(p.maxHP,p.hp+p.regen*dt*runMod.healing);p.flash=Math.max(0,p.flash-dt);if(t>5)hint.textContent="";if(t>noticeUntil)notice.style.opacity=0;
 objectiveStep(dt,p);waveStep(dt);arenaStep(dt);hazardStep(dt);hostileStep(dt,p);if(p.burnUntil>t&&t>=p.burnTickAt){p.burnTickAt=t+.55;combatHurt(p,p.burnDamage,"heat");puff(p.x,p.y,"#ff9142",3)}if(p.levels.shield&&!p.shield){p.energyTimer+=dt;if(p.energyTimer>=Math.max(8,28-p.levels.shield*4)){p.shield=1;p.energyTimer=0;announce("ЭНЕРГОЩИТ ВОССТАНОВЛЕН")}}
 shotTimer-=dt;if(reloadLeft>0){reloadLeft=Math.max(0,reloadLeft-dt);if(reloadLeft===0){ammo=WEAPONS[selected].mag+(p.levels.mag||0)*3;if(p.reloadBurst&&!roadMounted()){let n=nearest(p.x,p.y);if(n)shoot(p.x,p.y,Math.atan2(n.y-p.y,n.x-p.x),p.damage*.7,6,.9,1,680,"#f1bc64")}}}if(!roadMounted()&&shotTimer<=0&&reloadLeft===0){let e=targetSectorWeapon(p);if(e&&dist(p,e)<weaponRange()){aim=Math.atan2(e.y-p.y,e.x-p.x);fireWeapon(p,e);muzzleUntil=t+.11;gunSound();shotTimer=p.rate*(weaponKind()==="rotary"?1-(p.spin||0)*.43:1);if(--ammo<=0)reloadLeft=Math.max(.15,WEAPONS[selected].reload*p.reloadMod*Math.pow(.82,p.levels.reload||0))}}
 weaponStep(dt,p);
 droneTimer-=dt;if(!roadMounted()&&p.drone&&droneTimer<=0){for(let i=0;i<p.drone;i++){let a=t*1.5+i*6.28/p.drone,x=p.x+Math.cos(a)*47,y=p.y+Math.sin(a)*47,e=nearest(x,y);if(e)shoot(x,y,Math.atan2(e.y-y,e.x-x),p.damage*.48*(p.dronePower||1),1,0,0,540,"#67e9ff",e)}droneTimer=.48}
 blastTimer-=dt;if(!roadMounted()&&p.blast&&blastTimer<=0){let radius=85+p.blast*18;fx("ring",{x:p.x,y:p.y,r:radius,color:"#9be4ff"},.45);for(let e of enemies)if(!e.dead&&dist(p,e)<radius)damage(e,22*p.blast);for(let i=0;i<24;i++){let a=i*6.28/24;particles.push({x:p.x+Math.cos(a)*radius,y:p.y+Math.sin(a)*radius,vx:0,vy:0,life:.3,color:"#77e8ff"})}blastTimer=2.8}
-for(let e of enemies){if(e.dead||e.dormant)continue;if(e.burnLeft>0){e.burnLeft-=dt;e.burnTick-=dt;if(e.burnTick<=0){e.burnTick=.5;damage(e,e.burnDamage,true);if(e.dead)continue;puff(e.x,e.y,"#ef9250",2)}}let mult=bossStep(e,dt,p),target=e.motionTarget||targetForEnemy(e,p),d=dist(e,target);let speed=e.speed*(d<(target.r===undefined?e.r:target.r+(target.point?0:e.r))?0:1)*mult*(e.slow>0&&!e.submerged?.48:1)*(e.frozenUntil>t&&!e.submerged?(e.type==="boss"?.65:.10):1);e.slow=Math.max(0,(e.slow||0)-dt);moveEnemyV9(e,target,speed,dt);d=dist(e,p);e.hit-=dt;if(target.device&&!e.air&&!e.submerged&&d>=e.r+p.r+3)hitDevice(e);e.flash=Math.max(0,e.flash-dt);if(!e.air&&!e.submerged&&d<e.r+p.r+3&&e.hit<=0){if(ramEnemy(p,e)){e.hit=.65;continue}if(e.type==="volatile"){addZone(e.x,e.y,60,.85,.32,e.damage,"blast","ВЗРЫВ");e.dead=true;die(e);continue}if(!options.practice){if(p.shield>0){p.shield=0;p.energyTimer=0;puff(p.x,p.y,"#79dcf5",12)}else p.hp-=e.damage*(1-p.armor)}p.flash=.16;e.hit=.6}}
+for(let e of enemies){if(e.dead||e.dormant)continue;if(e.burnLeft>0){e.burnLeft-=dt;e.burnTick-=dt;if(e.burnTick<=0){e.burnTick=.5;damage(e,e.burnDamage,true);if(e.dead)continue;puff(e.x,e.y,"#ef9250",2)}}let mult=bossStep(e,dt,p),target=e.motionTarget||targetForEnemy(e,p),d=dist(e,target);let speed=e.speed*(d<(target.r===undefined?e.r:target.r+(target.point?0:e.r))?0:1)*mult*(e.slow>0&&!e.submerged?.48:1)*(e.frozenUntil>t&&!e.submerged?(e.type==="boss"?.65:.10):1);e.slow=Math.max(0,(e.slow||0)-dt);moveEnemyV9(e,target,speed,dt);d=dist(e,p);e.hit-=dt;if(target.device&&!e.air&&!e.submerged&&d>=e.r+p.r+3)hitDevice(e);e.flash=Math.max(0,e.flash-dt);if(!e.air&&!e.submerged&&d<e.r+p.r+3&&e.hit<=0){if(ramEnemy(p,e)){e.hit=.65;continue}if(roadMounted()&&e.type!=="boss"){e.hit=.15;continue}if(e.type==="volatile"){addZone(e.x,e.y,60,.85,.32,e.damage,"blast","ВЗРЫВ");e.dead=true;die(e);continue}if(!options.practice){if(p.shield>0){p.shield=0;p.energyTimer=0;puff(p.x,p.y,"#79dcf5",12)}else p.hp-=e.damage*(1-p.armor)}p.flash=.16;e.hit=.6}}
 separateHorde();
 for(let e of enemies)if(!e.dead&&!e.dormant){if(e.air||e.submerged)clampEnemyV9(e);else resolveArena(e)}for(let b of bullets)hitSweep(b,dt);
 
@@ -147,7 +146,7 @@ addEventListener("keydown",e=>{if(["ArrowUp","ArrowDown","ArrowLeft","ArrowRight
 function resetSurface(){resize();groundCanvas=null;paintedMap=-1;vignetteCache=null;forceDraw=true}
 function reduceGraphics(){if(adaptiveLow)return;adaptiveLow=true;resetSurface()}
 function reportFrameFailure(error,phase){
- let details={version:"2.1",phase,mission:mission+1,weapon:WEAPONS[selected]?.name,hero:HEROES[profile.hero]?.name,time:Math.round(t*100)/100,level:player?.level,enemies:enemies.length,viewport:[W,H],message:String(error?.message||error),stack:String(error?.stack||"").slice(0,1800)};
+ let details={version:"2.2",phase,mission:mission+1,weapon:WEAPONS[selected]?.name,hero:HEROES[profile.hero]?.name,time:Math.round(t*100)/100,level:player?.level,enemies:enemies.length,viewport:[W,H],message:String(error?.message||error),stack:String(error?.stack||"").slice(0,1800)};
  frameFailure=details;try{localStorage.setItem("deadzone-last-error",JSON.stringify(details))}catch(e){}
  console.error("Dead Zone frame error",details);
 }
@@ -618,7 +617,7 @@ function actorDimensions(e,human,frame,zoom=1){
 }
 const ENEMY_BY_CODE=Object.fromEntries(Object.entries(ENEMY_TYPES).map(([id,e])=>[e.code,id]));
 const OBJECTIVE_KINDS={
- drive:{name:"Конвой · ворота",help:"Сначала идите пешком, уничтожьте охрану и откройте ворота. До посадки можно вернуться за оставшимися врагами. За воротами находится одна бронемашина. Сядьте в неё и направляйте по дороге к эвакуации, давя зомби. Больше выходить и менять машину не нужно."},
+ drive:{name:"Конвой · ворота",help:"Сначала идите пешком, уничтожьте охрану и откройте ворота. До посадки можно вернуться за оставшимися врагами. За воротами находится одна бронемашина. Пройдите через ворота — герой автоматически сядет в неё. Направляйте машину по дороге к эвакуации, давя зомби. Больше выходить и менять машину не нужно."},
  pit:{name:"Арена босса",help:"Замкнутая арена: три фазы, специальные атаки, носители щита и подкрепления. Победа после уничтожения босса."},
  clear:{name:"Зачистка секторов",help:"Дойдите до отмеченного сектора, уничтожьте конечную группу противников, затем двигайтесь к следующей точке. В последнем секторе есть страж. Победа после уничтожения всех врагов, без ожидания таймера."},
  survive:{name:"Выживание",help:"Переживите все волны и уничтожьте назначенных боссов."},
@@ -741,16 +740,24 @@ function populateRoad(c){
 }
 function initializeDriveV17(c){
  let a=arena(),d=a.drive,p=player,g=d.gates[0];
- c.progress=0;c.total=d.distance;c.distance=0;c.checkpoint=0;c.done=false;c.ramCount=0;c.crashes=0;c.stage=0;c.speed=0;c.damageAt=0;c.gates=d.gates;c.seated=false;c.boarded=false;c.vehicleMax=Math.round(Math.max(220,p.maxHP*2.1));c.vehicle={...g.next,hp:c.vehicleMax,maxHP:c.vehicleMax};c.startedAt=t;
+ c.progress=0;c.total=d.distance;c.distance=0;c.checkpoint=0;c.done=false;c.ramCount=0;c.crashes=0;c.stage=0;c.speed=0;c.damageAt=0;c.gates=d.gates;c.seated=false;c.boarded=false;c.boarding=false;c.driving=false;c.vehicleMax=Math.round(Math.max(220,p.maxHP*2.1));c.vehicle={...g.next,hp:c.vehicleMax,maxHP:c.vehicleMax};c.startedAt=t;
  p.x=roadCenter(a,d.startY);p.y=d.startY;p.r=14;delete p.navRadius;p.vx=p.vy=0;p.driveYaw=0;runTargetBosses=0;previousX=p.x;previousY=p.y;
 }
 function roadBoard(){
  let c=runObjective,p=player;if(mode!=="play"||c?.kind!=="drive"||c.seated||c.boarded)return;
- let g=c.gates[0];if(!g.opened||dist(p,c.vehicle)>77||p.y>=g.y-20)return;
- c.stage=1;c.boarded=c.seated=true;c.speed=0;
+ let g=c.gates[0];if(!g.opened||!c.boarding||dist(p,c.vehicle)>32||p.y>=g.y-20)return;
+ c.stage=1;c.boarded=c.seated=true;c.boarding=false;c.driving=false;c.speed=0;
  c.vehicleMax=Math.max(c.vehicleMax,Math.round(p.maxHP*2.1));c.vehicle.hp=c.vehicle.maxHP=c.vehicleMax;
- p.x=c.vehicle.x;p.y=c.vehicle.y;p.vx=p.vy=0;p.r=p.navRadius=26;p.maxHP=p.hp=c.vehicleMax;p.driveYaw=0;
+ p.x=c.vehicle.x;p.y=c.vehicle.y;p.vx=p.vy=0;p.r=p.navRadius=26;p.maxHP=p.hp=c.vehicleMax;p.driveYaw=0;p.burnUntil=p.burnTickAt=p.burnDamage=p.chilledUntil=p.shockUntil=p.flash=0;
  bullets=[];resolveArena(p);announce("БРОНЕМАШИНА · ДАВИТЕ ОРДУ ДО ФИНИША");updateHUD();forceDraw=true
+}
+function roadBoardApproach(dt,p){
+ let c=runObjective,car=c.vehicle,d=dist(p,car);
+ if(d<=32){roadBoard();return}
+ let ox=p.x,oy=p.y,speed=Math.max(p.speed,220),step=Math.min(d,speed*dt),ux=(car.x-p.x)/d,uy=(car.y-p.y)/d;
+ p.vx=ux*speed;p.vy=uy*speed;p.x+=ux*step;p.y+=uy*step;resolveSceneCollision(p);
+ p.moving=Math.hypot(p.x-ox,p.y-oy);
+ if(dist(p,car)<=32)roadBoard()
 }
 function guardsRemaining(g){return enemies.reduce((n,e)=>n+(!e.dead&&e.guardGate===g.i?1:0),0)}
 function roadOpenGate(){
@@ -762,7 +769,7 @@ function roadOpenGate(){
 }
 function roadInteract(){
  let c=runObjective;if(!c||c.kind!=="drive"||c.seated||c.stage>=c.gates.length)return;
- let g=c.gates[c.stage];if(g.opened)roadBoard();else roadOpenGate()
+ let g=c.gates[c.stage];if(!g.opened)roadOpenGate()
 }
 function vehicleMoveV17(dt,p,dx,dy){
  let c=runObjective,a=arena(),d=a.drive;dy=Math.min(0,dy);let l=Math.max(1,Math.hypot(dx,dy)),m=Math.hypot(dx,dy),speed=d.base*(1.72+Math.min(.36,p.speed/950)),acc=Math.min(1,dt*10);
@@ -774,15 +781,16 @@ function vehicleMoveV17(dt,p,dx,dy){
  p.x=targetX;p.y=Math.min(targetY,c.gates[0].y-40);resolveArena(p);
  p.y=Math.min(p.y,c.gates[0].y-40);
  let mx=p.x-ox,my=p.y-oy;c.speed=Math.hypot(mx,my)/Math.max(dt,.001);
- if(Math.hypot(p.x-targetX,p.y-targetY)>2&&m>.1&&t>c.damageAt){c.damageAt=t+.8;c.crashes++;if(!options.practice)p.hp=Math.max(0,p.hp-Math.max(2,p.maxHP*.013)*(1-p.armor));p.flash=.12}
+ if(Math.hypot(p.x-targetX,p.y-targetY)>2&&m>.1&&t>c.damageAt){c.damageAt=t+.8;c.crashes++}
  if(c.speed>15){let goal=Math.atan2(mx,-my),delta=Math.atan2(Math.sin(goal-(p.driveYaw||0)),Math.cos(goal-(p.driveYaw||0)));p.driveYaw=(p.driveYaw||0)+delta*Math.min(1,dt*9)}
  p.moving=Math.hypot(mx,my);c.vehicle.x=p.x;c.vehicle.y=p.y;c.vehicle.yaw=p.driveYaw;c.vehicle.hp=p.hp;
- if(c.speed>32)for(let e of enemies){if(e.dead||e.submerged||e.air||e.type==="boss")continue;let r=p.r+e.r+5;if(segTime(ox,oy,p.x,p.y,e.x,e.y,r)!==null)ramEnemyV17(p,e)}
+ c.driving=c.speed>1;
+ if(c.driving)for(let e of enemies){if(e.dead||e.submerged||e.air||e.type==="boss")continue;let r=p.r+e.r+5;if(segTime(ox,oy,p.x,p.y,e.x,e.y,r)!==null)ramEnemyV17(p,e)}
  if(p.y<=d.finishY+6){c.done=true;c.distance=c.total;c.progress=c.total;announce("КОНВОЙ ДОСТИГ ЭВАКУАЦИИ")}
 }
 function ramEnemyV17(p,e){
- let c=runObjective;if(!roadMounted()||c.speed<32||e.dead||e.air||e.submerged||e.type==="boss")return false;
- c.ramCount++;e.dormant=false;damage(e,e.hp+e.maxHP+1,true);puff(e.x,e.y,"#cf9b64",3);
+ let c=runObjective;if(!roadMounted()||!c.driving||e.dead||e.air||e.submerged||e.type==="boss")return false;
+ c.ramCount++;e.dormant=false;e.rammed=true;damage(e,e.hp+e.maxHP+1,true);puff(e.x,e.y,"#cf9b64",3);
  if(c.ramCount%5===0)fx("burst",{x:e.x,y:e.y,r:27,color:"#ffd19b",variant:"crash"},.23);
  return true
 }
@@ -801,13 +809,19 @@ function driveWaveStepV17(dt){
   let g=c.gates[c.stage];if(!g.opened&&guardsRemaining(g)===0&&dist(p,g.console)<61){
    g.hold+=dt;if(g.hold>=1.15)roadOpenGate()
   }else if(!g.opened)g.hold=0;
+  // Crossing the open barrier commits the player to the vehicle phase.
+  // The short approach is automatic, regardless of joystick direction.
+  if(g.opened&&p.y<=g.y-26&&!c.boarding){
+   c.boarding=true;announce("АВТОМАТИЧЕСКАЯ ПОСАДКА");updateHUD();forceDraw=true;
+   if(dist(p,c.vehicle)<=32)roadBoard()
+  }
  }
 }
 function roadTaskText(c){
  if(c.done)return "Эвакуация завершена · таранов "+c.ramCount;
  if(c.seated)return "До эвакуации: "+Math.max(0,Math.ceil((player.y-arena().drive.finishY)/10))+" м · таранов "+c.ramCount;
  let g=c.gates[0],remaining=guardsRemaining(g);
- if(g.opened)return "Ворота открыты · сядьте в бронемашину";
+ if(g.opened)return c.boarding?"Автоматическая посадка":"Ворота открыты · пройдите через них";
  return remaining?"ПЕШКОМ · охрана ворот: "+remaining:"Охрана уничтожена · откройте ворота у пульта"
 }
 function updateRoadControls(){
@@ -816,7 +830,7 @@ function updateRoadControls(){
  box.style.display="flex";
  if(c.seated){action.style.display="none";status.textContent="Направляйте машину вперёд и в стороны · тараны "+c.ramCount;return}
  let g=c.gates[c.stage],n=guardsRemaining(g);action.style.display="block";action.disabled=false;
- if(g.opened){action.textContent="Сесть в бронемашину";action.disabled=dist(player,c.vehicle)>77||player.y>=g.y-20;status.textContent=action.disabled?"Пройдите через ворота к бронемашине":"Машина готова · нажмите кнопку"}
+ if(g.opened){action.style.display="none";status.textContent=c.boarding?"Герой автоматически садится в машину":"Пройдите через ворота — посадка автоматическая"}
  else{action.textContent=n?"Охрана: осталось "+n:"Открыть ворота";action.disabled=n>0||dist(player,g.console)>76;status.textContent=n?"Зачистите охрану пешком · можно вернуться назад":action.disabled?"Подойдите к жёлтому пульту ворот":"Нажмите кнопку или постойте у пульта"}
 }
 function paintRoadGate(g,project,view,a){
@@ -1105,7 +1119,7 @@ function targetForEnemy(e,p){
  return p
 }
 function hitDevice(e){let c=runObjective;if(c?.kind!=="defend"||e.dead)return;let d=dist(e,c.point);if(d<e.r+25&&e.hit<=0){c.health-=e.damage*.18;e.hit=.9;puff(c.point.x,c.point.y,"#f6bd69",4);if(options.practice)c.health=Math.max(1,c.health)}}
-function enemyDeathV7(e){if(e.marked&&runObjective?.kind==="hunt")runObjective.progress++;if(e.type==="toxic")addZone(e.x,e.y,48,.85,2.4,e.damage*.24,"acid")}
+function enemyDeathV7(e){if(e.marked&&runObjective?.kind==="hunt")runObjective.progress++;if(e.type==="toxic"&&!e.rammed)addZone(e.x,e.y,48,.85,2.4,e.damage*.24,"acid")}
 function addZone(x,y,r,delay,active,damage,effect,label=null,owner=null,cancelOnDeath=false){hazards.push({x,y,r,delay,initialDelay:delay,life:delay+active,damage,effect,label,owner,cancelOnDeath,persistent:active>1,tick:.65})}
 function beginCharge(e,p,duration=.75){e.windup=duration;e.chargeAngle=Math.atan2(p.y-e.y,p.x-e.x);e.chargeTell=duration}
 function advanceCharge(e,dt,mult=2.8){if(e.windup>0){e.windup=Math.max(0,e.windup-dt);if(e.windup===0)e.charge=.85;return 0}if(e.charge>0){e.charge=Math.max(0,e.charge-dt);return mult}return null}
