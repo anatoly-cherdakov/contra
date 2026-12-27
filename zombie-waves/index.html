@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover"><title>Dead Zone: Survivor — v1.8</title><style>
+<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover"><title>Dead Zone: Survivor — v1.9</title><style>
 *{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#101719;color:#fff;font:15px system-ui;touch-action:none;overscroll-behavior:none}canvas{display:block;width:100%;height:100%;touch-action:none}#hud{position:absolute;inset:max(12px,env(safe-area-inset-top)) 12px auto;pointer-events:none;display:none}#top{display:flex;align-items:center;justify-content:space-between;font-weight:800;text-shadow:0 2px 3px #000}#xp,#hp{height:8px;background:#283637;border-radius:8px;overflow:hidden;margin-top:8px}#xp i,#hp i{display:block;height:100%;width:0;background:#58b7ff;transition:width .1s}#hp{width:120px;height:7px}#hp i{background:#75e28a;width:100%}#pause{pointer-events:auto;font-size:20px;padding:4px 11px;background:#142224bf;border:1px solid #536361;border-radius:8px;color:white}#overlay{position:absolute;inset:0;display:grid;place-items:center;background:radial-gradient(ellipse,#18282bd9,#070d12f5);padding:16px;overflow:auto;touch-action:pan-y}#panel{width:min(480px,100%);max-height:100%;overflow:auto;text-align:center;padding:20px 14px}h1{font-size:clamp(34px,9vw,54px);line-height:.95;margin:0 0 10px;letter-spacing:-2px;color:#d9f9e1;text-shadow:0 0 24px #70b87a50}h2{font-size:24px;margin:6px 0 12px}p{color:#a7b6b9;line-height:1.45}small{color:#a7b6b9}button{font:inherit;cursor:pointer;touch-action:manipulation}.btn{display:block;width:100%;border:0;border-radius:12px;background:#a5e675;color:#102211;padding:15px;font-weight:900;margin:10px 0}.secondary{background:#243637;color:#e3f3eb;border:1px solid #435654}.cards{display:grid;gap:8px}.choice{display:flex;align-items:center;gap:12px;background:#1f3136;border:1px solid #4d706f;border-radius:12px;padding:12px;color:white;text-align:left;width:100%}.choice b{display:block;font-size:16px}.choice small{display:block;margin-top:3px}.ico{font-size:27px;width:40px;text-align:center}.selected{border-color:#b9ef86;background:#314638}.stat{display:flex;justify-content:space-between;padding:10px 0;border-bottom:1px solid #ffffff15}.tag{color:#a5e675;letter-spacing:3px;font-size:12px;font-weight:800}#hint{position:absolute;bottom:max(15px,env(safe-area-inset-bottom));width:100%;text-align:center;pointer-events:none;color:#b1bfbe;font-size:12px;text-shadow:0 2px 4px #000}#notice{position:absolute;top:21%;width:100%;text-align:center;font-size:22px;font-weight:900;color:#ffd27b;text-shadow:0 2px 5px #000;pointer-events:none;opacity:0;transition:opacity .2s}
 </style><style>
 #c{position:relative;z-index:1}#hud{z-index:3}#notice,#hint{z-index:3}#overlay{z-index:4}.has3d #overlay{background:linear-gradient(180deg,#14202bd9,#0d151bed 70%,#091014f7)}.has3d #panel{background:linear-gradient(135deg,#28343be0,#131c23ef);border:1px solid #66747880;border-radius:20px;box-shadow:0 12px 60px #0009;padding:20px 16px}.has3d h1{font-size:clamp(38px,10vw,58px);color:#e9dfba;text-shadow:0 4px 0 #353a37,0 6px 18px #000b;font-weight:1000;letter-spacing:-2px}.has3d .btn{background:linear-gradient(#e9c775,#b68b3c);color:#231c12;box-shadow:0 3px 0 #755a2d}.has3d .secondary{background:linear-gradient(#34474f,#233038);color:#e4e8e7;box-shadow:none}.has3d .choice{background:linear-gradient(115deg,#34454e,#202b32);border-color:#637b81}.has3d .selected{background:linear-gradient(115deg,#4c5947,#303b32);border-color:#dcc183}#top{background:#1b252bc9;padding:8px 10px;border:1px solid #cad7d333;border-radius:10px}#xp{background:#19272fbc;border:1px solid #b2c5ce55;height:11px}#xp i{background:linear-gradient(#9de8ff,#268ad7)}#hp i{background:linear-gradient(#a6ed91,#368b50)}#weapon{background:#142029ae;padding:3px 7px;border-radius:4px;display:inline-block;margin-top:3px;color:#e3e5e2}
@@ -75,7 +75,7 @@ function gunSound(){if(!options.sound||audioFailed||!audioContext||!noiseBuffer)
 
 function shop(){shopV5()}
 function fmt(s){return String(Math.floor(s/60)).padStart(2,"0")+":"+String(Math.floor(s%60)).padStart(2,"0")}
-function start(){resetWeaponState();frameFailure=null;renderFailures=0;last=0;forceDraw=true;initSound();stage=missionRegion(mission);let w=WEAPONS[selected],s=perkStats();runMode=profile.mode;pitStrikes=[];runDuration=runMode==="boss"?360:profile.duration;waveLength=runMode==="endless"?90:runMode==="boss"?60:runDuration/6;runTargetBosses=runMode==="boss"?6:runMode==="endless"?0:Object.keys(campaignMission(mission).bosses).length;runWave=0;activeArenaId=-1;driveGroundCache.clear();arena();corpses=[];impacts=[];streak=0;streakUntil=0;arenaPulse=18;runMod=runMode==="challenge"?{strength:1.55,healing:.35,spawn:1.3}:runMode==="boss"?{strength:1.15,healing:1,spawn:.4}:{strength:1,healing:1,spawn:1};wave=0;lastWaveShown=-1;specialFired=false;bossesDefeated=0;elitesDefeated=0;loot=[];hazards=[];enemyShots=[];enemyLobs=[];dangerText="";bonusCoins=0;ammo=w.mag;reloadLeft=0;damageLabels=[];muzzleUntil=0;blastTimer=0;footstep=0;previousX=previousY=0;rerolls=0;player={x:0,y:0,r:14,hp:Math.round(s.hp),maxHP:Math.round(s.hp),speed:s.speed,damage:s.damage,rate:s.rate,count:w.count,spread:w.spread,bulletSpeed:w.speed,pierce:w.pierce,level:1,xp:0,need:6,magnet:s.magnet,crit:s.crit,drone:s.drone,regen:s.regen,armor:s.armor,blast:s.blast,range:s.range,reloadMod:s.reload,freeze:s.freeze,burn:s.burn,chain:s.chain,explosive:s.explosive,frost:s.frost,xpBoost:s.xpBoost,levels:{},flash:0,energyTimer:0,shield:0,projectileSpeed:1};enemies=[];bullets=[];gems=[];particles=[];t=0;kills=0;startObjective();resetBossEncounters();pitReinforceAt=.25;pitBurst=arena().compact?9:0;spawnTimer=.35;shotTimer=0;droneTimer=0;noticeUntil=0;aim=0;mode="play";hide();hud.style.display="block";hint.textContent=runObjective?.kind==="drive"?"":"Коснитесь экрана и тяните палец для движения";announce(runObjective?.kind==="drive"?"КОНВОЙ · ДАВИТЕ ОРДУ":runObjective?.kind==="pit"?"АРЕНА · УНИЧТОЖЬТЕ БОССА":runObjective?.kind==="clear"?"ЗАЧИСТКА · УНИЧТОЖЬТЕ ГАРНИЗОН":runMode==="boss"?"ОХОТА НА БОССОВ":"ВОЛНА 1 · "+waveName(0).toUpperCase());updateHUD()}
+function start(){resetWeaponState();frameFailure=null;renderFailures=0;last=0;forceDraw=true;initSound();stage=missionRegion(mission);let w=WEAPONS[selected],s=perkStats();runMode=profile.mode;pitStrikes=[];pitMedkits=[];pitMedAt=22;runDuration=runMode==="boss"?360:profile.duration;waveLength=runMode==="endless"?90:runMode==="boss"?60:runDuration/6;runTargetBosses=runMode==="boss"?6:runMode==="endless"?0:Object.keys(campaignMission(mission).bosses).length;runWave=0;activeArenaId=-1;driveGroundCache.clear();arena();corpses=[];impacts=[];streak=0;streakUntil=0;arenaPulse=18;runMod=runMode==="challenge"?{strength:1.55,healing:.35,spawn:1.3}:runMode==="boss"?{strength:1.15,healing:1,spawn:.4}:{strength:1,healing:1,spawn:1};wave=0;lastWaveShown=-1;specialFired=false;bossesDefeated=0;elitesDefeated=0;loot=[];hazards=[];enemyShots=[];enemyLobs=[];dangerText="";bonusCoins=0;ammo=w.mag;reloadLeft=0;damageLabels=[];muzzleUntil=0;blastTimer=0;footstep=0;previousX=previousY=0;rerolls=0;player={x:0,y:0,r:14,hp:Math.round(s.hp),maxHP:Math.round(s.hp),speed:s.speed,damage:s.damage,rate:s.rate,count:w.count,spread:w.spread,bulletSpeed:w.speed,pierce:w.pierce,level:1,xp:0,need:6,magnet:s.magnet,crit:s.crit,drone:s.drone,regen:s.regen,armor:s.armor,blast:s.blast,range:s.range,reloadMod:s.reload,freeze:s.freeze,burn:s.burn,chain:s.chain,explosive:s.explosive,frost:s.frost,xpBoost:s.xpBoost,levels:{},flash:0,energyTimer:0,shield:0,projectileSpeed:1};enemies=[];bullets=[];gems=[];particles=[];t=0;kills=0;startObjective();resetBossEncounters();pitReinforceAt=.25;pitBurst=arena().compact?9:0;spawnTimer=.35;shotTimer=0;droneTimer=0;noticeUntil=0;aim=0;mode="play";hide();hud.style.display="block";hint.textContent=runObjective?.kind==="drive"?"":"Коснитесь экрана и тяните палец для движения";announce(runObjective?.kind==="drive"?"КОНВОЙ · ДАВИТЕ ОРДУ":runObjective?.kind==="pit"?"АРЕНА · УНИЧТОЖЬТЕ БОССА":runObjective?.kind==="clear"?"ЗАЧИСТКА · УНИЧТОЖЬТЕ ГАРНИЗОН":runMode==="boss"?"ОХОТА НА БОССОВ":"ВОЛНА 1 · "+waveName(0).toUpperCase());updateHUD()}
 function announce(s){notice.textContent=s;notice.style.opacity=1;noticeUntil=t+3}
 function spawn(...args){return spawnV7(...args)}
 function waveStep(dt){if(runObjective?.kind==="drive")driveWaveStep(dt);else if(runObjective?.kind==="clear")clearWaveStep(dt);else if(runObjective?.kind==="pit"||runMode==="boss")pitEncounterStep(dt);else waveStepV7(dt)}
@@ -91,7 +91,7 @@ function hazardStep(dt){hazardStepV7(dt);pitStrikeStep(dt,player)}
 function nearest(x,y){let best=null,d=Infinity;for(let e of enemies){if(!aliveWeapon(e))continue;let q=(e.x-x)**2+(e.y-y)**2;if(runObjective?.kind==="defend"&&e.siege&&dist(e,runObjective.point)<100&&q<250*250)q*=.44;if(q<d){best=e;d=q}}return best}
 function shoot(x,y,angle,damage,count=1,spread=0,pierce=0,speed=600,color="#ffe6a0",target=null,style=null){for(let i=0;i<count;i++){let a=angle+(i-(count-1)/2)*spread/Math.max(1,count-1);bullets.push({x,y,vx:Math.cos(a)*speed,vy:Math.sin(a)*speed,d:damage,pierce,life:1.35,color,style:style?{...style}:null,hit:new Set(),z:35,zTo:target?.air?target.altitude+22:35,zTime:target?Math.max(.06,dist({x,y},target)/speed):.2,age:0})}}
 function puff(x,y,color,n=5){for(let i=0;i<n;i++)particles.push({x,y,vx:rand(-90,90),vy:rand(-90,90),life:rand(.16,.45),color})}
-function die(e){cancelEnemyWarnings(e);enemyDeathV7(e);kills++;streak=streakUntil>t?streak+1:1;streakUntil=t+3.5;if(corpses.length<65)corpses.push({x:e.x,y:e.y,type:e.type,bossVariant:e.bossVariant,dir:dirIndex(Math.cos(e.facing||0),Math.sin(e.facing||0)),rot:rand(-1.6,1.6),life:5});gems.push({x:e.x,y:e.y,xp:e.xp,r:e.type==="boss"?9:5});puff(e.x,e.y,e.type==="boss"?"#ffc477":"#8cae65",e.type==="boss"?28:6);if(player.leech&&Math.random()<player.leech)player.hp=Math.min(player.maxHP,player.hp+2*(runMod?.healing||1));if(e.type==="boss"){bossesDefeated++;bossNextEligible=t+5;bonusCoins+=25;loot.push({x:e.x,y:e.y});announce("БОСС УНИЧТОЖЕН · ЯЩИК НА ЗЕМЛЕ")}else if(e.elite){elitesDefeated++;bonusCoins+=10;loot.push({x:e.x,y:e.y});announce("ЭЛИТА УНИЧТОЖЕНА · ЯЩИК НА ЗЕМЛЕ")}}
+function die(e){cancelEnemyWarnings(e);enemyDeathV7(e);if(e.pitMedic)pitMedkits.push({x:e.x,y:e.y,pull:false});kills++;streak=streakUntil>t?streak+1:1;streakUntil=t+3.5;if(corpses.length<65)corpses.push({x:e.x,y:e.y,type:e.type,bossVariant:e.bossVariant,dir:dirIndex(Math.cos(e.facing||0),Math.sin(e.facing||0)),rot:rand(-1.6,1.6),life:5});gems.push({x:e.x,y:e.y,xp:e.xp,r:e.type==="boss"?9:5});puff(e.x,e.y,e.type==="boss"?"#ffc477":"#8cae65",e.type==="boss"?28:6);if(player.leech&&Math.random()<player.leech)player.hp=Math.min(player.maxHP,player.hp+2*(runMod?.healing||1));if(e.type==="boss"){bossesDefeated++;bossNextEligible=t+5;bonusCoins+=25;loot.push({x:e.x,y:e.y});announce("БОСС УНИЧТОЖЕН · ЯЩИК НА ЗЕМЛЕ")}else if(e.elite){elitesDefeated++;bonusCoins+=10;loot.push({x:e.x,y:e.y});announce("ЭЛИТА УНИЧТОЖЕНА · ЯЩИК НА ЗЕМЛЕ")}}
 function damage(e,d,secondary=false){if(e.dead||e.submerged||pitShield(e)||e.type==="boss"&&!bossPresented(e))return;if(e.exposedUntil>t)d*=1.22;if(e.guard>0&&!secondary){let absorbed=Math.min(e.guard,d*.70);e.guard-=absorbed;d-=absorbed;if(e.guard<=0)puff(e.x,e.y,"#d4c2aa",12)}if(e.slow>0&&player.frost)d*=1+player.frost;if(e.pitFight){d=pitDamageGate(e,d);if(d<=0)return}damageLabels=damageLabels.filter(a=>t-a.t<.75);if(damageLabels.length<90)damageLabels.push({x:e.x,y:e.y,z:e.altitude||0,n:Math.round(d),t,crit:d>player.damage*1.5});e.hp-=d;e.flash=.10;pitAfterDamage(e);if(e.type==="boss"&&!e.pitFight&&!e.bossRage&&e.hp>0&&e.hp<=e.maxHP*.5){e.bossRage=true;e.damage*=1.12;announce("БОСС · ЯРОСТЬ!");forceDraw=true}if(player.freeze&&Math.random()<player.freeze)e.slow=Math.max(e.slow||0,1.5+(player.levels.deepfreeze||0)*.35);if(!secondary&&player.burn&&Math.random()<player.burn){e.burnLeft=2.5;e.burnDamage=Math.max(e.burnDamage||0,d*.15*(1+(player.levels.ignite||0)*.25));e.burnTick=e.burnTick||.5}if(e.hp<=0){e.dead=true;die(e)}if(!secondary&&player.chain>0&&Math.random()<Math.min(1,player.chain)){let targets=enemies.filter(a=>a!==e&&!a.dead&&!a.submerged&&dist(a,e)<110+(player.levels.conduct||0)*20).sort((a,b)=>dist(a,e)-dist(b,e)).slice(0,1+(player.levels.conduct||0));for(let a of targets){arcFX(hitPos(e),hitPos(a),"#89d4ff",.85);damage(a,d*.45,true);puff(a.x,a.y,"#78ddff",3)}}if(!secondary&&player.explosive>0){fx("burst",{x:e.x,y:e.y,r:65+(player.levels.blastRadius||0)*13,color:"#ffc68b",variant:"pulse"},.33);for(let a of enemies){if(a!==e&&!a.dead&&dist(a,e)<65+(player.levels.blastRadius||0)*13)damage(a,d*player.explosive,true)}puff(e.x,e.y,"#ffc97a",7)}}
 const upgrades=[
 ["freeze","❄","Криогенные патроны","Шанс замедлить заражённого на 1,5 сек.",p=>{p.freeze=(p.freeze||0)+.10},5],["leech","✚","Боевой медик","Шанс восстановить здоровье при уничтожении зомби",p=>{p.leech=(p.leech||0)+.15},5],["range","◎","Дальняя стрельба","+15% дистанции автонаведения",p=>{p.range=(p.range||1)*1.15},4],
@@ -278,7 +278,7 @@ function perkStats(){
  s.freeze=Math.min(.95,s.freeze);s.burn=Math.min(.95,s.burn);s.drone=Math.min(3,s.drone);return s;
 }
 function statSummary(){let s=perkStats();return '<div class="buildstats"><div><small>Баз. урон</small><strong>'+Math.round(s.damage)+'</strong></div><div><small>Здоровье</small><strong>'+Math.round(s.hp)+'</strong></div><div><small>Скорость</small><strong>'+Math.round(s.speed)+'</strong></div><div><small>Циклов/с</small><strong>'+(1/s.rate).toFixed(1)+'</strong></div></div>'}
-function menuV5(){mode="menu";notice.style.opacity=0;hud.style.display="none";hint.textContent="";let m=MODES.find(x=>x.id===profile.mode),w=WEAPONS[selected],h=HEROES[profile.hero];show('<div class="tag">DEAD ZONE: SURVIVOR</div><h1>Зона отчуждения</h1><div class="run-info"><div><small>Монеты</small><strong>◈ '+profile.coins+'</strong></div><div><small>Пройдено миссий</small><strong>'+Object.keys(profile.completed).length+' / '+CONFIG.missionCount+'</strong></div></div><div class="loadout-head"><button class="choice" onclick="heroesPage()"><span><small>Герой</small><b>'+h.name+'</b></span></button><button class="choice" onclick="arsenal()">'+weaponThumb(selected)+'<span><small>Оружие · Ур. '+profile.weapons[selected].level+'</small><b>'+w.name+'</b></span></button></div>'+statSummary()+'<div class="mission-select"><button onclick="selectMission(mission-1)" '+(mission===0?'disabled':'')+'>‹</button><button class="mission-current" onclick="campaign()">'+texturePreview(mission)+'<strong>Миссия '+(mission+1)+' · '+getMission(mission).name+'</strong><small>'+(DRIVE_MISSIONS[mission]?.name||PIT_MISSIONS[mission]?.name||MAP_PLANS[mission][0])+' · '+OBJECTIVE_KINDS[campaignMission(mission).objective].name+'</small></button><button onclick="selectMission(mission+1)" '+(!availableMission(mission+1)||mission>=CONFIG.missionCount-1?'disabled':'')+'>›</button></div><button class="choice modechoice" onclick="modesPage()"><span><b>'+m.name+'</b><small>'+m.desc+' · '+(m.id==="endless"?"без лимита":m.id==="boss"?"до 6 боссов":campaignMission(mission).objective==="drive"?"до финиша":campaignMission(mission).objective==="clear"?"до полной зачистки":campaignMission(mission).objective==="pit"?"до гибели босса":profile.duration/60+" мин")+'</small></span><span class="arr">›</span></button><div class="mission-note">Рекомендуемый уровень оружия: '+getMission(mission).recommended+'</div><button class="btn secondary briefing-btn" onclick="combatGuide(false)">Как читать поле боя</button><button class="btn secondary briefing-btn" onclick="bestiary()">Бестиарий · 23 вида</button><button class="btn secondary briefing-btn" onclick="campaignBriefing()">Задача и противники · '+campaignEnemies(mission).length+' типов</button><button class="btn" onclick="start()">В БОЙ</button><div class="navgrid"><button class="btn secondary" onclick="equipment()">Экипировка</button><button class="btn secondary" onclick="companionsPage()">Спутники</button><button class="btn secondary" onclick="shop()">Таланты</button><button class="btn secondary" onclick="progressPage()">Прогресс</button><button class="btn secondary" onclick="codex()">Навыки</button><button class="btn secondary" onclick="gameOptions()">Настройки</button></div><div id="version">v1.8 · '+(profile.freeplay?"Свободная игра":"Кампания с прогрессом")+'</div>')}
+function menuV5(){mode="menu";notice.style.opacity=0;hud.style.display="none";hint.textContent="";let m=MODES.find(x=>x.id===profile.mode),w=WEAPONS[selected],h=HEROES[profile.hero];show('<div class="tag">DEAD ZONE: SURVIVOR</div><h1>Зона отчуждения</h1><div class="run-info"><div><small>Монеты</small><strong>◈ '+profile.coins+'</strong></div><div><small>Пройдено миссий</small><strong>'+Object.keys(profile.completed).length+' / '+CONFIG.missionCount+'</strong></div></div><div class="loadout-head"><button class="choice" onclick="heroesPage()"><span><small>Герой</small><b>'+h.name+'</b></span></button><button class="choice" onclick="arsenal()">'+weaponThumb(selected)+'<span><small>Оружие · Ур. '+profile.weapons[selected].level+'</small><b>'+w.name+'</b></span></button></div>'+statSummary()+'<div class="mission-select"><button onclick="selectMission(mission-1)" '+(mission===0?'disabled':'')+'>‹</button><button class="mission-current" onclick="campaign()">'+texturePreview(mission)+'<strong>Миссия '+(mission+1)+' · '+getMission(mission).name+'</strong><small>'+(DRIVE_MISSIONS[mission]?.name||PIT_MISSIONS[mission]?.name||MAP_PLANS[mission][0])+' · '+OBJECTIVE_KINDS[campaignMission(mission).objective].name+'</small></button><button onclick="selectMission(mission+1)" '+(!availableMission(mission+1)||mission>=CONFIG.missionCount-1?'disabled':'')+'>›</button></div><button class="choice modechoice" onclick="modesPage()"><span><b>'+m.name+'</b><small>'+m.desc+' · '+(m.id==="endless"?"без лимита":m.id==="boss"?"до 6 боссов":campaignMission(mission).objective==="drive"?"до финиша":campaignMission(mission).objective==="clear"?"до полной зачистки":campaignMission(mission).objective==="pit"?"до гибели босса":profile.duration/60+" мин")+'</small></span><span class="arr">›</span></button><div class="mission-note">Рекомендуемый уровень оружия: '+getMission(mission).recommended+'</div><button class="btn secondary briefing-btn" onclick="combatGuide(false)">Как читать поле боя</button><button class="btn secondary briefing-btn" onclick="bestiary()">Бестиарий · 23 вида</button><button class="btn secondary briefing-btn" onclick="campaignBriefing()">Задача и противники · '+campaignEnemies(mission).length+' типов</button><button class="btn" onclick="start()">В БОЙ</button><div class="navgrid"><button class="btn secondary" onclick="equipment()">Экипировка</button><button class="btn secondary" onclick="companionsPage()">Спутники</button><button class="btn secondary" onclick="shop()">Таланты</button><button class="btn secondary" onclick="progressPage()">Прогресс</button><button class="btn secondary" onclick="codex()">Навыки</button><button class="btn secondary" onclick="gameOptions()">Настройки</button></div><div id="version">v1.9 · '+(profile.freeplay?"Свободная игра":"Кампания с прогрессом")+'</div>')}
 function chooseHero(i){profile.hero=i;save();heroesPage()}
 function heroesPage(){mode="menu";show('<h2>Герои</h2><p>Все шесть героев доступны. Выбирайте специализацию под оружие.</p><div class="cards">'+HEROES.map((h,i)=>'<button class="choice '+(profile.hero===i?'selected':'')+'" onclick="chooseHero('+i+')"><span class="hero-portrait" style="--row:'+(i*20)+'%"></span><span><b>'+h.name+'</b><small>'+h.desc+'</small></span></button>').join("")+'</div><button class="btn" onclick="menu()">Готово</button>')}
 function upgradeItem(kind,i,key,delta){let a=kind==="weapon"?profile.weapons[i]:profile.gear[i],max=key==="rank"?5:50;if(!a||!["rank","level"].includes(key))return;let n=clamp(a[key]+delta,0,max),c=(n-a[key])*(key==="rank"?350:30+a.level*5);if(n>a[key]&&!profile.freeplay&&profile.coins<c)return;if(!profile.freeplay)profile.coins-=c;a[key]=n;save();kind==="weapon"?arsenal():equipment()}
@@ -497,7 +497,12 @@ function drawActorV6(e,human,project,zoom){
  
  ctx.save();ctx.globalAlpha=.35;ctx.fillStyle="#05090a";ctx.beginPath();ctx.ellipse(q.x+3*zoom,q.y+1,w*(beast?.43:.36),beast?Math.max(4,h*.20):h*.105,0,0,6.283);ctx.fill();ctx.restore();
  if(!human&&e.type==="boss"){ctx.save();let rw=Math.max(32,w*.31),rh=Math.max(11,rw*.23);ctx.strokeStyle=e.bossRage?"#ff674c":"#ffc56b";ctx.lineWidth=3.5;ctx.beginPath();ctx.ellipse(q.x,q.y+2,rw,rh,0,0,6.283);ctx.stroke();ctx.fillStyle=e.bossRage?"#ff674c66":"#ffc56b42";ctx.fill();for(let sign of [-1,1]){ctx.fillStyle="#ffe2a5";ctx.beginPath();ctx.moveTo(q.x+sign*(rw+7),q.y+2);ctx.lineTo(q.x+sign*(rw+18),q.y-5);ctx.lineTo(q.x+sign*(rw+18),q.y+9);ctx.closePath();ctx.fill()}ctx.restore()}
- ctx.save();ctx.translate(q.x-Math.cos(ang)*recoil,q.y-bob-recoil*.15-altitude);let attack=!human&&e.hit>.46?Math.sin((.6-e.hit)*18)*.075:0;ctx.rotate(swing*(beast?.035:.021)+attack*(dir===1?-1:1));if(beast){let gait=e.air?Math.sin(t*32+e.phase)*.10:walking?Math.sin(phase*2)*.034:Math.sin(frameClock*2+(e.phase||0))*.012;ctx.scale(1+gait,1-gait*.65)}
+ ctx.save();ctx.translate(q.x-Math.cos(ang)*recoil,q.y-bob-recoil*.15-altitude);let attack=!human&&e.hit>.46?Math.sin((.6-e.hit)*18)*.075:0;ctx.rotate(swing*(beast?.035:.021)+attack*(dir===1?-1:1));
+ if(!human&&e.pitFight){let preparing=e.pitFight.windupUntil>t,release=(e.strikeFlash||0)>t;
+  if(preparing){let f=clamp((e.pitFight.windupUntil-t)/1.6,0,1);ctx.translate(-Math.cos(ang)*5*zoom,0);ctx.rotate(-Math.cos(ang)*(.035+.055*(1-f)));ctx.scale(1.035,.96)}
+  else if(release){let f=clamp((e.strikeFlash-t)/.38,0,1);ctx.translate(Math.cos(ang)*9*zoom*f,Math.sin(ang)*5*zoom*f);ctx.rotate(Math.cos(ang)*.10*f);ctx.scale(1+.055*f,1-.075*f)}
+ }
+ if(beast){let gait=e.air?Math.sin(t*32+e.phase)*.10:walking?Math.sin(phase*2)*.034:Math.sin(frameClock*2+(e.phase||0))*.012;ctx.scale(1+gait,1-gait*.65)}
  if(e.flash>0&&!lowGraphics())ctx.filter="brightness(1.32)";else if(e.elite&&highEffects())ctx.filter="saturate(1.16) brightness(1.09)"
  if(!human&&e.type==="boss"&&newArt.titans[e.bossVariant||0]){if(Math.cos(ang)<0)ctx.scale(-1,1);ctx.drawImage(frame,-w/2,-anchor,w,h)}else if(walking&&frame.height>40&&!beast&&form.shape!=="giant"){let sw=frame.width,sh=frame.height,cut=Math.floor(sh*.63),mid=Math.floor(sw*.5),lh=h*(sh-cut)/sh,amp=(dir===0||dir===2?2.3:3.3)*zoom*scale,shift=swing*amp;ctx.drawImage(frame,0,cut,mid,sh-cut,-w/2+shift*.50,-lh-Math.max(0,swing)*2.3*zoom,w*mid/sw,lh);ctx.drawImage(frame,mid,cut,sw-mid,sh-cut,-w/2+w*mid/sw-shift*.50,-lh-Math.max(0,-swing)*2.3*zoom,w*(sw-mid)/sw,lh);ctx.drawImage(frame,0,0,sw,cut+1,-w/2,-h,w,h*(cut+1)/sh)}else ctx.drawImage(frame,-w/2,-anchor,w,h);ctx.restore();
  if(human){let gun=makeReadableSprite(newArt.weapons[selected],true,false,true);if(gun){let ww=(selected===2||selected===9?48:selected===3?28:selected===4||selected>=5?40:35)*zoom,hh=ww*gun.height/gun.width;let gx=q.x+Math.cos(ang)*12*zoom,gy=q.y-h*.55+Math.sin(ang)*10*zoom-bob;ctx.save();ctx.translate(gx,gy);let ga=Math.atan2(Math.sin(ang)*.79,Math.cos(ang)*1.02);ctx.rotate(ga);if(Math.cos(ang)<0)ctx.scale(1,-1);ctx.drawImage(gun,-ww*.20-recoil,-hh*.49,ww,hh);ctx.restore()}}
@@ -538,13 +543,13 @@ function drawV6(){
  if(combat)for(let c of corpses){if(!visible(c.x,c.y))continue;let f=makeReadableSprite(actorFrame(c,false,c.dir),false,c.type==="boss");if(!f)continue;let size=actorDimensions(c,false,f,zoom),hh=size.h*(size.beast?.80:.55),ww=size.w*(size.beast?.80:.85);ctx.save();ctx.translate(px(c.x),py(c.y));ctx.rotate(c.rot);ctx.globalAlpha=.65*clamp(c.life/2,0,1);if(highEffects())ctx.filter="brightness(.63) saturate(.72)";ctx.drawImage(f,-ww/2,-hh/2,ww,hh);ctx.restore()}
  if(combat&&p.magnetPulse>0&&p.magnetPulse>.7){let q=project(p.x,p.y);canvasLabel("ОПЫТ ПРИТЯГИВАЕТСЯ",q.x,q.y+22*zoom,"#a6f1ff",11)}
  if(combat)for(let g of gems){if(!visible(g.x,g.y))continue;let q=project(g.x,g.y),r=g.xp>=10?7:4.4,bob=Math.sin(frameClock*3+g.x*.04)*1.5;ctx.save();if(g.pull){let a=Math.atan2(q.y-py(p.y),q.x-px(p.x));ctx.strokeStyle="#8ce9ff99";ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(q.x,q.y-r);ctx.lineTo(q.x+Math.cos(a)*15,q.y-r+Math.sin(a)*15);ctx.stroke()}ctx.shadowColor=g.xp>=10?"#ffcd72":"#57d6ff";ctx.shadowBlur=0;ctx.strokeStyle="#10253b";ctx.lineWidth=1.5;ctx.fillStyle=g.xp>=10?"#ffe15a":"#42dfff";ctx.beginPath();ctx.moveTo(q.x,q.y-r*1.6-bob);ctx.lineTo(q.x+r,q.y-bob);ctx.lineTo(q.x,q.y+r*.6-bob);ctx.lineTo(q.x-r,q.y-bob);ctx.closePath();ctx.stroke();ctx.fill();ctx.strokeStyle="#f1ffff";ctx.lineWidth=.9;ctx.beginPath();ctx.moveTo(q.x,q.y-r*1.35-bob);ctx.lineTo(q.x-r*.55,q.y-bob);ctx.lineTo(q.x,q.y+r*.37-bob);ctx.stroke();ctx.restore()}
- if(combat){paintWeaponZones(project,zoom);paintPitStrikes(project,view);paintHazards(project);if(a.drive)paintDriveMarkers(project,view);else paintObjectiveMarkers(project,view,p);for(let c of loot)if(visible(c.x,c.y))drawLootIcon(px(c.x),py(c.y))}
+ if(combat){paintWeaponZones(project,zoom);paintPitStrikes(project,view);paintHazards(project);if(a.drive)paintDriveMarkers(project,view);else paintObjectiveMarkers(project,view,p);for(let c of loot)if(visible(c.x,c.y))drawLootIcon(px(c.x),py(c.y));if(a.compact)paintPitMedkits(project,view)}
  let list=[];for(let o of a.objects){if(o.gateBarrier||!visible(o.x,o.y,Math.max(245,o.h*zoom)))continue;list.push({y:o.y+(o.hh||o.r*.22),draw:()=>drawSectorObject(o,project,zoom,fx,fy)})}
  if(combat)for(let e of enemies)if(!e.dead&&visible(e.x,e.y,e.type==="boss"?640:230))list.push({y:e.air?e.y+10000:e.submerged?e.y-10000:e.y,draw:()=>drawActorV6(e,false,project,zoom)});
  if(a.drive&&combat)drawParkedCars(runObjective,project,zoom,visible,list);list.push({y:p.y,draw:()=>a.drive&&combat&&roadMounted()?paintDriveVehicle(p,project,zoom):drawActorV6(p,true,project,zoom)});
  if(combat&&!roadMounted())for(let i=0;i<(p.drone||0);i++){let angle=t*1.5+i*6.28/p.drone,x=p.x+Math.cos(angle)*49,y=p.y+Math.sin(angle)*49;list.push({y,draw:()=>{ctx.save();ctx.translate(px(x),py(y)-30*zoom);ctx.rotate(angle);ctx.fillStyle="#28383d";ctx.fillRect(-13*zoom,-4,26*zoom,8);ctx.fillStyle="#6794a1";ctx.fillRect(-6,-8,12,16);ctx.shadowColor="#50d9ff";ctx.shadowBlur=highEffects()?9:0;circ(0,0,4.5,"#8cecfd");ctx.restore()}})}
  list.sort((a,b)=>a.y-b.y);for(let o of list)o.draw();
- if(combat){paintHostileShots(project,zoom);for(let b of bullets){if(visible(b.x,b.y,70))paintWeaponProjectile(b,project,zoom)}paintWeaponEffects(project,zoom,p);
+ if(combat){paintHostileShots(project,zoom);if(a.compact)paintPitFlight(project,view);for(let b of bullets){if(visible(b.x,b.y,70))paintWeaponProjectile(b,project,zoom)}paintWeaponEffects(project,zoom,p);
  for(let q of particles){if(!visible(q.x,q.y))continue;ctx.globalAlpha=clamp(q.life*3,0,1);circ(px(q.x),py(q.y)-q.life*18,2.1*zoom,q.color)}ctx.globalAlpha=1;
  for(let i of impacts){if(!visible(i.x,i.y))continue;let alpha=clamp(i.life/.17,0,1),q=project(i.x,i.y),y=q.y-(30+(i.z||0))*zoom;lightAt(q.x,y,17*zoom,"#ffbe39",alpha*.75);sparksAt(q.x,y,18*zoom,"#ffbd42",1-alpha,alpha,1.9,5)}
 
@@ -552,7 +557,7 @@ function drawV6(){
  if(!lowGraphics()){let rain=a.theme.weather,n=rain==="rain"?55:rain==="snow"?34:21;ctx.save();ctx.globalAlpha=rain==="rain"?.14:rain==="snow"?.35:.12;for(let i=0;i<n;i++){let speed=rain==="rain"?330:rain==="snow"?28:18,x=((i*137.1-frameClock*(rain==="rain"?52:17))%W+W)%W,y=(i*83+frameClock*speed)%H;if(rain==="rain"){ctx.strokeStyle="#bdcfdd";ctx.beginPath();ctx.moveTo(x,y);ctx.lineTo(x-3,y+13);ctx.stroke()}else circ(x,y,rain==="snow"?1.8:1.6,rain==="snow"?"#e8fbff":worldColors[a.theme.key])}ctx.restore()}
  if(!lowGraphics()){let key=W+":"+H+":"+dpr;if(vignetteCache?.key!==key){let gradient=ctx.createRadialGradient(W/2,H*.49,Math.min(W,H)*.18,W/2,H*.49,Math.max(W,H)*.77);gradient.addColorStop(0,"#00000000");gradient.addColorStop(1,"#19263518");vignetteCache={key,gradient}}ctx.fillStyle=vignetteCache.gradient;ctx.fillRect(0,0,W,H)}
  if(p.flash>0){let grad=ctx.createRadialGradient(W/2,H/2,Math.min(W,H)*.18,W/2,H/2,Math.max(W,H)*.65);grad.addColorStop(0,"#df332200");grad.addColorStop(1,"#df332270");ctx.fillStyle=grad;ctx.fillRect(0,0,W,H)}
- drawMapHUD(p,a);if(combat){paintBossMarkers(project,zoom,p);if(a.compact)paintPitGuardMarkers(project,view)}if(streak>=10&&streakUntil>t&&mode==="play"){ctx.save();ctx.textAlign="right";ctx.font="900 16px system-ui";ctx.fillStyle="#ffcc72";ctx.shadowColor="#000";ctx.shadowBlur=5;ctx.fillText("СЕРИЯ ×"+streak,W-17,H-108);ctx.restore()}
+ drawMapHUD(p,a);if(combat){paintBossMarkers(project,zoom,p);if(a.compact){paintPitGuardMarkers(project,view);paintPitMedicMarkers(project,view)}}if(streak>=10&&streakUntil>t&&mode==="play"){ctx.save();ctx.textAlign="right";ctx.font="900 16px system-ui";ctx.fillStyle="#ffcc72";ctx.shadowColor="#000";ctx.shadowBlur=5;ctx.fillText("СЕРИЯ ×"+streak,W-17,H-108);ctx.restore()}
  if(joy&&mode==="play"){let dx=joy.x-joy.sx,dy=joy.y-joy.sy,d=Math.max(48,Math.hypot(dx,dy));circ(joy.sx,joy.sy,48,"#101a2855");ctx.strokeStyle="#ffffff55";ctx.lineWidth=2;ctx.beginPath();ctx.arc(joy.sx,joy.sy,48,0,7);ctx.stroke();circ(joy.sx+dx/d*48,joy.sy+dy/d*48,20,"#d4e4e6a0")}
 }
 // Crop the background at source. Avoid scaling a multiple-screen-size texture every frame.
@@ -891,12 +896,12 @@ function pitObjectiveStep(dt){
  if(c?.kind==="pit"&&bossesDefeated>=1){c.done=true;c.progress=1;announce("БОСС ПОВЕРЖЕН · АРЕНА ЗАЧИЩЕНА")}
 }
 function pitEncounterStep(dt){
- let multi=runMode==="boss",n=multi?Math.min(5,bossesDefeated):0,p=player;
+ pitMedStep(dt);let multi=runMode==="boss",n=multi?Math.min(5,bossesDefeated):0,p=player;
  if(n!==runWave){runWave=wave=n;spawnOrder=[];spawnCursor=0;p.hp=Math.min(p.maxHP,p.hp+p.maxHP*.12);pitBurst=5}
  scheduledBossStep();if(pitBurst>0&&t>=pitReinforceAt&&enemies.length<48){let e=spawnV7();if(e){pitBurst--;pitReinforceAt=t+.13}return}
  // Reinforcements arrive from the four perimeter entrances throughout the boss fight.
- if(t>=pitReinforceAt){let difficulty=options.difficulty||1,b=pitBoss(),phase=b?.pitFight?.phase||1,cap=(mission<10?22:mission<20?28:34)+(phase===3?6:0),alive=enemies.filter(e=>!e.dead&&e.type!=="boss").length;
-  if(alive<cap){let count=phase===3?3:phase===2?2:mission>=20?2:1,variant=b?.bossVariant;
+ if(t>=pitReinforceAt){let difficulty=options.difficulty||1,b=pitBoss(),phase=b?.pitFight?.phase||1,cap=(mission<10?20:mission<20?26:30)+(phase===3?5:0),alive=enemies.filter(e=>!e.dead&&e.type!=="boss").length;
+  if(alive<cap){let count=phase===3?(mission>=20?2:3):phase===2?2:mission>=20?2:1,variant=b?.bossVariant;
    let groups=variant===2?["runner","quill","shield","swarm"]:variant===5?["swarm","spitter","shaman","runner"]:variant===7?["burrower","quill","runner","tank"]:null;
    for(let i=0;i<count&&alive+i<cap;i++)spawnV7(groups&&Math.random()<.78?groups[Math.floor(Math.random()*groups.length)]:null)}
   pitReinforceAt=t+Math.max(.55,(phase===3?1.0:phase===2?1.38:1.55)/Math.sqrt(difficulty));
@@ -907,7 +912,7 @@ function campaignTask(m){return DRIVE_MISSIONS[m]?"drive":PIT_MISSIONS[m]?"pit":
 function isCampaignRun(){return runMode==="campaign"||runMode==="challenge"}
 function isDriveRun(){return runObjective?.kind==="drive"&&mode!=="menu"}
 function cancelEnemyWarnings(e){
- if(!e)return; pitStrikes=pitStrikes.filter(h=>h.owner!==e);e.divePoint=null;e.emergePoint=null;e.motionTarget=null;e.airState="dead";e.burrowState="dead";e.windup=e.chargeTell=e.fireWindup=e.charge=0;
+ if(!e)return; pitStrikes=pitStrikes.filter(h=>h.owner!==e);if(e.pitFight)hazards=hazards.filter(h=>h.owner!==e);e.divePoint=null;e.emergePoint=null;e.motionTarget=null;e.airState="dead";e.burrowState="dead";e.windup=e.chargeTell=e.fireWindup=e.charge=0;
  // An announced attack that has not happened cannot hurt anyone after its owner dies.
  hazards=hazards.filter(h=>!(h.owner===e&&h.cancelOnDeath&&!h.hit));
  forceDraw=true;
@@ -1035,6 +1040,10 @@ function spawnV7(kind=null,variant=0,origin=null,opts={}){
  if(!boss&&arena().compact){
   let floor=bossDPS(player)*(type==="tank"||type==="shield"||type==="shaman"?.60:type==="runner"||type==="swarm"?.12:.23)*(elite?1.6:1);
   if(e.maxHP<floor){e.hp=e.maxHP=Math.round(floor);if(type==="shield")e.guard=e.maxGuard=e.hp*.52}
+  // The boss is the main danger; regular escorts interrupt positioning rather than
+  // deleting a low-level hero in a couple of simultaneous contact hits.
+  let cap=type==="tank"?.105:["burrower","hound","hunter","volatile"].includes(type)?.085:.065;
+  e.damage=Math.min(e.damage,player.maxHP*cap/Math.max(.28,1-player.armor));
  }
  if(boss){e.bossArrived=false;e.bossRage=false;e.siege=false;e.xp=48+mission*2;forceDraw=true}
  enemies.push(e);if(boss&&arena().compact)pitInitBoss(e);return e
@@ -1131,7 +1140,7 @@ function bestiary(){
  show('<h2>Бестиарий</h2><p>Все существа показаны в едином масштабе, как в бою. Сравните с героем.</p><div class="beast-grid"><div class="beast-card">'+enemyPortrait("hero",null,true,true)+'<b>Герой</b><small>Для сравнения</small></div>'+Object.entries(ENEMY_TYPES).map(([id,e])=>'<div class="beast-card">'+enemyPortrait(id,null,true)+'<b>'+e.name+'</b><small>'+e.desc+'</small></div>').join("")+'</div><h3>Боссы</h3><div class="beast-grid">'+BOSS_CYCLE.map((b,i)=>'<div class="beast-card">'+enemyPortrait("boss",i,true)+'<b>'+b.name+'</b><small>'+BOSS_FORMS[i].desc+'</small></div>').join("")+'</div><button class="btn secondary" onclick="menu()">Назад</button>');
  if(!loaded){setTimeout(()=>{if(mode!=="menu"||$("#panel h2")?.textContent!=="Бестиарий")return;if(newArt.creatures.length&&newArt.apex.length&&newArt.special.length){let y=panel.scrollTop;bestiary();panel.scrollTop=y}},1000)}
 }
-function campaignBriefing(){mode="menu";let c=campaignMission(mission),types=campaignEnemies(mission);if(c.objective==="pit"){let v=PIT_MISSIONS[mission].variant,b=PIT_TACTICS[v];show('<h2>'+PIT_MISSIONS[mission].name+'</h2><p>'+b.name+'. '+b.tip+'</p><div class="gearbox"><b>1. Сломайте защиту</b><small>Уворачивайтесь от атак и снижайте HP босса до 67%.</small></div><div class="gearbox"><b>2. Носители щита</b><small>Уничтожьте отмеченных врагов, чтобы снова нанести урон боссу.</small></div><div class="gearbox"><b>3. Ярость</b><small>При 33% здоровья босс ускоряется и комбинирует атаки.</small></div><div class="enemy-card">'+enemyPortrait("boss",v)+'<span><b>'+BOSS_CYCLE[v].name+'</b><small>'+BOSS_FORMS[v].desc+'</small></span></div><button class="btn" onclick="start()">В БОЙ</button><button class="btn secondary" onclick="menu()">Назад</button>');return}show('<h2>Миссия '+(mission+1)+' · '+c.name+'</h2><p>'+OBJECTIVE_KINDS[c.objective].help+'</p><h3 class="map-group">Противники</h3><div class="cards">'+types.map(id=>{let e=ENEMY_TYPES[id];return '<div class="enemy-card">'+enemyPortrait(id)+'<span><b>'+e.name+'</b><small>'+e.desc+'</small></span></div>'}).join("")+'</div><h3 class="map-group">Боссы миссии</h3><div class="cards">'+[...new Set(Object.values(c.bosses))].map(i=>'<div class="enemy-card">'+enemyPortrait("boss",i)+'<span><b>'+BOSS_CYCLE[i].name+'</b><small>'+BOSS_FORMS[i].desc+'</small></span></div>').join("")+'</div><h3 class="map-group">Волны</h3>'+c.waves.map((w,i)=>'<div class="gearbox"><b>'+ (i+1)+' · '+waveName(i,mission)+'</b><small>'+(c.bosses[i]!==undefined?'Босс: '+BOSS_CYCLE[c.bosses[i]].name:'')+'</small></div>').join("")+'<button class="btn" onclick="start()">В БОЙ</button><button class="btn secondary" onclick="menu()">Назад</button>')}
+function campaignBriefing(){mode="menu";let c=campaignMission(mission),types=campaignEnemies(mission);if(c.objective==="pit"){let v=PIT_MISSIONS[mission].variant,b=PIT_TACTICS[v];show('<h2>'+PIT_MISSIONS[mission].name+'</h2><p>'+b.name+'. '+b.tip+'</p><div class="gearbox"><b>1. Сломайте защиту</b><small>Уклоняйтесь от атак, контратакуйте после замаха. Стойкая броня ограничивает урон мощных залпов. Аптечки выпадают из отмеченных бегунов.</small></div><div class="gearbox"><b>2. Носители щита</b><small>Уничтожьте отмеченных врагов, чтобы снова нанести урон боссу.</small></div><div class="gearbox"><b>3. Ярость</b><small>При 33% здоровья босс ускоряется и сокращает паузы между атаками.</small></div><div class="enemy-card">'+enemyPortrait("boss",v)+'<span><b>'+BOSS_CYCLE[v].name+'</b><small>'+BOSS_FORMS[v].desc+'</small></span></div><button class="btn" onclick="start()">В БОЙ</button><button class="btn secondary" onclick="menu()">Назад</button>');return}show('<h2>Миссия '+(mission+1)+' · '+c.name+'</h2><p>'+OBJECTIVE_KINDS[c.objective].help+'</p><h3 class="map-group">Противники</h3><div class="cards">'+types.map(id=>{let e=ENEMY_TYPES[id];return '<div class="enemy-card">'+enemyPortrait(id)+'<span><b>'+e.name+'</b><small>'+e.desc+'</small></span></div>'}).join("")+'</div><h3 class="map-group">Боссы миссии</h3><div class="cards">'+[...new Set(Object.values(c.bosses))].map(i=>'<div class="enemy-card">'+enemyPortrait("boss",i)+'<span><b>'+BOSS_CYCLE[i].name+'</b><small>'+BOSS_FORMS[i].desc+'</small></span></div>').join("")+'</div><h3 class="map-group">Волны</h3>'+c.waves.map((w,i)=>'<div class="gearbox"><b>'+ (i+1)+' · '+waveName(i,mission)+'</b><small>'+(c.bosses[i]!==undefined?'Босс: '+BOSS_CYCLE[c.bosses[i]].name:'')+'</small></div>').join("")+'<button class="btn" onclick="start()">В БОЙ</button><button class="btn secondary" onclick="menu()">Назад</button>')}
 
 /* Combat mechanics v0.9. All world motion, damage and visuals share the same coordinates. */
 let enemyShots=[],enemyLobs=[],dangerText="";
@@ -1271,7 +1280,7 @@ function updateDangerHUD(){
  let el=$("#danger-label");if(!el||!player)return;
  let nearby=hazards.filter(a=>a.damage&&activeHazard(a)&&dist(a,player)<a.r+37).sort((a,b)=>dist(a,player)-dist(b,player))[0],air=enemies.find(e=>liveDive(e)&&dist(e.divePoint,player)<(e.type==="boss"?100:68));
  let text=nearby?"! "+hazardName(nearby)+" — выйдите из красной зоны"+(nearby.delay>0?" ("+nearby.delay.toFixed(1)+" с)":""):air?"! ПИКИРОВАНИЕ — смените направление":player.chilledUntil>t?"❄ ЗАМОРОЗКА — скорость снижена":"";
- if(!text){let strike=pitStrikes.find(s=>!s.owner.dead&&s.life>0&&strikeContains(s,player,8));if(strike)text="! "+strike.label+" — покиньте красную область"}
+ if(!text){let strike=pitStrikes.find(s=>!s.owner.dead&&s.life>0&&strikeContains(s,player,8));if(strike)text="! "+strike.label+" — "+(strike.kind==="wave"?"отойдите от босса":strike.kind==="lob"?"уйдите с места падения":"уйдите из сектора удара")}
  if(!text&&enemyShots.some(b=>Math.hypot(b.x-player.x,b.y-player.y)<95))text="! ВРАЖЕСКИЕ СНАРЯДЫ — уклоняйтесь";
  if(dangerText!==text){dangerText=text;el.textContent=text}el.style.display=text?"block":"none";
 }
@@ -1873,7 +1882,7 @@ function paintBossMarkers(project,zoom,p){
 }
 
 
-/* v1.8 — discrete boss encounters, loadout-aware HP, visual arrival, enrage. */
+/* v1.9 — discrete boss encounters, loadout-aware HP, visual arrival, enrage. */
 let bossQueue=[],bossNextEligible=0,bossRetryAt=0;
 function bossPresented(e){
  if(e.type!=="boss")return true;
@@ -1894,7 +1903,7 @@ function bossDPS(p){
  return Math.max(20,main+extra+(p.blast||0)*22/2.8)
 }
 function bossHealth(variant,scale){
- let strength=1+mission*.009,seconds=arena().compact?(runMode==="boss"?44+mission*.30:58+mission*.62):15+mission*.32,body=[1.10,1.00,1.04,1.15,.88,1.05,.92,.78][variant]||1;
+ let strength=1+mission*.009,seconds=arena().compact?(runMode==="boss"?80+mission*.50:138+mission*1.6):15+mission*.32,body=[1.10,1.00,1.04,1.15,.88,1.05,.92,.78][variant]||1;
  let base=1850*scale*options.difficulty*(1+variant*.035)*(arena().compact?1.18:1);
  let build=bossDPS(player)*seconds*strength*body*Math.sqrt(options.difficulty)*(runMode==="challenge"?1.20:1);
  return Math.round(Math.max(base,build)/25)*25
@@ -1928,7 +1937,9 @@ function updateBossHUD(){
  let boss=enemies.find(e=>e.type==="boss"&&!e.dead),q=bossQueue[0],card=$("#boss-status"),name=$("#boss-name"),bar=$("#boss-status i"),details=$("#boss-detail");
  if(boss){
   let hp=clamp(boss.hp/boss.maxHP,0,1),pit=boss.pitFight;
-  card.style.display="block";card.className="boss-live"+(boss.bossRage?" rage":"");name.textContent="БОСС: "+BOSS_CYCLE[boss.bossVariant||0].name+" · "+Math.ceil(hp*100)+"%";details.textContent=pit?("ФАЗА "+pit.phase+"/3 · "+(pit.shield?"ЩИТ: "+pitGuards(boss).length+" носит.":boss.submerged?"ПОД ЗЕМЛЁЙ":pit.phase===3?"ЯРОСТЬ · "+compactHP(boss.hp)+" HP":compactHP(boss.hp)+" HP")):(boss.bossRage?"ЯРОСТЬ · ":!boss.bossArrived?"ПРИБЛИЖАЕТСЯ · ":boss.submerged?"ПОД ЗЕМЛЁЙ · ":"")+compactHP(boss.hp)+" / "+compactHP(boss.maxHP)+" HP";bar.style.width=hp*100+"%";return
+  card.style.display="block";card.className="boss-live"+(boss.bossRage?" rage":"");name.textContent="БОСС: "+BOSS_CYCLE[boss.bossVariant||0].name+" · "+Math.ceil(hp*100)+"%";details.textContent=pit?("ФАЗА "+pit.phase+"/3 · "+(pit.shield?"ЩИТ: "+pitGuards(boss).length+" носит.":boss.submerged?"ПОД ЗЕМЛЁЙ":pit.armorUntil>t?"БРОНЯ ГАСИТ ЗАЛП · "+compactHP(boss.hp)+" HP":pit.phase===3?"ЯРОСТЬ · "+compactHP(boss.hp)+" HP":compactHP(boss.hp)+" HP")):(boss.bossRage?"ЯРОСТЬ · ":!boss.bossArrived?"ПРИБЛИЖАЕТСЯ · ":boss.submerged?"ПОД ЗЕМЛЁЙ · ":"")+compactHP(boss.hp)+" / "+compactHP(boss.maxHP)+" HP";bar.style.width=hp*100+"%";
+  if(pit&&runObjective?.kind==="pit")document.querySelectorAll("#wave-dots i").forEach((el,i)=>{el.style.display=i>=3?"none":"";el.className=i<pit.phase-1?"done":i===pit.phase-1?"active":""});
+  return
  }
  if(q){card.style.display="block";card.className="boss-upcoming";name.textContent="Следующий босс: "+BOSS_CYCLE[q.variant].name;details.textContent="Через "+Math.max(0,Math.ceil(Math.max(q.at,bossNextEligible)-t))+" с · "+bossesDefeated+"/"+runTargetBosses;bar.style.width="0%";return}
  if(runObjective?.kind==="clear"&&!runObjective.done&&bossesDefeated===0){card.style.display="block";card.className="boss-upcoming";name.textContent="Страж · последний сектор";details.textContent="Уничтожьте гарнизоны";bar.style.width="0%";return}
@@ -1938,21 +1949,24 @@ function updateBossHUD(){
 /* Tactical arenas: attack geometry, three phases, destructible escort shield. */
 let pitStrikes=[];
 const PIT_TACTICS=[
- {name:"Тяжёлые удары",guards:["tank","shield"],tip:"Уходите с линии удара и за укрытия."},
+ {name:"Тяжёлые удары",guards:["tank","shield"],tip:"Отходите от замаха и ударной волны."},
  {name:"Вызов орды",guards:["shaman","shield"],tip:"Расчищайте дорогу через стаю."},
- {name:"Жало и кислотные залпы",guards:["shield","quill"],tip:"Уклоняйтесь поперёк красных полос."},
- {name:"Ледяные разломы",guards:["frost","shield"],tip:"Не попадайте в замораживающие полосы."},
- {name:"Охота и броски",guards:["hound","tank"],tip:"Не бегите вдоль направления броска."},
+ {name:"Жало и кислотные залпы",guards:["shield","quill"],tip:"Уходите из сектора замаха и от летящей кислоты."},
+ {name:"Ледяные разломы",guards:["frost","shield"],tip:"Уходите от ледяного дыхания и летящих осколков."},
+ {name:"Охота и броски",guards:["hound","tank"],tip:"Уклоняйтесь в сторону от рывка."},
  {name:"Споровое заражение",guards:["shaman","quill","shaman"],tip:"Не оставайтесь в спорах, уничтожайте носителей."},
  {name:"Воздушный обстрел",guards:["flyer","quill"],tip:"Меняйте направление до пикирования."},
- {name:"Подземные разломы",guards:["burrower","tank","quill"],tip:"Бегите из отмеченного разлома, атакуйте после выхода."}
+ {name:"Удары из-под земли",guards:["burrower","tank","quill"],tip:"Следите за подземным следом и расходящейся от титана ударной волной."}
 ];
 function pitBoss(){return enemies.find(e=>e.type==="boss"&&!e.dead)}
 function pitGuards(e){return enemies.filter(a=>!a.dead&&a.pitGuard===e)}
 function pitShield(e){return !!(e?.pitFight&&e.pitFight.shield)}
 function pitInitBoss(e){
  if(!arena().compact||e.type!=="boss"||e.pitFight)return;
- e.pitFight={phase:1,shield:false,next:t+2.7,pattern:0,opened:t,guardsMade:false};
+ e.pitFight={phase:1,shield:false,next:t+2.7,pattern:0,opened:t,guardsMade:false,
+  aim:0,windupUntil:0,recoverUntil:0,damageBudget:e.maxHP*.019,budgetAt:t,armorUntil:0,
+  // Hardened armor prevents extreme weapon evolutions from deleting a whole phase in one volley.
+  sustain:e.maxHP/(runMode==="boss"?69+mission*.30:120+mission*1.25)};
  e.attackTimer=3.0;e.xp=70+mission*2;
  // Keep the monster dangerous without allowing gear armor to trivialize all special attacks.
  e.damage=Math.max(e.damage,player.maxHP*.12);
@@ -1965,7 +1979,7 @@ function pitGuardSpawn(b){
   if(!g){let a=arena(),r=ENEMY_TYPES[type].stats[2];for(let q of a.ports){let x=clamp(q.x,-a.halfX+r+10,a.halfX-r-10),y=clamp(q.y,-a.halfY+r+10,a.halfY-r-10);if(!blocked(x,y,r)){g=spawnV7(type,0,null,{point:{x,y}});break}}}
   if(!g)continue;
   g.pitGuard=b;g.elite=true;g.burrow=false;g.submerged=false;
-  g.maxHP=g.hp=Math.round(Math.max(g.hp,b.maxHP*(runMode==="boss"?.045:.055)));if(g.type==="shield")g.guard=g.maxGuard=g.hp*.40;
+  g.maxHP=g.hp=Math.round(Math.max(g.hp,b.maxHP*(runMode==="boss"?.031:.034)));if(g.type==="shield")g.guard=g.maxGuard=g.hp*.40;
   g.xp=16;g.speed*=1.08;g.attackTimer=1.2+i*.4;
  }
  s.guardsMade=true;
@@ -1973,6 +1987,7 @@ function pitGuardSpawn(b){
 function pitPhase(b,phase){
  let s=b.pitFight;
  s.phase=phase;s.opened=t;s.pattern=0;s.next=t+1.6;
+ s.damageBudget=Math.min(s.damageBudget,b.maxHP*.019);s.budgetAt=t;
  if(phase===2){
   s.shield=true;pitGuardSpawn(b);
   announce("ФАЗА 2 · УНИЧТОЖЬТЕ НОСИТЕЛЕЙ ЩИТА");
@@ -1986,114 +2001,204 @@ function pitDamageGate(e,d){
  if(!e.pitFight)return d;
  let s=e.pitFight;if(s.shield)return 0;
  let floor=s.phase===1?e.maxHP*.67:s.phase===2?e.maxHP*.33:0;
- d=Math.min(d,Math.max(0,e.hp-floor));
- return d
+ // Boss armor dissipates concentrated hits over time. Short bursts still feel strong; dodge
+ // and retaliate in the recovery window for more damage. Ordinary weapons are not reduced.
+ let recovery=t<s.recoverUntil&&t>=s.windupUntil,regen=s.sustain*(recovery?1.30:1),cap=e.maxHP*.019;
+ s.damageBudget=Math.min(cap,s.damageBudget+Math.max(0,t-s.budgetAt)*regen);s.budgetAt=t;
+ let accepted=Math.min(d*(recovery?1.12:1),s.damageBudget,Math.max(0,e.hp-floor));
+ if(d>accepted*1.45&&s.damageBudget<d&&e.hp-floor>accepted){s.armorUntil=t+1.35}
+ s.damageBudget=Math.max(0,s.damageBudget-accepted);
+ return accepted
 }
 function pitAfterDamage(e){
  if(!e.pitFight||e.dead)return;let s=e.pitFight;
  if(s.phase===1&&e.hp<=e.maxHP*.67001)pitPhase(e,2);
  else if(s.phase===2&&!s.shield&&e.hp<=e.maxHP*.33001)pitPhase(e,3)
 }
+/* Boss attacks have physical sources and finite range. No map-wide arbitrary lines. */
+function pitAngleDiff(a,b){return Math.atan2(Math.sin(a-b),Math.cos(a-b))}
+function pitAim(b,p){return Math.atan2(p.y-b.y,p.x-b.x)}
 function pitSpecialDamage(b,mul=1){
- // A missed dodge costs a meaningful percentage even with endgame armor, but no one-hit kill.
  return Math.max(b.damage*.85,player.maxHP*.145/(Math.max(.28,1-player.armor)))*mul
 }
-function pitLine(b,x,y,theta,width,delay,label,damage,halfLen=null){
- let a=arena(),len=halfLen||Math.hypot(a.halfX,a.halfY)*2.1;
- pitStrikes.push({owner:b,kind:"line",x,y,theta,width,len,delay,initial:delay,life:delay+.42,hit:false,label,damage});
+function pitCone(b,theta,radius,halfAngle,delay,label,damage,effect="charge",style="claw"){
+ const s={owner:b,kind:"cone",x:b.x,y:b.y,theta,radius,halfAngle,delay,initial:delay,life:delay+.43,hit:false,label,damage,effect,style};
+ pitStrikes.push(s);return s
 }
-function pitRing(b,x,y,inner,outer,delay,label,damage){
- pitStrikes.push({owner:b,kind:"ring",x,y,inner,outer,delay,initial:delay,life:delay+.45,hit:false,label,damage});
+function pitWave(b,radius,delay,label,damage,effect="charge",style="earth"){
+ const travel=radius/225;
+ const s={owner:b,kind:"wave",x:b.x,y:b.y,radius,delay,initial:delay,life:delay+travel+.28,travel,front:0,previous:0,hit:false,label,damage,effect,style};
+ pitStrikes.push(s);return s
 }
+function pitLob(b,x,y,delay,radius,damage,effect,label){
+ let a=arena(),r=radius,theta=Math.atan2(y-b.y,x-b.x),x0=b.x+Math.cos(theta)*b.r*.50,y0=b.y+Math.sin(theta)*b.r*.50;
+ x=clamp(x,-a.halfX+r*.4,a.halfX-r*.4);y=clamp(y,-a.halfY+r*.4,a.halfY-r*.4);
+ // The projectile's visible trajectory starts at the boss's mouth, then lands exactly in the marked pool.
+ let s={owner:b,kind:"lob",x,y,sourceX:x0,sourceY:y0,sourceZ:(b.altitude||0)+62,radius:r,delay,initial:delay,life:delay+.22,hit:false,label,damage,effect,style:effect};
+ pitStrikes.push(s);return s
+}
+function pitVolley(b,theta,delay,kind,count,spread,mul,label){
+ const s={owner:b,kind:"volley",x:b.x,y:b.y,theta,radius:290,halfAngle:(count-1)*spread*.5+.09,delay,initial:delay,life:delay+.20,hit:false,label,shotKind:kind,count,spread,mul,damage:0};
+ pitStrikes.push(s);return s
+}
+function pitSummon(b,delay,count,types){
+ pitStrikes.push({owner:b,kind:"summon",x:b.x,y:b.y,radius:b.r+30,delay,initial:delay,life:delay+.35,hit:false,label:"ПРИЗЫВ СТАИ",count,types,damage:0})
+}
+function pitStrikeOrigin(s){return {x:s.x,y:s.y}}
 function strikeContains(s,p,padding=0){
- let dx=p.x-s.x,dy=p.y-s.y;
- if(s.kind==="ring"){let d=Math.hypot(dx,dy);return d>=Math.max(0,s.inner-padding)&&d<=s.outer+padding}
- let u=dx*Math.cos(s.theta)+dy*Math.sin(s.theta),v=-dx*Math.sin(s.theta)+dy*Math.cos(s.theta);
- return Math.abs(u)<=s.len+padding&&Math.abs(v)<=s.width+padding
+ if(s.kind==="summon"||s.kind==="volley")return false;
+ let dx=p.x-s.x,dy=p.y-s.y,d=Math.hypot(dx,dy);
+ if(s.kind==="lob")return d<=s.radius+padding;
+ if(s.kind==="wave"){
+  // A wave only hurts at the moving front; before release the full warning radius is shown.
+  if(s.delay>0)return d<=s.radius+padding;
+  return d>=Math.max(0,s.previous-13-padding)&&d<=Math.min(s.radius+padding,s.front+13+padding)
+ }
+ if(s.kind==="cone"){
+  return d<=s.radius+padding&&(d<12||Math.abs(pitAngleDiff(Math.atan2(dy,dx),s.theta))<=s.halfAngle+Math.asin(Math.min(.97,padding/Math.max(1,d))))
+ }
+ return false
 }
 function pitStrikeStep(dt,p){
  for(let s of pitStrikes){
-  if(s.owner.dead){s.life=0;continue} s.delay-=dt;s.life-=dt;
-  if(s.delay<=0&&!s.hit){s.hit=true;if(strikeContains(s,p,p.r*.35)&&t>=(p.pitHitUntil||0)){combatHurt(p,s.damage,s.effect||"charge");p.pitHitUntil=t+.48}}
+  let b=s.owner;if(b.dead){s.life=0;continue}
+  let oldDelay=s.delay;s.delay-=dt;s.life-=dt;
+  // Until the blow is released, it tracks the source, not the player or an arbitrary line.
+  if(s.kind!=="lob"&&oldDelay>0){s.x=b.x;s.y=b.y}
+  if(s.delay>0)continue;
+  if(s.kind==="wave"){s.previous=s.front;s.front=Math.min(s.radius,Math.max(0,-s.delay/s.travel*s.radius));if(oldDelay>0){puff(s.x,s.y,s.style==="ice"?"#a5eaff":"#d6a86e",21);b.strikeFlash=t+.28}if(!s.hit&&strikeContains(s,p,p.r*.35)&&t>=(p.pitHitUntil||0)){s.hit=true;combatHurt(p,s.damage,s.effect);p.pitHitUntil=t+.48}continue}
+  if(s.hit)continue;s.hit=true;
+  if(s.kind==="lob"){
+   // Only the actual landing creates a pool. There is no damage before contact.
+   addZone(s.x,s.y,s.radius,0,s.effect==="spore"?4.0:3.1,s.damage,s.effect,s.label,b,true);
+   puff(s.x,s.y,s.effect==="spore"?"#dcabe8":"#b3ed45",15);continue
+  }
+  if(s.kind==="volley"){
+   launchShots(b,s.theta,s.shotKind,s.count,s.spread,s.mul);b.strikeFlash=t+.28;continue
+  }
+  if(s.kind==="summon"){
+   for(let i=0;i<s.count&&enemies.length<48;i++)spawnV7(s.types[i%s.types.length]);healPack(b,.13);puff(b.x,b.y,"#d3a6e5",15);continue
+  }
+  if(s.kind==="cone"){
+   b.strikeFlash=t+.38;puff(s.x+Math.cos(s.theta)*b.r,s.y+Math.sin(s.theta)*b.r,s.effect==="ice"?"#9adfff":"#e7b28b",14);
+   if(strikeContains(s,p,p.r*.35)&&t>=(p.pitHitUntil||0)){combatHurt(p,s.damage,s.effect);p.pitHitUntil=t+.48}
+  }
  }
  pitStrikes=pitStrikes.filter(s=>s.life>0&&!s.owner.dead)
 }
-function pitAim(b,p){return Math.atan2(p.y-b.y,p.x-b.x)}
-function pitZone(b,x,y,r,delay,active,damage,effect,label){
- let a=arena();x=clamp(x,-a.halfX+16,a.halfX-16);y=clamp(y,-a.halfY+16,a.halfY-16);
- addZone(x,y,r,delay,active,damage,effect,label,b,true)
-}
 function pitAttack(b,p){
- let s=b.pitFight,phase=s.phase,v=b.bossVariant,pattern=s.pattern++,a=arena(),angle=pitAim(b,p),x=p.x,y=p.y,hit=pitSpecialDamage(b),late=phase===3,delay=late?1.12:1.42;
- const line=(xx,yy,th,w,when,label,m=1)=>pitLine(b,xx,yy,th,w,when,label,hit*m);
- const ring=(xx,yy,ri,ro,when,label,m=1)=>pitRing(b,xx,yy,ri,ro,when,label,hit*m);
+ let s=b.pitFight,phase=s.phase,v=b.bossVariant,pattern=s.pattern++,angle=pitAim(b,p),x=p.x,y=p.y,hit=pitSpecialDamage(b),late=phase===3,delay=late?1.12:1.55;
+ const cone=(r,arc,label,m=1,effect="charge",style="claw",th=angle,when=delay)=>pitCone(b,th,r,arc,when,label,hit*m,effect,style);
+ const wave=(r,label,m=1,effect="charge",style="earth",when=delay)=>pitWave(b,r,when,label,hit*m,effect,style);
+ const volley=(kind,n,spread,m,label,when=delay)=>pitVolley(b,angle,when,kind,n,spread,m,label);
+ const lob=(tx,ty,when,r,m,effect,label)=>pitLob(b,tx,ty,when,r,hit*m,effect,label);
+ // One attack source per telegraph. During wind-up the boss visibly faces the selected target.
+ s.aim=angle;b.facing=angle;
+ let reach=dist(b,p);
  if(v===2){
-  // Scorpion: locked sting corridors, acidic residue, then alternating cross-strikes.
-  if(pattern%3===0){line(b.x,b.y,angle,late?48:38,delay,"УДАР ЖАЛОМ",1.20);if(late)line(x,y,angle+Math.PI/2,36,delay+.80,"ВТОРОЙ УДАР",.9)}
-  else if(pattern%3===1){for(let i=-1;i<=1;i++)pitZone(b,x+Math.cos(angle+Math.PI/2)*i*85,y+Math.sin(angle+Math.PI/2)*i*85,late?62:49,delay+.17*Math.abs(i),2.6,hit*.27,"acid","КИСЛОТА")}
-  else{ring(b.x,b.y,90,late?245:190,delay,"УДАР КЛЕШНЯМИ");launchShots(b,angle,"dart",late?7:5,.19,.52)}
+  // Scorpion: close tail strikes, side claw sweep, launched acid from the mouth.
+  if(pattern%3===0&&reach<278){
+   cone(late?235:206,late?.43:.32,"УДАР ЖАЛОМ",1.24,"charge","sting");
+  }else if(pattern%3===1&&reach<225){
+   cone(late?184:158,late?1.12:.87,"УДАР КЛЕШНЁЙ",1.04,"charge","claw");
+  }else{
+   // Lob trajectory is visible; each pool is a real landing position.
+   let offsets=late?[-80,0,80]:[-54,54],side=angle+Math.PI/2;
+   for(let [i,offset] of offsets.entries())lob(x+Math.cos(side)*offset,y+Math.sin(side)*offset,delay+.22*i,late?63:53,.27,"acid","КИСЛОТА");
+  }
  }else if(v===5){
-  // Matriarch: toxic nests, directional spore lanes and expanding offspring.
-  if(pattern%3===0){let gap=pattern%2?0:Math.PI;for(let i=0;i<5;i++){let th=gap+i*Math.PI*2/5;pitZone(b,x+Math.cos(th)*105,y+Math.sin(th)*105,late?59:47,delay+i*.09,3.8,hit*.23,"spore","СПОРЫ")};pitZone(b,x,y,43,delay+.45,2.1,hit*.24,"spore","СПОРЫ")}
-  else if(pattern%3===1){let th=(pattern%2?0:Math.PI/2);line(x,y,th,late?48:34,delay,"ВОЛНА СПОР");if(late)line(x,y,th+Math.PI/2,29,delay+.95,"ВТОРАЯ ВОЛНА",.85)}
-  else{let cap=mission>=20?42:34;for(let i=0;i<(late?5:3)&&enemies.length<cap;i++)spawnV7(i%2?"swarm":"shaman",0,b);healPack(b,.13);ring(b.x,b.y,70,200,delay,"ВЫБРОС СПОР",.85)}
+  // Matriarch: actual spore projectiles and young arriving at entrance doors.
+  if(pattern%3===0){let offsets=late?[-105,-40,40,105]:[-62,62],side=angle+Math.PI/2;for(let i=0;i<offsets.length;i++){let offset=offsets[i];lob(x+Math.cos(side)*offset,y+Math.sin(side)*offset,delay+i*.19,late?57:49,.24,"spore","СПОРЫ")}}
+  else if(pattern%3===1){if(reach<250)cone(late?230:195,late?.93:.72,"ВЫБРОС СПОР",1.0,"spore","spore");else volley("acid",late?7:5,.18,.48,"ПЛЕВОК СПОРАМИ")}
+  else{pitSummon(b,delay,late?6:4,["swarm","shaman","runner"])}
  }else if(v===7){
-  // Earthshaker: faults split the arena, the visible boss emerges and attacks in bursts.
-  if(pattern%3===0){line(x,y,Math.PI/2,late?48:36,delay,"РАЗЛОМ",1.15);line(x,y,0,late?40:32,delay+.85,"ВТОРОЙ РАЗЛОМ",1.05)}
-  else if(pattern%3===1){ring(x,y,0,late?118:87,delay,"ОБВАЛ",1.1);if(late)ring(x,y,108,205,delay+1.1,"УДАРНАЯ ВОЛНА",.8)}
-  else{let th=angle+Math.PI/2;for(let i=-1;i<=1;i++)pitZone(b,x+Math.cos(th)*i*102,y+Math.sin(th)*i*102,49,delay+.33*(i+1),.38,hit*.79,"emerge","ВЫБРОС ГРУНТА")}
+  // The actual titan makes a shock wave at its feet; underground behavior uses its physical trail.
+  if(pattern%2===0){wave(late?245:205,"УДАР О ЗЕМЛЮ",1.13,"charge","earth");if(late)wave(230,"ПОВТОРНЫЙ УДАР",.87,"charge","earth",delay+1.00)}
+  else if(reach<230){cone(late?216:174,.75,"ВЗМАХ ПАНЦИРЕМ",1.1,"charge","claw")}
+  else{b.burrowTimer=Math.min(b.burrowTimer??99,1.4);return s.next=t+3.0}
  }else if(v===3){
-  let th=pattern%2?Math.PI/2:0;line(x,y,th,late?52:39,delay,"ЛЕДЯНОЙ РАЗЛОМ",1.1);
-  pitStrikes[pitStrikes.length-1].effect="ice";
-  for(let i=-1;i<=1;i++)pitZone(b,x+Math.cos(th)*i*95,y+Math.sin(th)*i*95,43,delay+.4,2.2,hit*.20,"ice","ЛЁД")
+  if(pattern%2===0&&reach<255)cone(late?240:205,.85,"ЛЕДЯНОЕ ДЫХАНИЕ",1.0,"ice","ice");
+  else volley("ice",late?9:5,.16,.60,"ЛЕДЯНОЙ ЗАЛП");
  }else if(v===6){
-  if(pattern%2===0){ring(x,y,0,late?105:78,delay,"УДАР С ВОЗДУХА");launchShots(b,angle,"air",late?9:5,.17,.55)}
-  else{line(x,y,angle,38,delay,"ВОЗДУШНЫЙ ОБСТРЕЛ");if(late)line(x,y,angle+Math.PI/2,30,delay+.8,"ВТОРОЙ ЗАЛП",.9)}
+  if(pattern%2===0){volley("air",late?9:5,.17,.60,"ВОЗДУШНЫЙ ЗАЛП")}
+  else{lob(x,y,delay,late?82:65,.30,"acid","ЯДОВИТЫЙ СНАРЯД")}
  }else if(v===1){
-  if(pattern%2===0){for(let i=0;i<(late?6:4)&&enemies.length<40;i++)spawnV7(i%2?"runner":"swarm",0,b);ring(b.x,b.y,85,220,delay,"ГРОХОТ",1.05)}
-  else{line(x,y,angle,40,delay,"СОТРЯСЕНИЕ");ring(x,y,0,60,delay+.65,"УДАР",.8)}
+  if(pattern%2===0)pitSummon(b,delay,late?6:4,["runner","swarm"]);
+  else wave(late?230:185,"УДАР ПО ЗЕМЛЕ",1.05);
+ }else if(v===4){
+  if(reach<230)cone(late?205:170,.55,"УКУС",1.15,"charge","claw");
+  else {eChargeTell(b,p,delay)}
  }else{
-  if(pattern%2===0){line(b.x,b.y,angle,late?52:40,delay,v===4?"БРОСОК":"СОКРУШИТЕЛЬНЫЙ УДАР",1.18);if(late)line(b.x,b.y,angle+.6,32,delay+.7,"ПОВТОРНЫЙ УДАР",.9)}
-  else{ring(x,y,0,late?100:75,delay,"УДАР ПО ЗЕМЛЕ");ring(x,y,100,195,delay+1.1,"УДАРНАЯ ВОЛНА",.85)}
+  if(pattern%2===0&&reach<243)cone(late?220:180,.82,"СОКРУШИТЕЛЬНЫЙ УДАР",1.2);
+  else wave(late?230:190,"УДАР ПО ЗЕМЛЕ",1.0);
  }
- s.next=t+(late?3.3:phase===2?4.1:4.7)+(v===7?.35:0)
+ // The next strike starts after this attack is released; players can retaliate during recovery.
+ s.windupUntil=t+Math.max(delay,...pitStrikes.filter(k=>k.owner===b&&k.delay>0&&k.kind!=="lob").map(k=>k.delay));
+ if(pitStrikes.some(k=>k.owner===b&&k.kind==="lob"&&k.delay>0))s.windupUntil=t+.55;
+ if(v===4&&b.windup>0)s.windupUntil=t;
+ s.recoverUntil=s.windupUntil+(late?1.05:1.45);
+ s.next=t+(late?3.55:phase===2?4.3:4.85)+(v===7?.40:0)
 }
+function eChargeTell(b,p,delay){beginCharge(b,p,delay);b.attackTimer=5.0}
 function pitBossBehavior(e,dt,p){
- e.motionTarget=null;
- let s=e.pitFight;
- if(s.shield&&s.guardsMade&&!pitGuards(e).length){s.shield=false;s.next=Math.max(s.next,t+1.6);p.hp=Math.min(p.maxHP,p.hp+p.maxHP*.12);announce("ЩИТ РАЗРУШЕН · АТАКУЙТЕ БОССА");forceDraw=true}
+ e.motionTarget=null;let s=e.pitFight;
+ if(s.shield&&s.guardsMade&&!pitGuards(e).length){s.shield=false;s.next=Math.max(s.next,t+1.6);p.hp=Math.min(p.maxHP,p.hp+p.maxHP*.15);announce("ЩИТ РАЗРУШЕН · АТАКУЙТЕ БОССА");forceDraw=true}
  if(e.submerged){s.next=Math.max(s.next,t+.4)}
- if(t>=s.next&&!e.submerged&&bossPresented(e)){pitAttack(e,p)}
- // Surface attacks and charge behavior stay distinct; do not overlap an untelegraphed strike.
- if(e.burrow){let m=burrowBehaviorV9(e,dt,p);if(e.burrowState==="surface"&&e.raisedAt>=t-dt*1.1)e.burrowTimer=s.phase===3?9.5:12.0;return m*.90}
+ let animating=e.air&&e.airState!=="orbit"&&e.airState!=="recover"||e.windup>0||e.charge>0||e.burrow&&e.submerged;
+ if(t>=s.next&&!animating&&!e.submerged&&bossPresented(e)){pitAttack(e,p)}
+ if(s.windupUntil>t&&!e.submerged){e.facing=s.aim;return 0}
+ if(e.burrow){let m=burrowBehaviorV9(e,dt,p);if(e.burrowState==="surface"&&e.raisedAt>=t-dt*1.1)e.burrowTimer=s.phase===3?10.5:13.0;return m*.90}
  if(e.air)return airBehaviorV9(e,dt,p);
- if(e.bossVariant===0||e.bossVariant===4)return enemyBehaviorV7(e,dt,p)*.93;
- e.motionTarget=null;let d=dist(e,p);
- if(e.bossVariant===5&&d<155){let point=rangePoint(e,p,205);if(point){e.motionTarget=point;return .72}}
- return s.shield?.72:s.phase===3?1.17:.96
+ if(e.bossVariant===4){let m=advanceCharge(e,dt,3.0);if(m!==null)return m}
+ if(e.bossVariant===5&&dist(e,p)<150){let point=rangePoint(e,p,193);if(point){e.motionTarget=point;return .72}}
+ return s.shield?.72:s.phase===3?1.16:.96
+}
+function pitSectorPath(s,project,radius=s.radius){
+ let q=project(s.x,s.y);ctx.beginPath();ctx.moveTo(q.x,q.y);
+ for(let i=0;i<=24;i++){let th=s.theta-s.halfAngle+2*s.halfAngle*i/24,u=project(s.x+Math.cos(th)*radius,s.y+Math.sin(th)*radius);ctx.lineTo(u.x,u.y)}
+ ctx.closePath()
+}
+function pitArcPath(s,project,radius,from,to){
+ ctx.beginPath();for(let i=0;i<=25;i++){let th=from+(to-from)*i/25,u=project(s.x+Math.cos(th)*radius,s.y+Math.sin(th)*radius);i?ctx.lineTo(u.x,u.y):ctx.moveTo(u.x,u.y)}
 }
 function paintPitStrikes(project,view){
  if(!pitStrikes.length)return;let a=arena(),tl=project(-a.halfX,-a.halfY),br=project(a.halfX,a.halfY);
  ctx.save();ctx.beginPath();ctx.rect(tl.x,tl.y,br.x-tl.x,br.y-tl.y);ctx.clip();
- let labelPositions=[];for(let s of pitStrikes){
-  if(s.owner.dead||s.life<=0)continue;let q=project(s.x,s.y),warning=s.delay>0;
-  ctx.save();ctx.fillStyle=warning?"#c5272b55":"#ff8b38b9";ctx.strokeStyle=warning?"#ff8667":"#fff0ae";ctx.lineWidth=warning?2:3;
-  if(warning)ctx.setLineDash([8,5]);
-  if(s.kind==="line"){
-   let ux=Math.cos(s.theta),uy=Math.sin(s.theta),vx=-uy,vy=ux;ctx.beginPath();
-   for(let i=0;i<4;i++){let u=i<2?s.len:-s.len,v=i===0||i===3?s.width:-s.width,pt=project(s.x+ux*u+vx*v,s.y+uy*u+vy*v);i?ctx.lineTo(pt.x,pt.y):ctx.moveTo(pt.x,pt.y)}
-   ctx.closePath();ctx.fill();ctx.stroke();
-  }else{
-   ctx.beginPath();ctx.ellipse(q.x,q.y,s.outer*view.fx,s.outer*view.fy,0,0,Math.PI*2);
-   if(s.inner>0){ctx.moveTo(q.x+s.inner*view.fx,q.y);ctx.ellipse(q.x,q.y,s.inner*view.fx,s.inner*view.fy,0,0,Math.PI*2)}
-   ctx.fill("evenodd");ctx.stroke()
+ for(let s of pitStrikes){
+  if(s.owner.dead||s.life<=0)continue;let q=project(s.x,s.y),warning=s.delay>0,style=s.style||s.effect,co=style==="ice"?"#a6e8ff":style==="spore"?"#e6b4ff":style==="acid"?"#b8ed61":"#ffd08d";
+  ctx.save();ctx.fillStyle=warning?"#b9363444":co+"6b";ctx.strokeStyle=warning?"#ff8768":co;ctx.lineWidth=warning?2:3;
+  if(warning)ctx.setLineDash([6,6]);
+  if(s.kind==="cone"){
+   pitSectorPath(s,project);ctx.fill();ctx.stroke();ctx.setLineDash([]);
+   if(!warning){let blend=clamp(1-s.life/.43,0,1);ctx.strokeStyle=co;ctx.lineWidth=Math.max(2,7*(1-blend))*view.zoom;pitArcPath(s,project,Math.max(s.owner.r,s.radius*(.45+.53*blend)),s.theta-s.halfAngle,s.theta+s.halfAngle);ctx.stroke();if(style==="sting"){let end=project(s.x+Math.cos(s.theta)*s.radius,s.y+Math.sin(s.theta)*s.radius);ctx.beginPath();ctx.moveTo(q.x,q.y-62*view.zoom);ctx.quadraticCurveTo((q.x+end.x)/2,(q.y+end.y)/2-55*view.zoom,end.x,end.y);ctx.lineWidth=5*view.zoom;ctx.stroke();lightAt(end.x,end.y,24*view.zoom,co,.65)}}
+  }else if(s.kind==="wave"){
+   let r=warning?s.radius:Math.max(1,s.front);
+   if(warning){ctx.fillStyle="#a8322528";ctx.beginPath();ctx.ellipse(q.x,q.y,r*view.fx,r*view.fy,0,0,6.283);ctx.fill();ctx.stroke()}
+   else {ctx.setLineDash([]);ctx.strokeStyle=co;ctx.lineWidth=Math.max(2,9*view.zoom);ctx.beginPath();ctx.ellipse(q.x,q.y,r*view.fx,r*view.fy,0,0,6.283);ctx.stroke();ctx.strokeStyle="#f191535a";ctx.lineWidth=3;ctx.beginPath();ctx.ellipse(q.x,q.y,Math.max(1,r-19)*view.fx,Math.max(1,r-19)*view.fy,0,0,6.283);ctx.stroke();for(let i=0;i<12;i++){let th=i*.5236,q2=project(s.x+Math.cos(th)*r,s.y+Math.sin(th)*r);circ(q2.x,q2.y,2.4*view.zoom,"#edd3a0")}}
+  }else if(s.kind==="lob"&&warning){
+   let r=s.radius;ctx.beginPath();ctx.ellipse(q.x,q.y,r*view.fx,r*view.fy,0,0,6.283);ctx.fill();ctx.stroke();
+  }else if(s.kind==="volley"&&warning){
+   // Compact aim fan emanating from the mouth, no full-screen line and no instant damage.
+   let r= Math.min(115,s.radius);pitSectorPath(s,project,r);ctx.stroke();
+  }else if(s.kind==="summon"&&warning){
+   let r=s.radius*(.65+.35*(1-s.delay/s.initial));ctx.strokeStyle="#deb3f2";ctx.beginPath();ctx.ellipse(q.x,q.y,r*view.fx,r*view.fy,0,0,6.283);ctx.stroke();
   }
   ctx.restore();
-  let labelX=clamp(q.x,78,W-78),labelY=clamp(q.y+6,tl.y+23,br.y-12);
-  if(s.delay>0){for(let i=0;i<3&&labelPositions.some(pt=>Math.abs(pt.x-labelX)<122&&Math.abs(pt.y-labelY)<19);i++)labelY=clamp(labelY+20,tl.y+23,br.y-12);labelPositions.push({x:labelX,y:labelY});canvasLabel("! "+s.label+" "+s.delay.toFixed(1)+"с",labelX,labelY,"#ffe2c4",10)}
+  if(warning&&s.kind!=="lob"&&s.kind!=="summon"){let u=s.kind==="cone"?project(s.x+Math.cos(s.theta)*s.radius*.72,s.y+Math.sin(s.theta)*s.radius*.72):q;canvasLabel("! "+s.label+" "+s.delay.toFixed(1)+"с",clamp(u.x,86,W-86),clamp(u.y,tl.y+23,br.y-12),"#ffe2c4",10)}
+  if(s.kind==="lob"&&warning)canvasLabel("! "+s.label,clamp(q.x,55,W-55),clamp(q.y+6,tl.y+23,br.y-12),"#ffe2c4",10)
  }
  ctx.restore()
 }
+function paintPitFlight(project,view){
+ for(let s of pitStrikes){if(s.owner.dead||s.kind!=="lob"||s.delay<=0)continue;
+  const f=clamp(1-s.delay/s.initial,0,1),x=s.sourceX+(s.x-s.sourceX)*f,y=s.sourceY+(s.y-s.sourceY)*f,q=project(x,y),z=(s.sourceZ*(1-f)+Math.sin(f*Math.PI)*110)*view.zoom,col=s.effect==="spore"?"#e8afea":"#caf45d",r=Math.max(5,9*view.zoom);
+  // A visible moving projectile, an arc trail behind it, and ground shadow.
+  ctx.save();ctx.fillStyle="#14231b99";ctx.beginPath();ctx.ellipse(q.x,q.y,r*.87,r*.44,0,0,6.283);ctx.fill();lightAt(q.x,q.y-z,r*2.0,col,.85);
+  ctx.strokeStyle="#673c34";ctx.lineWidth=2;ctx.fillStyle=col;ctx.beginPath();ctx.arc(q.x,q.y-z,r,0,6.283);ctx.fill();ctx.stroke();
+  for(let i=1;i<=5;i++){let u=Math.max(0,f-i*.035),a=project(s.sourceX+(s.x-s.sourceX)*u,s.sourceY+(s.y-s.sourceY)*u),h=(s.sourceZ*(1-u)+Math.sin(u*Math.PI)*110)*view.zoom;ctx.globalAlpha=(6-i)*.10;circ(a.x,a.y-h,r*(1-i*.11),col)}ctx.restore()
+ }
+}
+
 function paintPitGuardMarkers(project,view){
  for(let g of enemies){if(g.dead||!g.pitGuard||g.pitGuard.dead||!pitShield(g.pitGuard))continue;
   let b=g.pitGuard,q=project(g.x,g.y),r=project(b.x,b.y);ctx.save();
@@ -2103,6 +2208,19 @@ function paintPitGuardMarkers(project,view){
  }
  let b=pitBoss();if(b&&pitShield(b)){let q=project(b.x,b.y),r=b.r*view.zoom*1.4;ctx.save();ctx.strokeStyle="#86e4ef";ctx.lineWidth=3;ctx.setLineDash([9,5]);ctx.beginPath();ctx.ellipse(q.x,q.y,r,r*.75,0,0,Math.PI*2);ctx.stroke();ctx.restore();canvasLabel("ЩИТ · "+pitGuards(b).length,clamp(q.x,55,W-55),q.y+26*view.zoom,"#afffff",11)}
 }
+let pitMedkits=[],pitMedAt=22;
+function pitMedStep(dt){
+ let p=player;if(!p)return;
+ if(t>=pitMedAt&&p.hp<p.maxHP*.82&&!pitMedkits.length&&!enemies.some(e=>!e.dead&&e.pitMedic)){
+  let g=spawnV7("runner");if(g){g.pitMedic=true;g.hp=g.maxHP=Math.round(Math.max(g.hp,bossDPS(p)*.5));pitMedAt=t+29}
+ }
+ for(let m of pitMedkits){if(pullLoot(m,p,dt,p.levels.magnet?Math.min(190,p.magnet*.40):28,28)){m.used=true;let old=p.hp;p.hp=Math.min(p.maxHP,p.hp+p.maxHP*.28*(runMod?.healing||1));if(p.hp>old+1){puff(p.x,p.y,"#a4f6b6",10);announce("АПТЕЧКА · +"+Math.round(p.hp-old)+" HP")}}}
+ pitMedkits=pitMedkits.filter(m=>!m.used)
+}
+function paintPitMedkits(project,view){
+ for(let m of pitMedkits){let q=project(m.x,m.y),w=Math.max(15,22*view.zoom),h=w*.72;ctx.save();ctx.translate(q.x,q.y-h*.5);ctx.fillStyle="#13271de0";ctx.fillRect(-w*.54,-h*.49,w*1.08,h*.98);ctx.fillStyle="#e9f4e3";ctx.fillRect(-w*.48,-h*.47,w*.96,h*.90);ctx.strokeStyle="#175d36";ctx.lineWidth=2;ctx.strokeRect(-w*.48,-h*.47,w*.96,h*.90);ctx.fillStyle="#2aa861";ctx.fillRect(-w*.10,-h*.32,w*.20,h*.64);ctx.fillRect(-w*.30,-h*.115,w*.60,h*.23);ctx.restore();canvasLabel("АПТЕЧКА",clamp(q.x,45,W-45),q.y+17*view.zoom,"#b2ffbc",10)}
+}
+function paintPitMedicMarkers(project,view){for(let e of enemies)if(e.pitMedic&&!e.dead){let q=project(e.x,e.y);canvasLabel("✚ АПТЕЧКА",clamp(q.x,44,W-44),q.y+13*view.zoom,"#b4ffbc",10)}}
 function pitTaskText(){
  let b=pitBoss();if(!b?.pitFight)return "Уничтожьте главного босса · готовьтесь к атаке";
  let s=b.pitFight;
