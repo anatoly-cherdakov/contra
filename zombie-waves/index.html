@@ -2980,7 +2980,7 @@ const extraMix=(s,phase,id)=>{
  return [...fav,...fav.slice(0,2+phase%3),...[...pools[(phase+id)%6]].map(c=>ENEMY_BY_CODE[c])];
 };
 for(let [i,m] of EXTRA_MAPS.entries()){
- let id=i+30;CAMPAIGN_DATA.push({id,name:m.name,objective:m.mode,waves:Array.from({length:6},(_,w)=>extraMix(m.mix,w,i)),bosses:m.mode==="pit"?{0:m.boss}:m.mode==="clear"?{5:m.boss}:{0:(m.boss+3)%8,2:(m.boss+1)%8,5:m.boss},prey:ENEMY_BY_CODE[m.mix[0]]});
+ let id=i+30;MAP_PLANS.push([m.name]);CAMPAIGN_DATA.push({id,name:m.name,objective:m.mode,waves:Array.from({length:6},(_,w)=>extraMix(m.mix,w,i)),bosses:m.mode==="pit"?{0:m.boss}:m.mode==="clear"?{5:m.boss}:{0:(m.boss+3)%8,2:(m.boss+1)%8,5:m.boss},prey:ENEMY_BY_CODE[m.mix[0]]});
  if(m.mode==="pit")PIT_MISSIONS[id]={name:m.name,variant:m.boss};
  if(m.mode==="clear")CLEAR_MISSIONS.add(id);
 }
